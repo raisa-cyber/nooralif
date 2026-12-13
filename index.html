@@ -534,7 +534,6 @@
     const CACHE_KEY = "fb_profile_en_bn_cache_v2";
     const LANG_KEY = "fb_profile_selected_lang";
     const LOVED_ITEMS_KEY = "fb_profile_user_loved_items_v1";
-    const TRANS_CACHE_KEY = "fb_profile_en_to_bn_auto_v1";
     const CACHE_TTL = 1000 * 60 * 3;
 
     const VERIFIED_BADGE_SVG = `
@@ -548,18 +547,18 @@
 
     const DEFAULT_PROFILE_DATA = {
       profile: {
-        name: { en: "Your Name" },
-        bio: { en: "Performer & creator sharing drama updates, release dates, and personal posts." },
-        role: { en: "" },
-        address: { en: "" },
-        hometown: { en: "" },
-        education: { en: "" },
-        relationship: { en: "" },
+        name: { en: "Your Name", bn: "আপনার নাম" },
+        bio: { en: "", bn: "" },
+        role: { en: "", bn: "" },
+        address: { en: "", bn: "" },
+        hometown: { en: "", bn: "" },
+        education: { en: "", bn: "" },
+        relationship: { en: "", bn: "" },
         email: "",
-        dob: "16 Feb 2006",
-        phone: "+880 1XXX-XXXXXX",
+        dob: "",
+        phone: "",
         showPhone: true,
-        extraInfo: { en: "" },
+        extraInfo: { en: "", bn: "" },
         avatarUrl: "https://placehold.co/300x300/1877f2/ffffff?text=Profile",
         coverUrl: ""
       },
@@ -645,7 +644,6 @@
     let currentLang = localStorage.getItem(LANG_KEY) === "bn" ? "bn" : "en";
     let profileData = structuredClone(DEFAULT_PROFILE_DATA);
     let lovedIds = new Set(JSON.parse(localStorage.getItem(LOVED_ITEMS_KEY) || "[]"));
-    let autoBnMap = JSON.parse(localStorage.getItem(TRANS_CACHE_KEY) || "{}");
     let isSyncingLove = false;
 
     function openLightbox(src) {
@@ -691,86 +689,11 @@
       };
     }
 
-    function getEnText(field) {
+    function resolveText(field, lang) {
       if (!field) return "";
       if (typeof field === "string") return field;
+      if (lang === "bn") return field.bn || field.en || "";
       return field.en || field.bn || "";
-    }
-
-    function getDisplayText(field) {
-      const enText = getEnText(field);
-      if (!enText) return "";
-      if (currentLang === "bn") {
-        return autoBnMap[enText] || enText;
-      }
-      return enText;
-    }
-
-    async function translateMissingStringsToBangla() {
-      if (currentLang !== "bn") return;
-
-      const textsToTranslate = new Set();
-      const p = profileData.profile || {};
-      [p.name, p.bio, p.role, p.address, p.hometown, p.education, p.relationship, p.extraInfo].forEach(f => {
-        const txt = getEnText(f).trim();
-        if (txt && !autoBnMap[txt]) textsToTranslate.add(txt);
-      });
-
-      (profileData.socials || []).forEach(s => {
-        const txt = getEnText(s.label).trim();
-        if (txt && !autoBnMap[txt]) textsToTranslate.add(txt);
-      });
-
-      (profileData.otherWorks || []).forEach(w => {
-        const txt = getEnText(w.label).trim();
-        if (txt && !autoBnMap[txt]) textsToTranslate.add(txt);
-      });
-
-      (profileData.upcomingDramas || []).forEach(d => {
-        [d.title, d.caption, d.details].forEach(f => {
-          const txt = getEnText(f).trim();
-          if (txt && !autoBnMap[txt]) textsToTranslate.add(txt);
-        });
-      });
-
-      (profileData.releasedDramas || []).forEach(d => {
-        [d.title, d.caption, d.details].forEach(f => {
-          const txt = getEnText(f).trim();
-          if (txt && !autoBnMap[txt]) textsToTranslate.add(txt);
-        });
-      });
-
-      (profileData.posts || []).forEach(post => {
-        [post.caption, post.text, post.linkLabel, post.buttonText].forEach(f => {
-          const txt = getEnText(f).trim();
-          if (txt && !autoBnMap[txt]) textsToTranslate.add(txt);
-        });
-      });
-
-      const list = Array.from(textsToTranslate);
-      if (!list.length) return;
-
-      let updated = false;
-      for (const str of list) {
-        try {
-          const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=bn&dt=t&q=${encodeURIComponent(str)}`;
-          const res = await fetch(url);
-          if (!res.ok) continue;
-          const json = await res.json();
-          const translated = Array.isArray(json?.[0])
-            ? json[0].map(part => part?.[0] || "").join("").trim()
-            : "";
-          if (translated) {
-            autoBnMap[str] = translated;
-            updated = true;
-          }
-        } catch (_) {}
-      }
-
-      if (updated) {
-        localStorage.setItem(TRANS_CACHE_KEY, JSON.stringify(autoBnMap));
-        renderProfile(profileData);
-      }
     }
 
     function applyLanguageUI() {
@@ -890,15 +813,15 @@
         a.className = "social-btn";
         if (s.color) a.style.background = s.color;
         const iconPrefix = s.icon ? `${s.icon} ` : "";
-        a.textContent = `${iconPrefix}${getDisplayText(s.label) || t.linkText}`.trim();
+        a.textContent = `${iconPrefix}${resolveText(s.label, currentLang) || t.linkText}`.trim();
         container.appendChild(a);
       });
     }
 
     function buildDramaCard(item, index, ownerName, avatarUrl, upcoming) {
       const t = LABELS[currentLang];
-      const title = getDisplayText(item.title);
-      const caption = getDisplayText(item.caption) || getDisplayText(item.details);
+      const title = resolveText(item.title, currentLang);
+      const caption = resolveText(item.caption, currentLang) || resolveText(item.details, currentLang);
       const launch = item.launchDate || "";
       const dramaLink = String(item.url || "").trim();
       const itemId = item.id || `${upcoming ? "up" : "rel"}_${index}_${title}`;
@@ -938,10 +861,10 @@
 
     function buildPostCard(post, index, ownerName, avatarUrl) {
       const t = LABELS[currentLang];
-      const caption = getDisplayText(post.caption) || getDisplayText(post.text);
+      const caption = resolveText(post.caption, currentLang) || resolveText(post.text, currentLang);
       const dateStr = post.date || "";
       const postLinkUrl = String(post.linkUrl || post.url || "").trim();
-      const postLinkLabel = getDisplayText(post.linkLabel) || getDisplayText(post.buttonText) || t.openBtn;
+      const postLinkLabel = resolveText(post.linkLabel, currentLang) || resolveText(post.buttonText, currentLang) || t.openBtn;
       const itemId = post.id || `post_${index}_${dateStr}`;
 
       const card = document.createElement("article");
@@ -971,12 +894,12 @@
 
     function buildDetailsMarkup(p, bioStr, includeExtended) {
       const t = LABELS[currentLang];
-      const roleStr = getDisplayText(p.role);
-      const addressStr = getDisplayText(p.address);
-      const hometownStr = getDisplayText(p.hometown);
-      const educationStr = getDisplayText(p.education);
-      const relationshipStr = getDisplayText(p.relationship);
-      const extraStr = getDisplayText(p.extraInfo);
+      const roleStr = resolveText(p.role, currentLang);
+      const addressStr = resolveText(p.address, currentLang);
+      const hometownStr = resolveText(p.hometown, currentLang);
+      const educationStr = resolveText(p.education, currentLang);
+      const relationshipStr = resolveText(p.relationship, currentLang);
+      const extraStr = resolveText(p.extraInfo, currentLang);
 
       const lines = [];
       if (bioStr) lines.push(`<div class="detail-line"><span class="detail-key">${t.bioKey}:</span> ${bioStr}</div>`);
@@ -1014,8 +937,8 @@
       document.getElementById("avatarPhoto").src = avatarSrc;
       document.getElementById("avatarFrame").onclick = () => openLightbox(avatarSrc);
 
-      const nameStr = getDisplayText(p.name) || t.defaultName;
-      const bioStr = getDisplayText(p.bio);
+      const nameStr = resolveText(p.name, currentLang) || t.defaultName;
+      const bioStr = resolveText(p.bio, currentLang);
       document.getElementById("displayNameText").textContent = nameStr;
       document.title = nameStr;
       document.getElementById("displayBio").textContent = bioStr;
@@ -1061,7 +984,7 @@
           a.className = "custom-work-btn";
           if (w.color) a.style.background = w.color;
           const iconPrefix = w.icon ? `${w.icon} ` : "";
-          a.textContent = `${iconPrefix}${getDisplayText(w.label) || t.openBtn}`.trim();
+          a.textContent = `${iconPrefix}${resolveText(w.label, currentLang) || t.openBtn}`.trim();
           worksBox.appendChild(a);
         });
       }
@@ -1078,13 +1001,10 @@
       }
     }
 
-    async function setLanguage(lang) {
+    function setLanguage(lang) {
       currentLang = lang === "bn" ? "bn" : "en";
       localStorage.setItem(LANG_KEY, currentLang);
       renderProfile(profileData);
-      if (currentLang === "bn") {
-        await translateMissingStringsToBangla();
-      }
     }
 
     document.getElementById("langEnBtn").addEventListener("click", () => setLanguage("en"));
@@ -1108,14 +1028,12 @@
           if (Date.now() - cached.savedAt < CACHE_TTL && cached.payload) {
             profileData = normalizeBinPayload(cached.payload);
             renderProfile(profileData);
-            if (currentLang === "bn") await translateMissingStringsToBangla();
             return;
           }
         }
         profileData = await fetchFromJsonBin();
         localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: profileData }));
         renderProfile(profileData);
-        if (currentLang === "bn") await translateMissingStringsToBangla();
       } catch (err) {
         console.error(err);
         renderProfile(profileData);
