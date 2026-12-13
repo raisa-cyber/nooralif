@@ -233,6 +233,61 @@
     }
     .detail-key { color: var(--fb-muted); font-weight: 600; }
 
+    .composer-box textarea,
+    .composer-box input {
+      width: 100%;
+      border: 1px solid var(--fb-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--fb-text);
+      background: #f9fafb;
+      margin-bottom: 10px;
+    }
+    .composer-box textarea:focus,
+    .composer-box input:focus {
+      outline: none;
+      border-color: var(--fb-blue);
+      background: #fff;
+    }
+    .composer-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .composer-row input {
+      flex: 1 1 200px;
+      margin-bottom: 0;
+    }
+    .composer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .date-preview-pill {
+      background: var(--fb-blue-soft);
+      color: var(--fb-blue);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 14px;
+    }
+    .publish-btn {
+      border: none;
+      background: var(--fb-blue);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 9px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .publish-btn:hover { background: var(--fb-blue-hover); }
+
     .social-wrap {
       display: flex;
       flex-wrap: wrap;
@@ -279,7 +334,7 @@
       background: #e4e6eb;
     }
     .feed-user-name { font-weight: 600; font-size: 0.94rem; display: inline-flex; align-items: center; }
-    .feed-sub { font-size: 0.78rem; color: var(--fb-muted); }
+    .feed-sub { font-size: 0.8rem; color: var(--fb-muted); margin-top: 1px; }
     .date-tag {
       background: var(--fb-blue-soft);
       color: var(--fb-blue);
@@ -287,6 +342,7 @@
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 12px;
+      white-space: nowrap;
     }
     .feed-text {
       padding: 0 16px 12px;
@@ -443,11 +499,11 @@
       <div class="cover-photo" id="coverPhoto"></div>
       <div class="profile-info-bar">
         <div class="avatar-frame" id="avatarFrame">
-          <img src="" alt="Avatar" id="avatarPhoto" />
+          <img src="https://placehold.co/300x300/1877f2/ffffff?text=N.A" alt="Avatar" id="avatarPhoto" />
         </div>
         <div class="headline-box">
           <h1 id="displayName">
-            <span id="displayNameText">Your Name</span>
+            <span id="displayNameText">Noor Alif</span>
             <span class="verified-badge" id="verifiedBadge" title="Verified" aria-label="Verified">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" fill="#eab308" />
@@ -455,7 +511,7 @@
               </svg>
             </span>
           </h1>
-          <p class="headline-bio" id="displayBio"></p>
+          <p class="headline-bio" id="displayBio">Official profile for drama updates, release dates, and personal posts.</p>
         </div>
       </div>
 
@@ -482,7 +538,21 @@
             <div class="social-wrap" id="sideSocialContent"></div>
           </div>
         </aside>
-        <section id="timelineFeed"></section>
+        <section>
+          <div class="card composer-box">
+            <h2 class="card-heading" id="composerHeading">Create Post</h2>
+            <textarea id="postCaptionInput" rows="3" placeholder="What's on your mind?"></textarea>
+            <div class="composer-row">
+              <input type="url" id="postImageInput" placeholder="Image URL (optional)" />
+              <input type="url" id="postLinkInput" placeholder="Link URL (optional)" />
+            </div>
+            <div class="composer-actions">
+              <span class="date-preview-pill" id="liveDatePreview"></span>
+              <button type="button" class="publish-btn" id="publishPostBtn">Post</button>
+            </div>
+          </div>
+          <div id="timelineFeed"></div>
+        </section>
       </div>
     </div>
 
@@ -526,15 +596,28 @@
     </div>
   </div>
 
-  <script>
-    const JSONBIN_BIN_ID = "6b1e756a9ae09061bbab5c96";
-    const JSONBIN_READ_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`;
-    const JSONBIN_WRITE_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
-    const MASTER_KEY_STORAGE = "jsonbin_x_master_key_v1";
-    const CACHE_KEY = "fb_profile_en_bn_cache_v2";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyATVa9EuRSy4NvOUh-YCR929gAawcRndZw",
+      authDomain: "nooralif-d8cb7.firebaseapp.com",
+      projectId: "nooralif-d8cb7",
+      storageBucket: "nooralif-d8cb7.firebasestorage.app",
+      messagingSenderId: "1098033743610",
+      appId: "1:1098033743610:web:a9b724e2c5ba85dae2eb43",
+      measurementId: "G-CDJM4D34B1"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const PROFILE_DOC_REF = doc(db, "profileSite", "mainProfile");
+
+    const CACHE_KEY = "fb_profile_fs_cache_v1";
     const LANG_KEY = "fb_profile_selected_lang";
     const LOVED_ITEMS_KEY = "fb_profile_user_loved_items_v1";
-    const CACHE_TTL = 1000 * 60 * 3;
+    const CACHE_TTL = 1000 * 60 * 2;
 
     const VERIFIED_BADGE_SVG = `
       <span class="verified-badge-sm" title="Verified" aria-label="Verified">
@@ -545,35 +628,102 @@
       </span>
     `;
 
+    function formatPostDate(dateInput = new Date(), lang = "en") {
+      const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+      const validDate = Number.isNaN(d.getTime()) ? new Date() : d;
+      const locale = lang === "bn" ? "bn-BD" : "en-US";
+      return new Intl.DateTimeFormat(locale, {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(validDate);
+    }
+
+    function resolvePostDate(post, lang) {
+      if (post && post.createdAt) {
+        return formatPostDate(post.createdAt, lang);
+      }
+      if (post && post.date && post.date !== "Today") {
+        return post.date;
+      }
+      return formatPostDate(new Date(), lang);
+    }
+
     const DEFAULT_PROFILE_DATA = {
       profile: {
-        name: { en: "Your Name", bn: "আপনার নাম" },
-        bio: { en: "", bn: "" },
-        role: { en: "", bn: "" },
-        address: { en: "", bn: "" },
-        hometown: { en: "", bn: "" },
-        education: { en: "", bn: "" },
-        relationship: { en: "", bn: "" },
-        email: "",
-        dob: "",
-        phone: "",
+        name: { en: "Noor Alif", bn: "নূর আলিফ" },
+        bio: {
+          en: "Official profile for drama updates, release dates, and personal posts.",
+          bn: "নাটকের আপডেট, রিলিজ ডেট এবং নিজস্ব পোস্ট শেয়ার করার প্রোফাইল।"
+        },
+        role: { en: "Actor & Creator", bn: "অভিনেতা ও ক্রিয়েটর" },
+        address: { en: "Dhaka, Bangladesh", bn: "ঢাকা, বাংলাদেশ" },
+        hometown: { en: "Pabna", bn: "পাবনা" },
+        education: { en: "Honours", bn: "অনার্স" },
+        relationship: { en: "Single", bn: "অবিবাহিত" },
+        email: "nooralif@example.com",
+        dob: "16 Feb 2006",
+        phone: "+880 17XX-XXXXXX",
         showPhone: true,
-        extraInfo: { en: "", bn: "" },
-        avatarUrl: "https://placehold.co/300x300/1877f2/ffffff?text=Profile",
+        extraInfo: {
+          en: "New drama projects and updates coming soon.",
+          bn: "নতুন নাটক ও কাজের আপডেট শিগগিরই আসছে।"
+        },
+        avatarUrl: "https://placehold.co/300x300/1877f2/ffffff?text=N.A",
         coverUrl: ""
       },
-      socials: [],
-      upcomingDramas: [],
-      releasedDramas: [],
-      otherWorks: [],
-      posts: [],
+      socials: [
+        { label: { en: "Facebook", bn: "ফেসবুক" }, icon: "📘", url: "https://facebook.com", color: "#1877f2" },
+        { label: { en: "YouTube", bn: "ইউটিউব" }, icon: "▶️", url: "https://youtube.com", color: "#dc2626" }
+      ],
+      upcomingDramas: [
+        {
+          id: "up_sample_1",
+          title: { en: "Upcoming Drama Project", bn: "আপকামিং নাটক প্রজেক্ট" },
+          launchDate: "Coming Soon",
+          image: "https://placehold.co/800x420/1e3a8a/ffffff?text=Upcoming+Drama",
+          caption: {
+            en: "Stay tuned for the official release date and teaser.",
+            bn: "অফিসিয়াল রিলিজ ডেট ও টিজারের জন্য সাথেই থাকুন।"
+          }
+        }
+      ],
+      releasedDramas: [
+        {
+          id: "rel_sample_1",
+          title: { en: "Featured Drama", bn: "ফিচার্ড নাটক" },
+          url: "https://youtube.com",
+          image: "https://placehold.co/800x420/0f172a/ffffff?text=Released+Drama",
+          caption: {
+            en: "Watch the full episode on YouTube.",
+            bn: "সম্পূর্ণ পর্বটি ইউটিউবে দেখুন।"
+          }
+        }
+      ],
+      otherWorks: [
+        { label: { en: "All Works", bn: "সব কাজ" }, icon: "🎬", url: "https://youtube.com", color: "#1877f2" }
+      ],
+      posts: [
+        {
+          id: "post_sample_1",
+          createdAt: new Date().toISOString(),
+          date: formatPostDate(new Date(), "en"),
+          image: "https://placehold.co/800x420/2563eb/ffffff?text=Noor+Alif+Post",
+          caption: {
+            en: "Welcome to my official profile. Every post automatically shows its posting date right below the name.",
+            bn: "আমার অফিশিয়াল প্রোফাইলে স্বাগতম। প্রতিটি পোস্টে নামের ঠিক নিচে পোস্টের তারিখ স্বয়ংক্রিয়ভাবে দেখাবে।"
+          },
+          linkUrl: "",
+          linkLabel: { en: "", bn: "" }
+        }
+      ],
       reactions: {}
     };
 
     const LABELS = {
       en: {
         brand: "Profile",
-        defaultName: "Your Name",
+        defaultName: "Noor Alif",
         tabPosts: "Posts",
         tabAbout: "About",
         tabDramas: "Dramas",
@@ -585,6 +735,12 @@
         worksTitle: "Work Platforms & Project Links",
         upcomingTitle: "Upcoming Dramas & Launch Dates",
         releasedTitle: "Dramas Worked On",
+        composerTitle: "Create a Post",
+        captionPlaceholder: "Write your post...",
+        imagePlaceholder: "Image URL (optional)",
+        linkPlaceholder: "Link URL (optional)",
+        postBtn: "Post",
+        dateBadgePrefix: "Post Date",
         bioKey: "Bio",
         roleKey: "Work / Role",
         addressKey: "Current Address",
@@ -607,7 +763,7 @@
       },
       bn: {
         brand: "প্রোফাইল",
-        defaultName: "আপনার নাম",
+        defaultName: "নূর আলিফ",
         tabPosts: "পোস্ট",
         tabAbout: "পরিচিতি",
         tabDramas: "নাটক",
@@ -619,6 +775,12 @@
         worksTitle: "কাজের প্ল্যাটফর্ম ও প্রজেক্ট লিংক",
         upcomingTitle: "আপকামিং নাটক ও লঞ্চ ডেট",
         releasedTitle: "যেসব নাটকে কাজ করেছি",
+        composerTitle: "নতুন পোস্ট করুন",
+        captionPlaceholder: "আপনার পোস্টের লেখা লিখুন...",
+        imagePlaceholder: "ছবির লিংক (ঐচ্ছিক)",
+        linkPlaceholder: "লিংক (ঐচ্ছিক)",
+        postBtn: "পোস্ট করুন",
+        dateBadgePrefix: "পোস্টের তারিখ",
         bioKey: "বায়ো",
         roleKey: "পেশা / কাজ",
         addressKey: "বর্তমান ঠিকানা",
@@ -644,7 +806,7 @@
     let currentLang = localStorage.getItem(LANG_KEY) === "bn" ? "bn" : "en";
     let profileData = structuredClone(DEFAULT_PROFILE_DATA);
     let lovedIds = new Set(JSON.parse(localStorage.getItem(LOVED_ITEMS_KEY) || "[]"));
-    let isSyncingLove = false;
+    let isSyncingData = false;
 
     function openLightbox(src) {
       if (!src) return;
@@ -662,8 +824,7 @@
       }
     });
 
-    function normalizeBinPayload(raw) {
-      const record = raw && typeof raw === "object" && raw.record ? raw.record : raw;
+    function normalizePayload(record) {
       if (!record || typeof record !== "object") return structuredClone(DEFAULT_PROFILE_DATA);
       const dp = DEFAULT_PROFILE_DATA.profile;
       const rp = record.profile || {};
@@ -680,11 +841,11 @@
           relationship: { ...dp.relationship, ...(rp.relationship || {}) },
           extraInfo: { ...dp.extraInfo, ...(rp.extraInfo || {}) }
         },
-        socials: Array.isArray(record.socials) ? record.socials : [],
-        upcomingDramas: Array.isArray(record.upcomingDramas) ? record.upcomingDramas : [],
-        releasedDramas: Array.isArray(record.releasedDramas) ? record.releasedDramas : [],
-        otherWorks: Array.isArray(record.otherWorks) ? record.otherWorks : [],
-        posts: Array.isArray(record.posts) ? record.posts : [],
+        socials: Array.isArray(record.socials) && record.socials.length ? record.socials : DEFAULT_PROFILE_DATA.socials,
+        upcomingDramas: Array.isArray(record.upcomingDramas) ? record.upcomingDramas : DEFAULT_PROFILE_DATA.upcomingDramas,
+        releasedDramas: Array.isArray(record.releasedDramas) ? record.releasedDramas : DEFAULT_PROFILE_DATA.releasedDramas,
+        otherWorks: Array.isArray(record.otherWorks) && record.otherWorks.length ? record.otherWorks : DEFAULT_PROFILE_DATA.otherWorks,
+        posts: Array.isArray(record.posts) ? record.posts : DEFAULT_PROFILE_DATA.posts,
         reactions: record.reactions && typeof record.reactions === "object" ? record.reactions : {}
       };
     }
@@ -716,6 +877,13 @@
       document.getElementById("worksTabHeading").textContent = t.worksTitle;
       document.getElementById("upcomingHeading").textContent = t.upcomingTitle;
       document.getElementById("releasedHeading").textContent = t.releasedTitle;
+
+      document.getElementById("composerHeading").textContent = t.composerTitle;
+      document.getElementById("postCaptionInput").placeholder = t.captionPlaceholder;
+      document.getElementById("postImageInput").placeholder = t.imagePlaceholder;
+      document.getElementById("postLinkInput").placeholder = t.linkPlaceholder;
+      document.getElementById("publishPostBtn").textContent = t.postBtn;
+      document.getElementById("liveDatePreview").textContent = `${t.dateBadgePrefix}: ${formatPostDate(new Date(), currentLang)}`;
     }
 
     document.querySelectorAll(".tab-item").forEach(btn => {
@@ -729,27 +897,50 @@
       });
     });
 
-    async function syncReactionsToBin() {
-      if (isSyncingLove) return;
-      isSyncingLove = true;
+    async function syncProfileToFirestore() {
       localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: profileData }));
-      const masterKey = localStorage.getItem(MASTER_KEY_STORAGE);
-      if (masterKey) {
-        try {
-          await fetch(JSONBIN_WRITE_URL, {
-            method: "PUT",
-            headers: {
-              "Content-Type": "application/json",
-              "X-Master-Key": masterKey
-            },
-            body: JSON.stringify(profileData)
-          });
-        } catch (err) {
-          console.error(err);
-        }
+      if (isSyncingData) return;
+      isSyncingData = true;
+      try {
+        await setDoc(PROFILE_DOC_REF, profileData);
+      } catch (err) {
+        console.error(err);
       }
-      isSyncingLove = false;
+      isSyncingData = false;
     }
+
+    document.getElementById("publishPostBtn").addEventListener("click", async () => {
+      const captionEl = document.getElementById("postCaptionInput");
+      const imageEl = document.getElementById("postImageInput");
+      const linkEl = document.getElementById("postLinkInput");
+
+      const textVal = captionEl.value.trim();
+      const imageVal = imageEl.value.trim();
+      const linkVal = linkEl.value.trim();
+
+      if (!textVal && !imageVal && !linkVal) return;
+
+      const now = new Date();
+      const newPost = {
+        id: `post_${Date.now()}`,
+        createdAt: now.toISOString(),
+        date: formatPostDate(now, "en"),
+        image: imageVal,
+        caption: { en: textVal, bn: textVal },
+        linkUrl: linkVal,
+        linkLabel: { en: "", bn: "" }
+      };
+
+      if (!Array.isArray(profileData.posts)) profileData.posts = [];
+      profileData.posts.unshift(newPost);
+
+      captionEl.value = "";
+      imageEl.value = "";
+      linkEl.value = "";
+
+      renderProfile(profileData);
+      await syncProfileToFirestore();
+    });
 
     function createLoveControl(itemId, actionLinkUrl = "", actionLinkLabel = "") {
       const t = LABELS[currentLang];
@@ -778,7 +969,7 @@
 
         localStorage.setItem(LOVED_ITEMS_KEY, JSON.stringify(Array.from(lovedIds)));
         renderProfile(profileData);
-        await syncReactionsToBin();
+        await syncProfileToFirestore();
       });
 
       wrap.appendChild(btn);
@@ -862,7 +1053,7 @@
     function buildPostCard(post, index, ownerName, avatarUrl) {
       const t = LABELS[currentLang];
       const caption = resolveText(post.caption, currentLang) || resolveText(post.text, currentLang);
-      const dateStr = post.date || "";
+      const dateStr = resolvePostDate(post, currentLang);
       const postLinkUrl = String(post.linkUrl || post.url || "").trim();
       const postLinkLabel = resolveText(post.linkLabel, currentLang) || resolveText(post.buttonText, currentLang) || t.openBtn;
       const itemId = post.id || `post_${index}_${dateStr}`;
@@ -922,7 +1113,7 @@
 
       const t = LABELS[currentLang];
       const p = data.profile || {};
-      const fallbackAvatar = "https://placehold.co/300x300/1877f2/ffffff?text=Profile";
+      const fallbackAvatar = "https://placehold.co/300x300/1877f2/ffffff?text=N.A";
       const avatarSrc = p.avatarUrl || fallbackAvatar;
 
       const coverEl = document.getElementById("coverPhoto");
@@ -1010,28 +1201,25 @@
     document.getElementById("langEnBtn").addEventListener("click", () => setLanguage("en"));
     document.getElementById("langBnBtn").addEventListener("click", () => setLanguage("bn"));
 
-    async function fetchFromJsonBin() {
-      const headers = {};
-      const savedKey = localStorage.getItem(MASTER_KEY_STORAGE);
-      if (savedKey) headers["X-Master-Key"] = savedKey;
-      const res = await fetch(JSONBIN_READ_URL, { headers });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return normalizeBinPayload(await res.json());
+    async function fetchFromFirestore() {
+      const snap = await getDoc(PROFILE_DOC_REF);
+      if (!snap.exists()) return structuredClone(DEFAULT_PROFILE_DATA);
+      return normalizePayload(snap.data());
     }
 
     async function loadInitial() {
-      applyLanguageUI();
+      renderProfile(profileData);
       try {
         const cachedRaw = localStorage.getItem(CACHE_KEY);
         if (cachedRaw) {
           const cached = JSON.parse(cachedRaw);
           if (Date.now() - cached.savedAt < CACHE_TTL && cached.payload) {
-            profileData = normalizeBinPayload(cached.payload);
+            profileData = normalizePayload(cached.payload);
             renderProfile(profileData);
             return;
           }
         }
-        profileData = await fetchFromJsonBin();
+        profileData = await fetchFromFirestore();
         localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: profileData }));
         renderProfile(profileData);
       } catch (err) {
