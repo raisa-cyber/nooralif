@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Profile</title>
+  <meta name="description" content="Personal profile, dramas, release dates, social links, and posts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --fb-blue: #1877f2;
+      --fb-blue-hover: #166fe5;
+      --fb-blue-soft: #e7f3ff;
+      --fb-bg: #f0f2f5;
+      --fb-card: #ffffff;
+      --fb-text: #050505;
+      --fb-muted: #65676b;
+      --fb-border: #dadde1;
+      --fb-hover: #f2f2f2;
+      --danger: #dc2626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--fb-bg);
+      color: var(--fb-text);
+      font-family: "Inter", "Hind Siliguri", Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--fb-card);
+      height: 56px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .fb-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--fb-blue);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .nav-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--fb-text);
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lang-box {
+      display: inline-flex;
+      background: var(--fb-bg);
+      border-radius: 20px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--fb-muted);
+      padding: 5px 11px;
+      border-radius: 16px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--fb-blue);
+      color: #fff;
+    }
+    .admin-trigger-btn {
+      border: 1px solid var(--fb-border);
+      background: var(--fb-bg);
+      color: var(--fb-text);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .admin-trigger-btn:hover { background: var(--fb-hover); }
+
+    /* Profile Header */
+    .header-wrap {
+      background: var(--fb-card);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    .header-inner {
+      max-width: 940px;
+      margin: 0 auto;
+    }
+    .cover-photo {
+      height: 290px;
+      background: linear-gradient(135deg, #1877f2 0%, #3b82f6 55%, #60a5fa 100%);
+      background-size: cover;
+      background-position: center;
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+    }
+    .profile-info-bar {
+      padding: 0 24px 16px;
+      display: flex;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .avatar-frame {
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      border: 4px solid var(--fb-card);
+      background: #e4e6eb;
+      overflow: hidden;
+      margin-top: -64px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+      flex-shrink: 0;
+    }
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .headline-box { padding-top: 8px; max-width: 560px; }
+    .headline-box h1 { font-size: 1.75rem; font-weight: 700; }
+    .headline-bio { color: var(--fb-muted); font-size: 0.94rem; margin-top: 4px; white-space: pre-line; }
+
+    /* Tabs */
+    .tab-bar {
+      border-top: 1px solid var(--fb-border);
+      padding: 0 24px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-item {
+      border: none;
+      background: transparent;
+      color: var(--fb-muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 14px 16px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+    }
+    .tab-item:hover { background: var(--fb-hover); border-radius: 6px 6px 0 0; }
+    .tab-item.active {
+      color: var(--fb-blue);
+      border-bottom-color: var(--fb-blue);
+    }
+
+    /* Page Body */
+    .page-body {
+      max-width: 940px;
+      margin: 16px auto 56px;
+      padding: 0 16px;
+    }
+    .section-view { display: none; }
+    .section-view.active { display: block; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 335px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .two-col { grid-template-columns: 1fr; }
+      .cover-photo { height: 195px; }
+      .avatar-frame { width: 120px; height: 120px; margin-top: -50px; }
+    }
+
+    .card {
+      background: var(--fb-card);
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card-heading {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .detail-line {
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+    .detail-key { color: var(--fb-muted); font-weight: 600; }
+
+    /* Social Link Buttons */
+    .social-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    a.social-btn {
+      text-decoration: none;
+      background: var(--fb-blue);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 9px 16px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    a.social-btn:hover { background: var(--fb-blue-hover); }
+
+    /* Feed & Drama Cards */
+    .feed-item {
+      background: var(--fb-card);
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .feed-top {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .feed-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .feed-user img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #e4e6eb;
+    }
+    .feed-user-name { font-weight: 600; font-size: 0.94rem; }
+    .feed-sub { font-size: 0.78rem; color: var(--fb-muted); }
+    .date-tag {
+      background: var(--fb-blue-soft);
+      color: var(--fb-blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 12px;
+    }
+    .feed-text {
+      padding: 0 16px 12px;
+      font-size: 0.94rem;
+      white-space: pre-line;
+    }
+    .feed-image {
+      width: 100%;
+      max-height: 450px;
+      object-fit: cover;
+      display: block;
+      background: #e4e6eb;
+    }
+    .feed-footer {
+      padding: 10px 16px;
+      border-top: 1px solid var(--fb-border);
+      background: #f7f8fa;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .drama-label { font-size: 0.88rem; font-weight: 600; }
+    a.link-btn {
+      text-decoration: none;
+      background: var(--fb-blue);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 6px;
+    }
+    a.link-btn:hover { background: var(--fb-blue-hover); }
+
+    /* Work Links */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    a.work-card {
+      text-decoration: none;
+      border: 1px solid var(--fb-border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: var(--fb-text);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    a.work-card:hover { background: var(--fb-hover); color: var(--fb-blue); }
+
+    .empty-note {
+      text-align: center;
+      padding: 20px;
+      color: var(--fb-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Admin Modal & Editor Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--fb-card);
+      width: 100%;
+      max-width: 400px;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+    .modal-box h3 { font-size: 1.15rem; margin-bottom: 12px; }
+    .field-label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--fb-muted); margin: 10px 0 4px; }
+    .input-ctrl, .textarea-ctrl {
+      width: 100%;
+      border: 1px solid var(--fb-border);
+      border-radius: 6px;
+      padding: 9px 10px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    .textarea-ctrl { min-height: 70px; resize: vertical; }
+    .btn-row { display: flex; gap: 8px; margin-top: 14px; justify-content: flex-end; }
+    .btn-primary {
+      border: none;
+      background: var(--fb-blue);
+      color: #fff;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--fb-blue-hover); }
+    .btn-secondary {
+      border: 1px solid var(--fb-border);
+      background: var(--fb-bg);
+      color: var(--fb-text);
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-danger {
+      border: none;
+      background: var(--danger);
+      color: #fff;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .editor-panel {
+      display: none;
+      max-width: 940px;
+      margin: 20px auto 64px;
+      padding: 0 16px;
+    }
+    .editor-panel.visible { display: block; }
+    .editor-banner {
+      background: var(--fb-blue);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .editor-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .sub-editor-card {
+      border: 1px solid var(--fb-border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fafbfc;
+    }
+    .sub-editor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .status-text { font-size: 0.86rem; font-weight: 600; margin-top: 8px; color: var(--fb-blue); }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="fb-mark">f</div>
+      <span class="nav-title" id="navBrandText">Profile</span>
+    </div>
+    <div class="nav-right">
+      <div class="lang-box" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" id="langEnBtn">EN</button>
+        <button type="button" class="lang-btn" id="langBnBtn">বাংলা</button>
+      </div>
+      <button type="button" class="admin-trigger-btn" id="adminToggleBtn">Admin</button>
+    </div>
+  </header>
+
+  <!-- Profile Header -->
+  <div class="header-wrap">
+    <div class="header-inner">
+      <div class="cover-photo" id="coverPhoto"></div>
+      <div class="profile-info-bar">
+        <div class="avatar-frame">
+          <img src="" alt="Avatar" id="avatarPhoto" />
+        </div>
+        <div class="headline-box">
+          <h1 id="displayName">Your Name</h1>
+          <p class="headline-bio" id="displayBio"></p>
+        </div>
+      </div>
+
+      <nav class="tab-bar" role="tablist">
+        <button type="button" class="tab-item active" data-tab="posts" id="tabPosts">Posts</button>
+        <button type="button" class="tab-item" data-tab="about" id="tabAbout">About</button>
+        <button type="button" class="tab-item" data-tab="dramas" id="tabDramas">Dramas</button>
+        <button type="button" class="tab-item" data-tab="social" id="tabSocial">Social Media</button>
+        <button type="button" class="tab-item" data-tab="works" id="tabWorks">Work Links</button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Visitor Profile Content -->
+  <main class="page-body">
+    <div class="section-view active" id="view-posts">
+      <div class="two-col">
+        <aside>
+          <div class="card">
+            <h2 class="card-heading" id="sideIntroHeading">Intro</h2>
+            <div id="sideIntroContent"></div>
+          </div>
+          <div class="card">
+            <h2 class="card-heading" id="sideSocialHeading">Social Media</h2>
+            <div class="social-wrap" id="sideSocialContent"></div>
+          </div>
+        </aside>
+        <section id="timelineFeed"></section>
+      </div>
+    </div>
+
+    <div class="section-view" id="view-about">
+      <div class="card">
+        <h2 class="card-heading" id="aboutTabHeading">Personal Details</h2>
+        <div id="aboutTabContent"></div>
+      </div>
+    </div>
+
+    <div class="section-view" id="view-dramas">
+      <div class="card">
+        <h2 class="card-heading" id="upcomingHeading">Upcoming Dramas & Launch Dates</h2>
+        <div id="upcomingDramaContainer"></div>
+      </div>
+      <div class="card">
+        <h2 class="card-heading" id="releasedHeading">Dramas Worked On</h2>
+        <div id="releasedDramaContainer"></div>
+      </div>
+    </div>
+
+    <div class="section-view" id="view-social">
+      <div class="card">
+        <h2 class="card-heading" id="socialTabHeading">Social Media Links</h2>
+        <div class="social-wrap" id="fullSocialContent"></div>
+      </div>
+    </div>
+
+    <div class="section-view" id="view-works">
+      <div class="card">
+        <h2 class="card-heading" id="worksTabHeading">Work Platforms & Project Links</h2>
+        <div class="work-grid" id="worksTabContent"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal-box">
+      <h3 id="loginModalTitle">Admin Login</h3>
+      <label class="field-label" for="adminPassword">Admin Password</label>
+      <input type="password" id="adminPassword" class="input-ctrl" placeholder="Enter admin password" />
+      <label class="field-label" for="jsonbinMasterKey">JSONBin X-Master-Key (for saving online)</label>
+      <input type="password" id="jsonbinMasterKey" class="input-ctrl" placeholder="$2a$10$..." />
+      <div class="status-text" id="loginError"></div>
+      <div class="btn-row">
+        <button type="button" class="btn-secondary" id="closeLoginBtn">Cancel</button>
+        <button type="button" class="btn-primary" id="submitLoginBtn">Login</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner Editor Panel -->
+  <section class="editor-panel" id="editorPanel">
+    <div class="editor-banner">
+      <strong id="editorBannerText">Admin Editor Active (JSONBin: 6b1e756a9ae09061bbab5c96)</strong>
+      <button type="button" class="btn-secondary" id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="card">
+      <h2 class="card-heading">JSONBin Connection</h2>
+      <label class="field-label" for="edMasterKey">X-Master-Key</label>
+      <input type="password" id="edMasterKey" class="input-ctrl" placeholder="Paste your JSONBin Master Key" />
+    </div>
+
+    <div class="card">
+      <h2 class="card-heading">Profile & Personal Info</h2>
+      <div class="editor-grid-2">
+        <div>
+          <label class="field-label">Name (English)</label>
+          <input type="text" id="edNameEn" class="input-ctrl" />
+        </div>
+        <div>
+          <label class="field-label">Name (বাংলা)</label>
+          <input type="text" id="edNameBn" class="input-ctrl" />
+        </div>
+      </div>
+      <div class="editor-grid-2">
+        <div>
+          <label class="field-label">Bio (English)</label>
+          <textarea id="edBioEn" class="textarea-ctrl"></textarea>
+        </div>
+        <div>
+          <label class="field-label">Bio (বাংলা)</label>
+          <textarea id="edBioBn" class="textarea-ctrl"></textarea>
+        </div>
+      </div>
+      <div class="editor-grid-2">
+        <div>
+          <label class="field-label">Date of Birth</label>
+          <input type="text" id="edDob" class="input-ctrl" placeholder="e.g. 16 Feb 2006" />
+        </div>
+        <div>
+          <label class="field-label">Phone Number</label>
+          <input type="text" id="edPhone" class="input-ctrl" placeholder="+880..." />
+        </div>
+      </div>
+      <div class="editor-grid-2">
+        <div>
+          <label class="field-label">Avatar Image URL</label>
+          <input type="url" id="edAvatar" class="input-ctrl" placeholder="https://..." />
+        </div>
+        <div>
+          <label class="field-label">Cover Image URL</label>
+          <input type="url" id="edCover" class="input-ctrl" placeholder="https://..." />
+        </div>
+      </div>
+      <label class="field-label">
+        <input type="checkbox" id="edShowPhone" /> Show phone number on profile
+      </label>
+    </div>
+
+    <div class="card">
+      <h2 class="card-heading">Social Media Buttons</h2>
+      <div id="edSocialList"></div>
+      <button type="button" class="btn-secondary" id="addSocialItemBtn">+ Add Social Link</button>
+    </div>
+
+    <div class="card">
+      <h2 class="card-heading">Upcoming Dramas (Thumbnail + Launch Date)</h2>
+      <div id="edUpcomingList"></div>
+      <button type="button" class="btn-secondary" id="addUpcomingItemBtn">+ Add Upcoming Drama</button>
+    </div>
+
+    <div class="card">
+      <h2 class="card-heading">Dramas Worked On (Thumbnail + Watch Link Button)</h2>
+      <div id="edReleasedList"></div>
+      <button type="button" class="btn-secondary" id="addReleasedItemBtn">+ Add Released Drama</button>
+    </div>
+
+    <div class="card">
+      <h2 class="card-heading">Work & Project Links</h2>
+      <div id="edWorksList"></div>
+      <button type="button" class="btn-secondary" id="addWorkItemBtn">+ Add Work Link</button>
+    </div>
+
+    <div class="card">
+      <h2 class="card-heading">Personal Posts</h2>
+      <div id="edPostsList"></div>
+      <button type="button" class="btn-secondary" id="addPostItemBtn">+ Add Post</button>
+    </div>
+
+    <div class="card">
+      <button type="button" class="btn-primary" id="saveAllBtn" style="width:100%; padding:12px;">Save Changes</button>
+      <div class="status-text" id="saveStatusText"></div>
+    </div>
+  </section>
+
+  <script>
+    const JSONBIN_BIN_ID = "6b1e756a9ae09061bbab5c96";
+    const JSONBIN_READ_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`;
+    const JSONBIN_WRITE_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
+    const ADMIN_PASSCODE = "admin123";
+    const MASTER_KEY_STORAGE = "jsonbin_x_master_key_v1";
+    const AUTH_SESSION_KEY = "fb_profile_jsonbin_authed_v1";
+
+    const DEFAULT_PROFILE_DATA = {
+      profile: {
+        name: { en: "Your Name", bn: "আপনার নাম" },
+        bio: {
+          en: "Performer & creator sharing drama updates, release dates, and personal posts.",
+          bn: "অভিনয় ও কাজের আপডেট, রিলিজ ডেট এবং নিজস্ব পোস্ট শেয়ার করার প্রোফাইল।"
+        },
+        dob: "16 Feb 2006",
+        phone: "+880 1XXX-XXXXXX",
+        showPhone: true,
+        avatarUrl: "https://placehold.co/300x300/1877f2/ffffff?text=Profile",
+        coverUrl: ""
+      },
+      socials: [
+        { label: { en: "Facebook", bn: "ফেসবুক" }, url: "https://facebook.com" },
+        { label: { en: "YouTube", bn: "ইউটিউব" }, url: "https://youtube.com" },
+        { label: { en: "Instagram", bn: "ইনস্টাগ্রাম" }, url: "https://instagram.com" }
+      ],
+      upcomingDramas: [
+        {
+          title: { en: "Upcoming Drama Title", bn: "আপকামিং নাটকের নাম" },
+          launchDate: "Coming Soon",
+          image: "https://placehold.co/800x420/e7f3ff/1877f2?text=Upcoming+Drama+Thumbnail",
+          details: {
+            en: "Currently in production. Edit details and exact launch date from Admin.",
+            bn: "কাজ চলমান রয়েছে। অ্যাডমিন থেকে বিবরণ ও লঞ্চ ডেট এডিট করুন।"
+          }
+        }
+      ],
+      releasedDramas: [
+        {
+          title: { en: "Sample Released Drama", bn: "সম্পন্ন নাটকের নাম" },
+          url: "https://youtube.com",
+          image: "https://placehold.co/800x420/f0f2f5/050505?text=Drama+Thumbnail",
+          details: {
+            en: "Click Watch Drama below to open the drama link.",
+            bn: "নাটকটি দেখতে নিচের বাটনে ক্লিক করুন।"
+          }
+        }
+      ],
+      otherWorks: [
+        { label: { en: "Current Project / Team", bn: "বর্তমান প্রজেক্ট / টিম" }, url: "https://example.com" }
+      ],
+      posts: [
+        {
+          date: "Today",
+          image: "",
+          text: {
+            en: "Welcome to my personal profile. Click Admin at the top to edit everything.",
+            bn: "আমার পার্সোনাল প্রোফাইলে স্বাগতম। সবকিছু এডিট করতে উপরে Admin বাটনে ক্লিক করুন।"
+          }
+        }
+      ]
+    };
+
+    const CACHE_KEY = "fb_profile_en_bn_cache_v2";
+    const LANG_KEY = "fb_profile_selected_lang";
+    const CACHE_TTL = 1000 * 60 * 5; // 5 minutes cache for live updates
+
+    const LABELS = {
+      en: {
+        brand: "Profile",
+        adminBtn: "Admin",
+        defaultName: "Your Name",
+        tabPosts: "Posts",
+        tabAbout: "About",
+        tabDramas: "Dramas",
+        tabSocial: "Social Media",
+        tabWorks: "Work Links",
+        intro: "Intro",
+        aboutTitle: "Personal Details",
+        bioKey: "Bio",
+        dobKey: "Date of Birth",
+        phoneKey: "Phone",
+        socialTitle: "Social Media",
+        worksTitle: "Work Platforms & Project Links",
+        upcomingTitle: "Upcoming Dramas & Launch Dates",
+        releasedTitle: "Dramas Worked On",
+        launchPrefix: "Launch Date",
+        watchBtn: "Watch Drama",
+        linkText: "Link",
+        emptyPosts: "No posts available.",
+        emptyDramas: "No dramas added yet.",
+        emptySocial: "No social links added yet.",
+        emptyWorks: "No work links added yet."
+      },
+      bn: {
+        brand: "প্রোফাইল",
+        adminBtn: "অ্যাডমিন",
+        defaultName: "আপনার নাম",
+        tabPosts: "পোস্ট",
+        tabAbout: "পরিচিতি",
+        tabDramas: "নাটক",
+        tabSocial: "সোশ্যাল মিডিয়া",
+        tabWorks: "কাজের লিংক",
+        intro: "পরিচিতি",
+        aboutTitle: "ব্যক্তিগত তথ্য",
+        bioKey: "বায়ো",
+        dobKey: "জন্মতারিখ",
+        phoneKey: "ফোন নম্বর",
+        socialTitle: "সোশ্যাল মিডিয়া",
+        worksTitle: "কাজের প্ল্যাটফর্ম ও প্রজেক্ট লিংক",
+        upcomingTitle: "আপকামিং নাটক ও লঞ্চ ডেট",
+        releasedTitle: "যেসব নাটকে কাজ করেছি",
+        launchPrefix: "লঞ্চ ডেট",
+        watchBtn: "নাটকটি দেখুন",
+        linkText: "লিংক",
+        emptyPosts: "কোনো পোস্ট যুক্ত করা হয়নি।",
+        emptyDramas: "কোনো নাটকের তথ্য যুক্ত করা হয়নি।",
+        emptySocial: "কোনো সোশ্যাল লিংক যুক্ত করা হয়নি।",
+        emptyWorks: "কোনো কাজের লিংক যুক্ত করা হয়নি।"
+      }
+    };
+
+    let currentLang = localStorage.getItem(LANG_KEY) === "bn" ? "bn" : "en";
+    let profileData = structuredClone(DEFAULT_PROFILE_DATA);
+    let isOwnerLoggedIn = sessionStorage.getItem(AUTH_SESSION_KEY) === "true";
+
+    function normalizeBinPayload(raw) {
+      const record = raw && typeof raw === "object" && raw.record ? raw.record : raw;
+      if (!record || typeof record !== "object") return structuredClone(DEFAULT_PROFILE_DATA);
+      return {
+        profile: {
+          ...structuredClone(DEFAULT_PROFILE_DATA.profile),
+          ...(record.profile || {}),
+          name: {
+            ...DEFAULT_PROFILE_DATA.profile.name,
+            ...(record.profile?.name || {})
+          },
+          bio: {
+            ...DEFAULT_PROFILE_DATA.profile.bio,
+            ...(record.profile?.bio || {})
+          }
+        },
+        socials: Array.isArray(record.socials) ? record.socials : [],
+        upcomingDramas: Array.isArray(record.upcomingDramas) ? record.upcomingDramas : [],
+        releasedDramas: Array.isArray(record.releasedDramas) ? record.releasedDramas : [],
+        otherWorks: Array.isArray(record.otherWorks) ? record.otherWorks : [],
+        posts: Array.isArray(record.posts) ? record.posts : []
+      };
+    }
+
+    function resolveText(field, lang) {
+      if (!field) return "";
+      if (typeof field === "string") return field;
+      const fallbackLang = lang === "en" ? "bn" : "en";
+      return field[lang] || field[fallbackLang] || "";
+    }
+
+    function applyLanguageUI() {
+      const t = LABELS[currentLang];
+      document.documentElement.lang = currentLang;
+      document.getElementById("langEnBtn").classList.toggle("active", currentLang === "en");
+      document.getElementById("langBnBtn").classList.toggle("active", currentLang === "bn");
+
+      document.getElementById("navBrandText").textContent = t.brand;
+      document.getElementById("adminToggleBtn").textContent = isOwnerLoggedIn ? "Editor" : t.adminBtn;
+      document.getElementById("tabPosts").textContent = t.tabPosts;
+      document.getElementById("tabAbout").textContent = t.tabAbout;
+      document.getElementById("tabDramas").textContent = t.tabDramas;
+      document.getElementById("tabSocial").textContent = t.tabSocial;
+      document.getElementById("tabWorks").textContent = t.tabWorks;
+
+      document.getElementById("sideIntroHeading").textContent = t.intro;
+      document.getElementById("aboutTabHeading").textContent = t.aboutTitle;
+      document.getElementById("sideSocialHeading").textContent = t.socialTitle;
+      document.getElementById("socialTabHeading").textContent = t.socialTitle;
+      document.getElementById("worksTabHeading").textContent = t.worksTitle;
+      document.getElementById("upcomingHeading").textContent = t.upcomingTitle;
+      document.getElementById("releasedHeading").textContent = t.releasedTitle;
+    }
+
+    document.querySelectorAll(".tab-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-item").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".section-view").forEach(v => {
+          v.classList.toggle("active", v.id === `view-${target}`);
+        });
+      });
+    });
+
+    function renderSocialButtons(container, socials) {
+      const t = LABELS[currentLang];
+      container.innerHTML = "";
+      const items = (socials || []).filter(s => s.url);
+      if (!items.length) {
+        container.innerHTML = `<div class="empty-note">${t.emptySocial}</div>`;
+        return;
+      }
+      items.forEach(s => {
+        const a = document.createElement("a");
+        a.href = s.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.className = "social-btn";
+        a.textContent = resolveText(s.label, currentLang) || t.linkText;
+        container.appendChild(a);
+      });
+    }
+
+    function buildDramaCard(item, ownerName, avatarUrl, upcoming) {
+      const t = LABELS[currentLang];
+      const title = resolveText(item.title, currentLang);
+      const desc = resolveText(item.details, currentLang);
+      const launch = resolveText(item.launchDate, currentLang) || item.launchDate || "";
+      const card = document.createElement("article");
+      card.className = "feed-item";
+
+      card.innerHTML = `
+        <div class="feed-top">
+          <div class="feed-user">
+            <img src="${avatarUrl}" alt="${ownerName}" />
+            <div>
+              <div class="feed-user-name">${ownerName}</div>
+              <div class="feed-sub">${title}</div>
+            </div>
+          </div>
+          ${launch ? `<span class="date-tag">${t.launchPrefix}: ${launch}</span>` : ""}
+        </div>
+        ${desc ? `<div class="feed-text">${desc}</div>` : ""}
+        ${item.image ? `<img src="${item.image}" alt="${title}" class="feed-image" />` : ""}
+        <div class="feed-footer">
+          <span class="drama-label">${title}</span>
+          ${!upcoming && item.url
+            ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="link-btn">${t.watchBtn}</a>`
+            : ""}
+        </div>
+      `;
+      return card;
+    }
+
+    function buildPostCard(post, ownerName, avatarUrl) {
+      const text = resolveText(post.text, currentLang);
+      const dateStr = resolveText(post.date, currentLang) || post.date || "";
+      const card = document.createElement("article");
+      card.className = "feed-item";
+      card.innerHTML = `
+        <div class="feed-top">
+          <div class="feed-user">
+            <img src="${avatarUrl}" alt="${ownerName}" />
+            <div>
+              <div class="feed-user-name">${ownerName}</div>
+              <div class="feed-sub">${dateStr}</div>
+            </div>
+          </div>
+        </div>
+        ${text ? `<div class="feed-text">${text}</div>` : ""}
+        ${post.image ? `<img src="${post.image}" alt="Post" class="feed-image" />` : ""}
+      `;
+      return card;
+    }
+
+    function renderProfile(data) {
+      applyLanguageUI();
+      if (!data) return;
+
+      const t = LABELS[currentLang];
+      const p = data.profile || {};
+      const fallbackAvatar = "https://placehold.co/300x300/1877f2/ffffff?text=Profile";
+      const avatarSrc = p.avatarUrl || fallbackAvatar;
+
+      if (p.coverUrl) {
+        document.getElementById("coverPhoto").style.backgroundImage = `url('${p.coverUrl}')`;
+      } else {
+        document.getElementById("coverPhoto").style.backgroundImage = "";
+      }
+      document.getElementById("avatarPhoto").src = avatarSrc;
+
+      const nameStr = resolveText(p.name, currentLang) || t.defaultName;
+      const bioStr = resolveText(p.bio, currentLang);
+      document.getElementById("displayName").textContent = nameStr;
+      document.title = nameStr;
+      document.getElementById("displayBio").textContent = bioStr;
+
+      const detailsMarkup = `
+        ${bioStr ? `<div class="detail-line"><span class="detail-key">${t.bioKey}:</span> ${bioStr}</div>` : ""}
+        ${p.dob ? `<div class="detail-line"><span class="detail-key">${t.dobKey}:</span> ${p.dob}</div>` : ""}
+        ${p.showPhone && p.phone ? `<div class="detail-line"><span class="detail-key">${t.phoneKey}:</span> ${p.phone}</div>` : ""}
+      `;
+      document.getElementById("sideIntroContent").innerHTML = detailsMarkup || `<div class="empty-note">—</div>`;
+      document.getElementById("aboutTabContent").innerHTML = detailsMarkup || `<div class="empty-note">—</div>`;
+
+      renderSocialButtons(document.getElementById("sideSocialContent"), data.socials);
+      renderSocialButtons(document.getElementById("fullSocialContent"), data.socials);
+
+      const upcoming = data.upcomingDramas || [];
+      const released = data.releasedDramas || [];
+
+      const upBox = document.getElementById("upcomingDramaContainer");
+      upBox.innerHTML = "";
+      if (!upcoming.length) {
+        upBox.innerHTML = `<div class="empty-note">${t.emptyDramas}</div>`;
+      } else {
+        upcoming.forEach(d => upBox.appendChild(buildDramaCard(d, nameStr, avatarSrc, true)));
+      }
+
+      const relBox = document.getElementById("releasedDramaContainer");
+      relBox.innerHTML = "";
+      if (!released.length) {
+        relBox.innerHTML = `<div class="empty-note">${t.emptyDramas}</div>`;
+      } else {
+        released.forEach(d => relBox.appendChild(buildDramaCard(d, nameStr, avatarSrc, false)));
+      }
+
+      const worksBox = document.getElementById("worksTabContent");
+      worksBox.innerHTML = "";
+      const works = (data.otherWorks || []).filter(w => w.url);
+      if (!works.length) {
+        worksBox.innerHTML = `<div class="empty-note">${t.emptyWorks}</div>`;
+      } else {
+        works.forEach(w => {
+          const a = document.createElement("a");
+          a.href = w.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.className = "work-card";
+          a.innerHTML = `<span>${resolveText(w.label, currentLang) || t.linkText}</span><span>↗</span>`;
+          worksBox.appendChild(a);
+        });
+      }
+
+      const feedBox = document.getElementById("timelineFeed");
+      feedBox.innerHTML = "";
+      const posts = data.posts || [];
+      if (!posts.length && !upcoming.length && !released.length) {
+        feedBox.innerHTML = `<div class="card empty-note">${t.emptyPosts}</div>`;
+      } else {
+        posts.forEach(post => feedBox.appendChild(buildPostCard(post, nameStr, avatarSrc)));
+        upcoming.forEach(d => feedBox.appendChild(buildDramaCard(d, nameStr, avatarSrc, true)));
+        released.forEach(d => feedBox.appendChild(buildDramaCard(d, nameStr, avatarSrc, false)));
+      }
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === "bn" ? "bn" : "en";
+      localStorage.setItem(LANG_KEY, currentLang);
+      renderProfile(profileData);
+    }
+
+    document.getElementById("langEnBtn").addEventListener("click", () => setLanguage("en"));
+    document.getElementById("langBnBtn").addEventListener("click", () => setLanguage("bn"));
+
+    /* Admin Editor Helpers */
+    function esc(v) {
+      return String(v || "").replace(/"/g, "&quot;");
+    }
+
+    function addSocialRow(item = {}) {
+      const wrap = document.createElement("div");
+      wrap.className = "sub-editor-card social-row-item";
+      wrap.innerHTML = `
+        <div class="sub-editor-head">
+          <span>Social Button</span>
+          <button type="button" class="btn-danger remove-row-btn">Remove</button>
+        </div>
+        <div class="editor-grid-2">
+          <input type="text" class="input-ctrl s-en" value="${esc(item.label?.en)}" placeholder="Label (EN)" />
+          <input type="text" class="input-ctrl s-bn" value="${esc(item.label?.bn)}" placeholder="লেবেল (বাংলা)" />
+        </div>
+        <input type="url" class="input-ctrl s-url" style="margin-top:8px;" value="${esc(item.url)}" placeholder="https://..." />
+      `;
+      wrap.querySelector(".remove-row-btn").addEventListener("click", () => wrap.remove());
+      document.getElementById("edSocialList").appendChild(wrap);
+    }
+
+    function addUpcomingRow(item = {}) {
+      const wrap = document.createElement("div");
+      wrap.className = "sub-editor-card upcoming-row-item";
+      wrap.innerHTML = `
+        <div class="sub-editor-head">
+          <span>Upcoming Drama</span>
+          <button type="button" class="btn-danger remove-row-btn">Remove</button>
+        </div>
+        <div class="editor-grid-2">
+          <input type="text" class="input-ctrl u-title-en" value="${esc(item.title?.en)}" placeholder="Title (EN)" />
+          <input type="text" class="input-ctrl u-title-bn" value="${esc(item.title?.bn)}" placeholder="নাটকের নাম (বাংলা)" />
+        </div>
+        <div class="editor-grid-2" style="margin-top:8px;">
+          <input type="text" class="input-ctrl u-date" value="${esc(item.launchDate)}" placeholder="Launch Date" />
+          <input type="url" class="input-ctrl u-img" value="${esc(item.image)}" placeholder="Thumbnail URL" />
+        </div>
+        <div class="editor-grid-2" style="margin-top:8px;">
+          <textarea class="textarea-ctrl u-desc-en" placeholder="Details (EN)">${item.details?.en || ""}</textarea>
+          <textarea class="textarea-ctrl u-desc-bn" placeholder="বিবরণ (বাংলা)">${item.details?.bn || ""}</textarea>
+        </div>
+      `;
+      wrap.querySelector(".remove-row-btn").addEventListener("click", () => wrap.remove());
+      document.getElementById("edUpcomingList").appendChild(wrap);
+    }
+
+    function addReleasedRow(item = {}) {
+      const wrap = document.createElement("div");
+      wrap.className = "sub-editor-card released-row-item";
+      wrap.innerHTML = `
+        <div class="sub-editor-head">
+          <span>Released Drama</span>
+          <button type="button" class="btn-danger remove-row-btn">Remove</button>
+        </div>
+        <div class="editor-grid-2">
+          <input type="text" class="input-ctrl r-title-en" value="${esc(item.title?.en)}" placeholder="Title (EN)" />
+          <input type="text" class="input-ctrl r-title-bn" value="${esc(item.title?.bn)}" placeholder="নাটকের নাম (বাংলা)" />
+        </div>
+        <div class="editor-grid-2" style="margin-top:8px;">
+          <input type="url" class="input-ctrl r-url" value="${esc(item.url)}" placeholder="Drama Watch URL" />
+          <input type="url" class="input-ctrl r-img" value="${esc(item.image)}" placeholder="Thumbnail URL" />
+        </div>
+        <div class="editor-grid-2" style="margin-top:8px;">
+          <textarea class="textarea-ctrl r-desc-en" placeholder="Details (EN)">${item.details?.en || ""}</textarea>
+          <textarea class="textarea-ctrl r-desc-bn" placeholder="বিবরণ (বাংলা)">${item.details?.bn || ""}</textarea>
+        </div>
+      `;
+      wrap.querySelector(".remove-row-btn").addEventListener("click", () => wrap.remove());
+      document.getElementById("edReleasedList").appendChild(wrap);
+    }
+
+    function addWorkRow(item = {}) {
+      const wrap = document.createElement("div");
+      wrap.className = "sub-editor-card work-row-item";
+      wrap.innerHTML = `
+        <div class="sub-editor-head">
+          <span>Work Link</span>
+          <button type="button" class="btn-danger remove-row-btn">Remove</button>
+        </div>
+        <div class="editor-grid-2">
+          <input type="text" class="input-ctrl w-en" value="${esc(item.label?.en)}" placeholder="Title (EN)" />
+          <input type="text" class="input-ctrl w-bn" value="${esc(item.label?.bn)}" placeholder="কাজের নাম (বাংলা)" />
+        </div>
+        <input type="url" class="input-ctrl w-url" style="margin-top:8px;" value="${esc(item.url)}" placeholder="https://..." />
+      `;
+      wrap.querySelector(".remove-row-btn").addEventListener("click", () => wrap.remove());
+      document.getElementById("edWorksList").appendChild(wrap);
+    }
+
+    function addPostRow(item = {}) {
+      const wrap = document.createElement("div");
+      wrap.className = "sub-editor-card post-row-item";
+      wrap.innerHTML = `
+        <div class="sub-editor-head">
+          <span>Post</span>
+          <button type="button" class="btn-danger remove-row-btn">Remove</button>
+        </div>
+        <div class="editor-grid-2">
+          <input type="text" class="input-ctrl p-date" value="${esc(item.date)}" placeholder="Date / Time" />
+          <input type="url" class="input-ctrl p-img" value="${esc(item.image)}" placeholder="Photo URL (Optional)" />
+        </div>
+        <div class="editor-grid-2" style="margin-top:8px;">
+          <textarea class="textarea-ctrl p-text-en" placeholder="Post text (EN)">${item.text?.en || ""}</textarea>
+          <textarea class="textarea-ctrl p-text-bn" placeholder="পোস্ট লেখা (বাংলা)">${item.text?.bn || ""}</textarea>
+        </div>
+      `;
+      wrap.querySelector(".remove-row-btn").addEventListener("click", () => wrap.remove());
+      document.getElementById("edPostsList").appendChild(wrap);
+    }
+
+    function populateEditor(data) {
+      const p = data.profile || {};
+      document.getElementById("edMasterKey").value = localStorage.getItem(MASTER_KEY_STORAGE) || "";
+      document.getElementById("edNameEn").value = p.name?.en || "";
+      document.getElementById("edNameBn").value = p.name?.bn || "";
+      document.getElementById("edBioEn").value = p.bio?.en || "";
+      document.getElementById("edBioBn").value = p.bio?.bn || "";
+      document.getElementById("edDob").value = p.dob || "";
+      document.getElementById("edPhone").value = p.phone || "";
+      document.getElementById("edAvatar").value = p.avatarUrl || "";
+      document.getElementById("edCover").value = p.coverUrl || "";
+      document.getElementById("edShowPhone").checked = Boolean(p.showPhone);
+
+      ["edSocialList", "edUpcomingList", "edReleasedList", "edWorksList", "edPostsList"].forEach(id => {
+        document.getElementById(id).innerHTML = "";
+      });
+
+      (data.socials || []).forEach(addSocialRow);
+      (data.upcomingDramas || []).forEach(addUpcomingRow);
+      (data.releasedDramas || []).forEach(addReleasedRow);
+      (data.otherWorks || []).forEach(addWorkRow);
+      (data.posts || []).forEach(addPostRow);
+    }
+
+    document.getElementById("addSocialItemBtn").addEventListener("click", () => addSocialRow());
+    document.getElementById("addUpcomingItemBtn").addEventListener("click", () => addUpcomingRow());
+    document.getElementById("addReleasedItemBtn").addEventListener("click", () => addReleasedRow());
+    document.getElementById("addWorkItemBtn").addEventListener("click", () => addWorkRow());
+    document.getElementById("addPostItemBtn").addEventListener("click", () => addPostRow());
+
+    document.getElementById("adminToggleBtn").addEventListener("click", () => {
+      if (isOwnerLoggedIn) {
+        const panel = document.getElementById("editorPanel");
+        panel.classList.toggle("visible");
+        if (panel.classList.contains("visible")) populateEditor(profileData);
+      } else {
+        document.getElementById("loginError").textContent = "";
+        document.getElementById("jsonbinMasterKey").value = localStorage.getItem(MASTER_KEY_STORAGE) || "";
+        document.getElementById("loginModal").classList.add("open");
+      }
+    });
+
+    document.getElementById("closeLoginBtn").addEventListener("click", () => {
+      document.getElementById("loginModal").classList.remove("open");
+    });
+
+    document.getElementById("submitLoginBtn").addEventListener("click", () => {
+      const errEl = document.getElementById("loginError");
+      const pass = document.getElementById("adminPassword").value;
+      const masterKey = document.getElementById("jsonbinMasterKey").value.trim();
+
+      if (pass !== ADMIN_PASSCODE) {
+        errEl.textContent = "Invalid admin password.";
+        return;
+      }
+
+      if (masterKey) {
+        localStorage.setItem(MASTER_KEY_STORAGE, masterKey);
+      }
+
+      isOwnerLoggedIn = true;
+      sessionStorage.setItem(AUTH_SESSION_KEY, "true");
+      document.getElementById("loginModal").classList.remove("open");
+      document.getElementById("adminPassword").value = "";
+      errEl.textContent = "";
+      applyLanguageUI();
+      populateEditor(profileData);
+      document.getElementById("editorPanel").classList.add("visible");
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      isOwnerLoggedIn = false;
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      document.getElementById("editorPanel").classList.remove("visible");
+      applyLanguageUI();
+    });
+
+    document.getElementById("saveAllBtn").addEventListener("click", async () => {
+      const statusEl = document.getElementById("saveStatusText");
+      statusEl.textContent = "Saving...";
+
+      const masterKey = document.getElementById("edMasterKey").value.trim();
+      if (masterKey) {
+        localStorage.setItem(MASTER_KEY_STORAGE, masterKey);
+      }
+
+      const nextData = {
+        profile: {
+          name: {
+            en: document.getElementById("edNameEn").value.trim(),
+            bn: document.getElementById("edNameBn").value.trim()
+          },
+          bio: {
+            en: document.getElementById("edBioEn").value.trim(),
+            bn: document.getElementById("edBioBn").value.trim()
+          },
+          dob: document.getElementById("edDob").value.trim(),
+          phone: document.getElementById("edPhone").value.trim(),
+          showPhone: document.getElementById("edShowPhone").checked,
+          avatarUrl: document.getElementById("edAvatar").value.trim(),
+          coverUrl: document.getElementById("edCover").value.trim()
+        },
+        socials: Array.from(document.querySelectorAll(".social-row-item")).map(el => ({
+          label: { en: el.querySelector(".s-en").value.trim(), bn: el.querySelector(".s-bn").value.trim() },
+          url: el.querySelector(".s-url").value.trim()
+        })).filter(x => x.url || x.label.en || x.label.bn),
+        upcomingDramas: Array.from(document.querySelectorAll(".upcoming-row-item")).map(el => ({
+          title: { en: el.querySelector(".u-title-en").value.trim(), bn: el.querySelector(".u-title-bn").value.trim() },
+          launchDate: el.querySelector(".u-date").value.trim(),
+          image: el.querySelector(".u-img").value.trim(),
+          details: { en: el.querySelector(".u-desc-en").value.trim(), bn: el.querySelector(".u-desc-bn").value.trim() }
+        })).filter(x => x.title.en || x.title.bn || x.image),
+        releasedDramas: Array.from(document.querySelectorAll(".released-row-item")).map(el => ({
+          title: { en: el.querySelector(".r-title-en").value.trim(), bn: el.querySelector(".r-title-bn").value.trim() },
+          url: el.querySelector(".r-url").value.trim(),
+          image: el.querySelector(".r-img").value.trim(),
+          details: { en: el.querySelector(".r-desc-en").value.trim(), bn: el.querySelector(".r-desc-bn").value.trim() }
+        })).filter(x => x.title.en || x.title.bn || x.url || x.image),
+        otherWorks: Array.from(document.querySelectorAll(".work-row-item")).map(el => ({
+          label: { en: el.querySelector(".w-en").value.trim(), bn: el.querySelector(".w-bn").value.trim() },
+          url: el.querySelector(".w-url").value.trim()
+        })).filter(x => x.url),
+        posts: Array.from(document.querySelectorAll(".post-row-item")).map(el => ({
+          date: el.querySelector(".p-date").value.trim(),
+          image: el.querySelector(".p-img").value.trim(),
+          text: { en: el.querySelector(".p-text-en").value.trim(), bn: el.querySelector(".p-text-bn").value.trim() }
+        })).filter(x => x.text.en || x.text.bn || x.image)
+      };
+
+      profileData = nextData;
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: profileData }));
+      renderProfile(profileData);
+
+      if (!masterKey) {
+        statusEl.textContent = "Saved locally in browser. Add JSONBin X-Master-Key to sync online.";
+        return;
+      }
+
+      try {
+        const res = await fetch(JSONBIN_WRITE_URL, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Master-Key": masterKey
+          },
+          body: JSON.stringify(nextData)
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        statusEl.textContent = "Saved to JSONBin successfully.";
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = "Save failed. Check X-Master-Key and Bin permissions.";
+      }
+    });
+
+    async function fetchFromJsonBin() {
+      const headers = {};
+      const savedKey = localStorage.getItem(MASTER_KEY_STORAGE);
+      if (savedKey) {
+        headers["X-Master-Key"] = savedKey;
+      }
+
+      const res = await fetch(JSONBIN_READ_URL, { headers });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const json = await res.json();
+      return normalizeBinPayload(json);
+    }
+
+    async function loadInitial() {
+      applyLanguageUI();
+
+      try {
+        const cachedRaw = localStorage.getItem(CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (Date.now() - cached.savedAt < CACHE_TTL && cached.payload) {
+            profileData = normalizeBinPayload(cached.payload);
+            renderProfile(profileData);
+            if (isOwnerLoggedIn) {
+              populateEditor(profileData);
+              document.getElementById("editorPanel").classList.add("visible");
+            }
+            return;
+          }
+        }
+
+        const remoteData = await fetchFromJsonBin();
+        profileData = remoteData;
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: profileData }));
+
+        renderProfile(profileData);
+        if (isOwnerLoggedIn) {
+          populateEditor(profileData);
+          document.getElementById("editorPanel").classList.add("visible");
+        }
+      } catch (err) {
+        console.error(err);
+        renderProfile(profileData);
+        if (isOwnerLoggedIn) {
+          populateEditor(profileData);
+          document.getElementById("editorPanel").classList.add("visible");
+        }
+      }
+    }
+
+    loadInitial();
+  </script>
+</body>
+</html>
