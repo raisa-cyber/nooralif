@@ -19,8 +19,8 @@
       --fb-muted: #65676b;
       --fb-border: #dadde1;
       --fb-hover: #f2f2f2;
-      --danger: #dc2626;
-      --verified-gold: #eab308;
+      --love-red: #e11d48;
+      --love-soft: #ffe4e6;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,7 +32,6 @@
       line-height: 1.5;
     }
 
-    /* Navbar */
     .navbar {
       position: sticky;
       top: 0;
@@ -51,16 +50,20 @@
       align-items: center;
       gap: 10px;
     }
-    .fb-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--fb-blue);
-      color: #fff;
+    .na-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f172a 0%, #1877f2 60%, #38bdf8 100%);
+      color: #ffffff;
       display: grid;
       place-items: center;
-      font-size: 1.35rem;
+      font-size: 0.92rem;
       font-weight: 800;
+      letter-spacing: 0.6px;
+      box-shadow: 0 3px 10px rgba(24, 119, 242, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      user-select: none;
     }
     .nav-title {
       font-weight: 700;
@@ -93,19 +96,7 @@
       background: var(--fb-blue);
       color: #fff;
     }
-    .admin-trigger-btn {
-      border: 1px solid var(--fb-border);
-      background: var(--fb-bg);
-      color: var(--fb-text);
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .admin-trigger-btn:hover { background: var(--fb-hover); }
 
-    /* Profile Header */
     .header-wrap {
       background: var(--fb-card);
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
@@ -121,6 +112,7 @@
       background-position: center;
       border-bottom-left-radius: 8px;
       border-bottom-right-radius: 8px;
+      cursor: pointer;
     }
     .profile-info-bar {
       padding: 0 24px 16px;
@@ -139,6 +131,7 @@
       margin-top: -64px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
       flex-shrink: 0;
+      cursor: pointer;
     }
     .avatar-frame img {
       width: 100%;
@@ -174,7 +167,6 @@
     }
     .headline-bio { color: var(--fb-muted); font-size: 0.94rem; margin-top: 4px; white-space: pre-line; }
 
-    /* Tabs */
     .tab-bar {
       border-top: 1px solid var(--fb-border);
       padding: 0 24px;
@@ -201,7 +193,6 @@
       border-bottom-color: var(--fb-blue);
     }
 
-    /* Page Body */
     .page-body {
       max-width: 940px;
       margin: 16px auto 56px;
@@ -238,10 +229,10 @@
     .detail-line {
       font-size: 0.92rem;
       margin-bottom: 8px;
+      white-space: pre-line;
     }
     .detail-key { color: var(--fb-muted); font-weight: 600; }
 
-    /* Social Link Buttons */
     .social-wrap {
       display: flex;
       flex-wrap: wrap;
@@ -255,11 +246,12 @@
       font-size: 0.88rem;
       padding: 9px 16px;
       border-radius: 6px;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     a.social-btn:hover { background: var(--fb-blue-hover); }
 
-    /* Feed & Drama Cards */
     .feed-item {
       background: var(--fb-card);
       border-radius: 8px;
@@ -307,6 +299,35 @@
       object-fit: cover;
       display: block;
       background: #e4e6eb;
+      cursor: zoom-in;
+    }
+    .feed-actions {
+      padding: 8px 16px;
+      border-top: 1px solid var(--fb-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .love-btn {
+      border: 1px solid var(--fb-border);
+      background: #fff;
+      color: var(--fb-text);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .love-btn:hover { background: var(--fb-hover); }
+    .love-btn.loved {
+      background: var(--love-soft);
+      border-color: #fda4af;
+      color: var(--love-red);
     }
     .feed-footer {
       padding: 10px 16px;
@@ -327,27 +348,36 @@
       font-weight: 600;
       padding: 8px 16px;
       border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     a.link-btn:hover { background: var(--fb-blue-hover); }
 
-    /* Work Links */
+    /* Custom Work Buttons */
     .work-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      display: flex;
+      flex-wrap: wrap;
       gap: 12px;
     }
-    a.work-card {
+    a.custom-work-btn {
       text-decoration: none;
-      border: 1px solid var(--fb-border);
+      background: var(--fb-blue);
+      color: #ffffff;
       border-radius: 8px;
-      padding: 12px 14px;
-      color: var(--fb-text);
-      font-weight: 600;
-      display: flex;
+      padding: 11px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    a.work-card:hover { background: var(--fb-hover); color: var(--fb-blue); }
+    a.custom-work-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
 
     .empty-note {
       text-align: center;
@@ -356,115 +386,50 @@
       font-size: 0.9rem;
     }
 
-    /* Admin Modal & Editor Drawer */
-    .modal-backdrop {
+    /* Image Lightbox Modal */
+    .lightbox-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(0, 0, 0, 0.88);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 80;
+      z-index: 100;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: var(--fb-card);
-      width: 100%;
-      max-width: 400px;
-      border-radius: 10px;
-      padding: 20px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-    }
-    .modal-box h3 { font-size: 1.15rem; margin-bottom: 12px; }
-    .field-label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--fb-muted); margin: 10px 0 4px; }
-    .input-ctrl, .textarea-ctrl {
-      width: 100%;
-      border: 1px solid var(--fb-border);
-      border-radius: 6px;
-      padding: 9px 10px;
-      font-size: 0.9rem;
-      font-family: inherit;
-    }
-    .textarea-ctrl { min-height: 70px; resize: vertical; }
-    .btn-row { display: flex; gap: 8px; margin-top: 14px; justify-content: flex-end; }
-    .btn-primary {
-      border: none;
-      background: var(--fb-blue);
-      color: #fff;
-      font-weight: 600;
-      padding: 9px 16px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .btn-primary:hover { background: var(--fb-blue-hover); }
-    .btn-secondary {
-      border: 1px solid var(--fb-border);
-      background: var(--fb-bg);
-      color: var(--fb-text);
-      font-weight: 600;
-      padding: 9px 14px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .btn-danger {
-      border: none;
-      background: var(--danger);
-      color: #fff;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .editor-panel {
-      display: none;
-      max-width: 940px;
-      margin: 20px auto 64px;
-      padding: 0 16px;
-    }
-    .editor-panel.visible { display: block; }
-    .editor-banner {
-      background: var(--fb-blue);
-      color: #fff;
-      padding: 12px 16px;
-      border-radius: 8px;
+    .lightbox-backdrop.open { display: flex; }
+    .lightbox-box {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
     }
-    .editor-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-    }
-    .sub-editor-card {
-      border: 1px solid var(--fb-border);
+    .lightbox-box img {
+      max-width: 100%;
+      max-height: 82vh;
       border-radius: 8px;
-      padding: 12px;
-      margin-bottom: 10px;
-      background: #fafbfc;
+      object-fit: contain;
+      background: #111;
     }
-    .sub-editor-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      font-weight: 600;
-      font-size: 0.88rem;
+    .lightbox-close {
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
     }
-    .status-text { font-size: 0.86rem; font-weight: 600; margin-top: 8px; color: var(--fb-blue); }
-    .error-text { font-size: 0.86rem; font-weight: 600; margin-top: 8px; color: var(--danger); }
   </style>
 </head>
 <body>
-  <!-- Top Bar -->
   <header class="navbar">
     <div class="nav-left">
-      <div class="fb-mark">f</div>
+      <div class="na-logo" aria-label="N.A Logo">N.A</div>
       <span class="nav-title" id="navBrandText">Profile</span>
     </div>
     <div class="nav-right">
@@ -472,16 +437,14 @@
         <button type="button" class="lang-btn active" id="langEnBtn">EN</button>
         <button type="button" class="lang-btn" id="langBnBtn">বাংলা</button>
       </div>
-      <button type="button" class="admin-trigger-btn" id="adminToggleBtn">Edit</button>
     </div>
   </header>
 
-  <!-- Profile Header -->
   <div class="header-wrap">
     <div class="header-inner">
       <div class="cover-photo" id="coverPhoto"></div>
       <div class="profile-info-bar">
-        <div class="avatar-frame">
+        <div class="avatar-frame" id="avatarFrame">
           <img src="" alt="Avatar" id="avatarPhoto" />
         </div>
         <div class="headline-box">
@@ -508,7 +471,6 @@
     </div>
   </div>
 
-  <!-- Visitor Profile Content -->
   <main class="page-body">
     <div class="section-view active" id="view-posts">
       <div class="two-col">
@@ -559,157 +521,23 @@
     </div>
   </main>
 
-  <!-- Admin Login / First-Time Password Setup Modal -->
-  <div class="modal-backdrop" id="loginModal">
-    <div class="modal-box">
-      <h3 id="loginModalTitle">Edit Login</h3>
-
-      <label class="field-label" for="adminLinkInput">Admin Link</label>
-      <input type="text" id="adminLinkInput" class="input-ctrl" placeholder="Enter admin link" />
-
-      <label class="field-label" for="adminPassword" id="passwordFieldLabel">Password</label>
-      <input type="password" id="adminPassword" class="input-ctrl" placeholder="Enter password" />
-
-      <div id="confirmPasswordWrap" style="display: none;">
-        <label class="field-label" for="confirmAdminPassword">Confirm New Password</label>
-        <input type="password" id="confirmAdminPassword" class="input-ctrl" placeholder="Re-enter password" />
-      </div>
-
-      <div id="modalMasterKeyWrap">
-        <label class="field-label" for="jsonbinMasterKey">JSONBin X-Master-Key (saved automatically)</label>
-        <input type="password" id="jsonbinMasterKey" class="input-ctrl" placeholder="$2a$10$..." />
-      </div>
-
-      <div class="error-text" id="loginError"></div>
-      <div class="btn-row">
-        <button type="button" class="btn-secondary" id="closeLoginBtn">Cancel</button>
-        <button type="button" class="btn-primary" id="submitLoginBtn">Login</button>
-      </div>
+  <!-- Image Zoom / Lightbox Modal -->
+  <div class="lightbox-backdrop" id="imageLightbox">
+    <div class="lightbox-box">
+      <img src="" alt="Full View" id="lightboxImg" />
+      <button type="button" class="lightbox-close" id="closeLightboxBtn">Close ✕</button>
     </div>
   </div>
-
-  <!-- Owner Editor Panel -->
-  <section class="editor-panel" id="editorPanel">
-    <div class="editor-banner">
-      <strong id="editorBannerText">Edit Panel Active</strong>
-      <button type="button" class="btn-secondary" id="logoutBtn">Logout</button>
-    </div>
-
-    <div class="card">
-      <h2 class="card-heading">JSONBin Connection, Admin Link & Password</h2>
-      <div class="editor-grid-2">
-        <div>
-          <label class="field-label" for="edAdminLink">Admin Link</label>
-          <input type="text" id="edAdminLink" class="input-ctrl" placeholder="Enter admin link" />
-        </div>
-        <div>
-          <label class="field-label" for="edMasterKey">X-Master-Key (Saved in Browser)</label>
-          <input type="password" id="edMasterKey" class="input-ctrl" placeholder="Paste JSONBin Master Key once" />
-        </div>
-      </div>
-      <div class="editor-grid-2" style="margin-top: 8px;">
-        <div>
-          <label class="field-label" for="edNewPassword">Change Password (Optional)</label>
-          <input type="password" id="edNewPassword" class="input-ctrl" placeholder="Enter new password to change" />
-        </div>
-        <div style="display: flex; align-items: flex-end;">
-          <button type="button" class="btn-secondary" id="updatePasswordBtn">Save Link & Password</button>
-        </div>
-      </div>
-      <div class="status-text" id="passwordUpdateStatus"></div>
-    </div>
-
-    <div class="card">
-      <h2 class="card-heading">Profile & Personal Info</h2>
-      <div class="editor-grid-2">
-        <div>
-          <label class="field-label">Name (English)</label>
-          <input type="text" id="edNameEn" class="input-ctrl" />
-        </div>
-        <div>
-          <label class="field-label">Name (বাংলা)</label>
-          <input type="text" id="edNameBn" class="input-ctrl" />
-        </div>
-      </div>
-      <div class="editor-grid-2">
-        <div>
-          <label class="field-label">Bio (English)</label>
-          <textarea id="edBioEn" class="textarea-ctrl"></textarea>
-        </div>
-        <div>
-          <label class="field-label">Bio (বাংলা)</label>
-          <textarea id="edBioBn" class="textarea-ctrl"></textarea>
-        </div>
-      </div>
-      <div class="editor-grid-2">
-        <div>
-          <label class="field-label">Date of Birth</label>
-          <input type="text" id="edDob" class="input-ctrl" placeholder="e.g. 16 Feb 2006" />
-        </div>
-        <div>
-          <label class="field-label">Phone Number</label>
-          <input type="text" id="edPhone" class="input-ctrl" placeholder="+880..." />
-        </div>
-      </div>
-      <div class="editor-grid-2">
-        <div>
-          <label class="field-label">Avatar Image URL</label>
-          <input type="url" id="edAvatar" class="input-ctrl" placeholder="https://..." />
-        </div>
-        <div>
-          <label class="field-label">Cover Image URL</label>
-          <input type="url" id="edCover" class="input-ctrl" placeholder="https://..." />
-        </div>
-      </div>
-      <label class="field-label">
-        <input type="checkbox" id="edShowPhone" /> Show phone number on profile
-      </label>
-    </div>
-
-    <div class="card">
-      <h2 class="card-heading">Social Media Buttons</h2>
-      <div id="edSocialList"></div>
-      <button type="button" class="btn-secondary" id="addSocialItemBtn">+ Add Social Link</button>
-    </div>
-
-    <div class="card">
-      <h2 class="card-heading">Upcoming Dramas (Thumbnail + Launch Date)</h2>
-      <div id="edUpcomingList"></div>
-      <button type="button" class="btn-secondary" id="addUpcomingItemBtn">+ Add Upcoming Drama</button>
-    </div>
-
-    <div class="card">
-      <h2 class="card-heading">Dramas Worked On (Thumbnail + Watch Link Button)</h2>
-      <div id="edReleasedList"></div>
-      <button type="button" class="btn-secondary" id="addReleasedItemBtn">+ Add Released Drama</button>
-    </div>
-
-    <div class="card">
-      <h2 class="card-heading">Work & Project Links</h2>
-      <div id="edWorksList"></div>
-      <button type="button" class="btn-secondary" id="addWorkItemBtn">+ Add Work Link</button>
-    </div>
-
-    <div class="card">
-      <h2 class="card-heading">Personal Posts</h2>
-      <div id="edPostsList"></div>
-      <button type="button" class="btn-secondary" id="addPostItemBtn">+ Add Post</button>
-    </div>
-
-    <div class="card">
-      <button type="button" class="btn-primary" id="saveAllBtn" style="width:100%; padding:12px;">Save Changes</button>
-      <div class="status-text" id="saveStatusText"></div>
-    </div>
-  </section>
 
   <script>
     const JSONBIN_BIN_ID = "6b1e756a9ae09061bbab5c96";
     const JSONBIN_READ_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`;
     const JSONBIN_WRITE_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
-    const ADMIN_PASS_STORAGE = "fb_profile_admin_pass_hash_v1";
-    const ADMIN_LINK_STORAGE = "fb_profile_admin_link_v1";
     const MASTER_KEY_STORAGE = "jsonbin_x_master_key_v1";
-    const AUTH_SESSION_KEY = "fb_profile_jsonbin_authed_v1";
+    const CACHE_KEY = "fb_profile_en_bn_cache_v2";
+    const LANG_KEY = "fb_profile_selected_lang";
+    const LOVED_ITEMS_KEY = "fb_profile_user_loved_items_v1";
+    const CACHE_TTL = 1000 * 60 * 3;
 
     const VERIFIED_BADGE_SVG = `
       <span class="verified-badge-sm" title="Verified" aria-label="Verified">
@@ -727,62 +555,30 @@
           en: "Performer & creator sharing drama updates, release dates, and personal posts.",
           bn: "অভিনয় ও কাজের আপডেট, রিলিজ ডেট এবং নিজস্ব পোস্ট শেয়ার করার প্রোফাইল।"
         },
+        role: { en: "", bn: "" },
+        address: { en: "", bn: "" },
+        hometown: { en: "", bn: "" },
+        education: { en: "", bn: "" },
+        relationship: { en: "", bn: "" },
+        email: "",
         dob: "16 Feb 2006",
         phone: "+880 1XXX-XXXXXX",
         showPhone: true,
+        extraInfo: { en: "", bn: "" },
         avatarUrl: "https://placehold.co/300x300/1877f2/ffffff?text=Profile",
         coverUrl: ""
       },
-      socials: [
-        { label: { en: "Facebook", bn: "ফেসবুক" }, url: "https://facebook.com" },
-        { label: { en: "YouTube", bn: "ইউটিউব" }, url: "https://youtube.com" },
-        { label: { en: "Instagram", bn: "ইনস্টাগ্রাম" }, url: "https://instagram.com" }
-      ],
-      upcomingDramas: [
-        {
-          title: { en: "Upcoming Drama Title", bn: "আপকামিং নাটকের নাম" },
-          launchDate: "Coming Soon",
-          image: "https://placehold.co/800x420/e7f3ff/1877f2?text=Upcoming+Drama+Thumbnail",
-          details: {
-            en: "Currently in production. Edit details and exact launch date from Edit.",
-            bn: "কাজ চলমান রয়েছে। Edit থেকে বিবরণ ও লঞ্চ ডেট এডিট করুন।"
-          }
-        }
-      ],
-      releasedDramas: [
-        {
-          title: { en: "Sample Released Drama", bn: "সম্পন্ন নাটকের নাম" },
-          url: "https://youtube.com",
-          image: "https://placehold.co/800x420/f0f2f5/050505?text=Drama+Thumbnail",
-          details: {
-            en: "Click Watch Drama below to open the drama link.",
-            bn: "নাটকটি দেখতে নিচের বাটনে ক্লিক করুন।"
-          }
-        }
-      ],
-      otherWorks: [
-        { label: { en: "Current Project / Team", bn: "বর্তমান প্রজেক্ট / টিম" }, url: "https://example.com" }
-      ],
-      posts: [
-        {
-          date: "Today",
-          image: "",
-          text: {
-            en: "Welcome to my personal profile. Click Edit at the top to update everything.",
-            bn: "আমার পার্সোনাল প্রোফাইলে স্বাগতম। সবকিছু এডিট করতে উপরে Edit বাটনে ক্লিক করুন।"
-          }
-        }
-      ]
+      socials: [],
+      upcomingDramas: [],
+      releasedDramas: [],
+      otherWorks: [],
+      posts: [],
+      reactions: {}
     };
-
-    const CACHE_KEY = "fb_profile_en_bn_cache_v2";
-    const LANG_KEY = "fb_profile_selected_lang";
-    const CACHE_TTL = 1000 * 60 * 5;
 
     const LABELS = {
       en: {
         brand: "Profile",
-        editBtn: "Edit",
         defaultName: "Your Name",
         tabPosts: "Posts",
         tabAbout: "About",
@@ -792,14 +588,19 @@
         intro: "Intro",
         aboutTitle: "Personal Details",
         bioKey: "Bio",
+        roleKey: "Work / Role",
+        addressKey: "Current Address",
+        hometownKey: "Hometown",
+        educationKey: "Education",
+        relationshipKey: "Relationship",
+        emailKey: "Email",
         dobKey: "Date of Birth",
         phoneKey: "Phone",
-        socialTitle: "Social Media",
-        worksTitle: "Work Platforms & Project Links",
-        upcomingTitle: "Upcoming Dramas & Launch Dates",
-        releasedTitle: "Dramas Worked On",
+        extraKey: "More Details",
         launchPrefix: "Launch Date",
         watchBtn: "Watch Drama",
+        openBtn: "Open Link",
+        loveLabel: "Love",
         linkText: "Link",
         emptyPosts: "No posts available.",
         emptyDramas: "No dramas added yet.",
@@ -808,7 +609,6 @@
       },
       bn: {
         brand: "প্রোফাইল",
-        editBtn: "Edit",
         defaultName: "আপনার নাম",
         tabPosts: "পোস্ট",
         tabAbout: "পরিচিতি",
@@ -818,14 +618,19 @@
         intro: "পরিচিতি",
         aboutTitle: "ব্যক্তিগত তথ্য",
         bioKey: "বায়ো",
+        roleKey: "পেশা / কাজ",
+        addressKey: "বর্তমান ঠিকানা",
+        hometownKey: "নিজ জেলা / বাড়ি",
+        educationKey: "শিক্ষা",
+        relationshipKey: "সম্পর্ক",
+        emailKey: "ইমেইল",
         dobKey: "জন্মতারিখ",
         phoneKey: "ফোন নম্বর",
-        socialTitle: "সোশ্যাল মিডিয়া",
-        worksTitle: "কাজের প্ল্যাটফর্ম ও প্রজেক্ট লিংক",
-        upcomingTitle: "আপকামিং নাটক ও লঞ্চ ডেট",
-        releasedTitle: "যেসব নাটকে কাজ করেছি",
+        extraKey: "অতিরিক্ত তথ্য",
         launchPrefix: "লঞ্চ ডেট",
         watchBtn: "নাটকটি দেখুন",
+        openBtn: "লিংক খুলুন",
+        loveLabel: "লাভ",
         linkText: "লিংক",
         emptyPosts: "কোনো পোস্ট যুক্ত করা হয়নি।",
         emptyDramas: "কোনো নাটকের তথ্য যুক্ত করা হয়নি।",
@@ -836,54 +641,49 @@
 
     let currentLang = localStorage.getItem(LANG_KEY) === "bn" ? "bn" : "en";
     let profileData = structuredClone(DEFAULT_PROFILE_DATA);
-    let isOwnerLoggedIn = sessionStorage.getItem(AUTH_SESSION_KEY) === "true";
+    let lovedIds = new Set(JSON.parse(localStorage.getItem(LOVED_ITEMS_KEY) || "[]"));
+    let isSyncingLove = false;
 
-    function hashPassword(text) {
-      let h1 = 0x811c9dc5;
-      let h2 = 0x01000193;
-      for (let i = 0; i < text.length; i++) {
-        const ch = text.charCodeAt(i);
-        h1 ^= ch;
-        h1 = Math.imul(h1, 0x01000193);
-        h2 ^= ch;
-        h2 = Math.imul(h2, 0x85ebca6b);
+    function openLightbox(src) {
+      if (!src) return;
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("imageLightbox").classList.add("open");
+    }
+
+    document.getElementById("closeLightboxBtn").addEventListener("click", () => {
+      document.getElementById("imageLightbox").classList.remove("open");
+    });
+
+    document.getElementById("imageLightbox").addEventListener("click", (e) => {
+      if (e.target.id === "imageLightbox") {
+        e.currentTarget.classList.remove("open");
       }
-      return `${(h1 >>> 0).toString(16)}_${(h2 >>> 0).toString(16)}_${text.length}`;
-    }
-
-    function getStoredPasswordHash() {
-      return localStorage.getItem(ADMIN_PASS_STORAGE) || "";
-    }
-
-    function isPasswordAlreadySetup() {
-      return Boolean(getStoredPasswordHash());
-    }
-
-    function getStoredAdminLink() {
-      return localStorage.getItem(ADMIN_LINK_STORAGE) || "";
-    }
+    });
 
     function normalizeBinPayload(raw) {
       const record = raw && typeof raw === "object" && raw.record ? raw.record : raw;
       if (!record || typeof record !== "object") return structuredClone(DEFAULT_PROFILE_DATA);
+      const dp = DEFAULT_PROFILE_DATA.profile;
+      const rp = record.profile || {};
       return {
         profile: {
-          ...structuredClone(DEFAULT_PROFILE_DATA.profile),
-          ...(record.profile || {}),
-          name: {
-            ...DEFAULT_PROFILE_DATA.profile.name,
-            ...(record.profile?.name || {})
-          },
-          bio: {
-            ...DEFAULT_PROFILE_DATA.profile.bio,
-            ...(record.profile?.bio || {})
-          }
+          ...structuredClone(dp),
+          ...rp,
+          name: { ...dp.name, ...(rp.name || {}) },
+          bio: { ...dp.bio, ...(rp.bio || {}) },
+          role: { ...dp.role, ...(rp.role || {}) },
+          address: { ...dp.address, ...(rp.address || {}) },
+          hometown: { ...dp.hometown, ...(rp.hometown || {}) },
+          education: { ...dp.education, ...(rp.education || {}) },
+          relationship: { ...dp.relationship, ...(rp.relationship || {}) },
+          extraInfo: { ...dp.extraInfo, ...(rp.extraInfo || {}) }
         },
         socials: Array.isArray(record.socials) ? record.socials : [],
         upcomingDramas: Array.isArray(record.upcomingDramas) ? record.upcomingDramas : [],
         releasedDramas: Array.isArray(record.releasedDramas) ? record.releasedDramas : [],
         otherWorks: Array.isArray(record.otherWorks) ? record.otherWorks : [],
-        posts: Array.isArray(record.posts) ? record.posts : []
+        posts: Array.isArray(record.posts) ? record.posts : [],
+        reactions: record.reactions && typeof record.reactions === "object" ? record.reactions : {}
       };
     }
 
@@ -901,7 +701,6 @@
       document.getElementById("langBnBtn").classList.toggle("active", currentLang === "bn");
 
       document.getElementById("navBrandText").textContent = t.brand;
-      document.getElementById("adminToggleBtn").textContent = t.editBtn;
       document.getElementById("tabPosts").textContent = t.tabPosts;
       document.getElementById("tabAbout").textContent = t.tabAbout;
       document.getElementById("tabDramas").textContent = t.tabDramas;
@@ -928,30 +727,103 @@
       });
     });
 
+    async function syncReactionsToBin() {
+      if (isSyncingLove) return;
+      isSyncingLove = true;
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: profileData }));
+      const masterKey = localStorage.getItem(MASTER_KEY_STORAGE);
+      if (masterKey) {
+        try {
+          await fetch(JSONBIN_WRITE_URL, {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Master-Key": masterKey
+            },
+            body: JSON.stringify(profileData)
+          });
+        } catch (err) {
+          console.error(err);
+        }
+      }
+      isSyncingLove = false;
+    }
+
+    function createLoveControl(itemId, actionLinkUrl = "", actionLinkLabel = "") {
+      const t = LABELS[currentLang];
+      const count = Math.max(0, Number(profileData.reactions?.[itemId] || 0));
+      const isLoved = lovedIds.has(itemId);
+
+      const wrap = document.createElement("div");
+      wrap.className = "feed-actions";
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `love-btn ${isLoved ? "loved" : ""}`;
+      btn.innerHTML = `<span>${isLoved ? "❤️" : "🤍"}</span><span>${t.loveLabel}</span><span>(${count})</span>`;
+
+      btn.addEventListener("click", async () => {
+        const currentCount = Math.max(0, Number(profileData.reactions?.[itemId] || 0));
+        if (!profileData.reactions) profileData.reactions = {};
+
+        if (lovedIds.has(itemId)) {
+          lovedIds.delete(itemId);
+          profileData.reactions[itemId] = Math.max(0, currentCount - 1);
+        } else {
+          lovedIds.add(itemId);
+          profileData.reactions[itemId] = currentCount + 1;
+        }
+
+        localStorage.setItem(LOVED_ITEMS_KEY, JSON.stringify(Array.from(lovedIds)));
+        renderProfile(profileData);
+        await syncReactionsToBin();
+      });
+
+      wrap.appendChild(btn);
+
+      const cleanUrl = String(actionLinkUrl || "").trim();
+      if (cleanUrl) {
+        const linkEl = document.createElement("a");
+        linkEl.href = cleanUrl;
+        linkEl.target = "_blank";
+        linkEl.rel = "noopener noreferrer";
+        linkEl.className = "link-btn";
+        linkEl.textContent = actionLinkLabel || t.openBtn;
+        wrap.appendChild(linkEl);
+      }
+
+      return wrap;
+    }
+
     function renderSocialButtons(container, socials) {
       const t = LABELS[currentLang];
       container.innerHTML = "";
-      const items = (socials || []).filter(s => s.url);
+      const items = (socials || []).filter(s => String(s.url || "").trim());
       if (!items.length) {
         container.innerHTML = `<div class="empty-note">${t.emptySocial}</div>`;
         return;
       }
       items.forEach(s => {
         const a = document.createElement("a");
-        a.href = s.url;
+        a.href = s.url.trim();
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         a.className = "social-btn";
-        a.textContent = resolveText(s.label, currentLang) || t.linkText;
+        if (s.color) a.style.background = s.color;
+        const iconPrefix = s.icon ? `${s.icon} ` : "";
+        a.textContent = `${iconPrefix}${resolveText(s.label, currentLang) || t.linkText}`.trim();
         container.appendChild(a);
       });
     }
 
-    function buildDramaCard(item, ownerName, avatarUrl, upcoming) {
+    function buildDramaCard(item, index, ownerName, avatarUrl, upcoming) {
       const t = LABELS[currentLang];
       const title = resolveText(item.title, currentLang);
-      const desc = resolveText(item.details, currentLang);
+      const caption = resolveText(item.caption, currentLang) || resolveText(item.details, currentLang);
       const launch = resolveText(item.launchDate, currentLang) || item.launchDate || "";
+      const dramaLink = String(item.url || "").trim();
+      const itemId = item.id || `${upcoming ? "up" : "rel"}_${index}_${title}`;
+
       const card = document.createElement("article");
       card.className = "feed-item";
 
@@ -966,21 +838,33 @@
           </div>
           ${launch ? `<span class="date-tag">${t.launchPrefix}: ${launch}</span>` : ""}
         </div>
-        ${desc ? `<div class="feed-text">${desc}</div>` : ""}
+        ${caption ? `<div class="feed-text">${caption}</div>` : ""}
         ${item.image ? `<img src="${item.image}" alt="${title}" class="feed-image" />` : ""}
         <div class="feed-footer">
           <span class="drama-label">${title}</span>
-          ${!upcoming && item.url
-            ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="link-btn">${t.watchBtn}</a>`
+          ${dramaLink
+            ? `<a href="${dramaLink}" target="_blank" rel="noopener noreferrer" class="link-btn">${resolveText(item.buttonText, currentLang) || t.watchBtn}</a>`
             : ""}
         </div>
       `;
+
+      const imgEl = card.querySelector(".feed-image");
+      if (imgEl) {
+        imgEl.addEventListener("click", () => openLightbox(item.image));
+      }
+
+      card.insertBefore(createLoveControl(itemId), card.querySelector(".feed-footer"));
       return card;
     }
 
-    function buildPostCard(post, ownerName, avatarUrl) {
-      const text = resolveText(post.text, currentLang);
+    function buildPostCard(post, index, ownerName, avatarUrl) {
+      const t = LABELS[currentLang];
+      const caption = resolveText(post.caption, currentLang) || resolveText(post.text, currentLang);
       const dateStr = resolveText(post.date, currentLang) || post.date || "";
+      const postLinkUrl = String(post.linkUrl || post.url || "").trim();
+      const postLinkLabel = resolveText(post.linkLabel, currentLang) || resolveText(post.buttonText, currentLang) || t.openBtn;
+      const itemId = post.id || `post_${index}_${dateStr}`;
+
       const card = document.createElement("article");
       card.className = "feed-item";
       card.innerHTML = `
@@ -993,10 +877,41 @@
             </div>
           </div>
         </div>
-        ${text ? `<div class="feed-text">${text}</div>` : ""}
+        ${caption ? `<div class="feed-text">${caption}</div>` : ""}
         ${post.image ? `<img src="${post.image}" alt="Post" class="feed-image" />` : ""}
       `;
+
+      const imgEl = card.querySelector(".feed-image");
+      if (imgEl) {
+        imgEl.addEventListener("click", () => openLightbox(post.image));
+      }
+
+      card.appendChild(createLoveControl(itemId, postLinkUrl, postLinkLabel));
       return card;
+    }
+
+    function buildDetailsMarkup(p, bioStr, includeExtended) {
+      const t = LABELS[currentLang];
+      const roleStr = resolveText(p.role, currentLang);
+      const addressStr = resolveText(p.address, currentLang);
+      const hometownStr = resolveText(p.hometown, currentLang);
+      const educationStr = resolveText(p.education, currentLang);
+      const relationshipStr = resolveText(p.relationship, currentLang);
+      const extraStr = resolveText(p.extraInfo, currentLang);
+
+      const lines = [];
+      if (bioStr) lines.push(`<div class="detail-line"><span class="detail-key">${t.bioKey}:</span> ${bioStr}</div>`);
+      if (roleStr) lines.push(`<div class="detail-line"><span class="detail-key">${t.roleKey}:</span> ${roleStr}</div>`);
+      if (addressStr) lines.push(`<div class="detail-line"><span class="detail-key">${t.addressKey}:</span> ${addressStr}</div>`);
+      if (includeExtended && hometownStr) lines.push(`<div class="detail-line"><span class="detail-key">${t.hometownKey}:</span> ${hometownStr}</div>`);
+      if (includeExtended && educationStr) lines.push(`<div class="detail-line"><span class="detail-key">${t.educationKey}:</span> ${educationStr}</div>`);
+      if (includeExtended && relationshipStr) lines.push(`<div class="detail-line"><span class="detail-key">${t.relationshipKey}:</span> ${relationshipStr}</div>`);
+      if (p.dob) lines.push(`<div class="detail-line"><span class="detail-key">${t.dobKey}:</span> ${p.dob}</div>`);
+      if (p.showPhone && p.phone) lines.push(`<div class="detail-line"><span class="detail-key">${t.phoneKey}:</span> ${p.phone}</div>`);
+      if (includeExtended && p.email) lines.push(`<div class="detail-line"><span class="detail-key">${t.emailKey}:</span> ${p.email}</div>`);
+      if (includeExtended && extraStr) lines.push(`<div class="detail-line"><span class="detail-key">${t.extraKey}:</span> ${extraStr}</div>`);
+
+      return lines.join("");
     }
 
     function renderProfile(data) {
@@ -1008,12 +923,17 @@
       const fallbackAvatar = "https://placehold.co/300x300/1877f2/ffffff?text=Profile";
       const avatarSrc = p.avatarUrl || fallbackAvatar;
 
+      const coverEl = document.getElementById("coverPhoto");
       if (p.coverUrl) {
-        document.getElementById("coverPhoto").style.backgroundImage = `url('${p.coverUrl}')`;
+        coverEl.style.backgroundImage = `url('${p.coverUrl}')`;
+        coverEl.onclick = () => openLightbox(p.coverUrl);
       } else {
-        document.getElementById("coverPhoto").style.backgroundImage = "";
+        coverEl.style.backgroundImage = "";
+        coverEl.onclick = null;
       }
+
       document.getElementById("avatarPhoto").src = avatarSrc;
+      document.getElementById("avatarFrame").onclick = () => openLightbox(avatarSrc);
 
       const nameStr = resolveText(p.name, currentLang) || t.defaultName;
       const bioStr = resolveText(p.bio, currentLang);
@@ -1021,13 +941,10 @@
       document.title = nameStr;
       document.getElementById("displayBio").textContent = bioStr;
 
-      const detailsMarkup = `
-        ${bioStr ? `<div class="detail-line"><span class="detail-key">${t.bioKey}:</span> ${bioStr}</div>` : ""}
-        ${p.dob ? `<div class="detail-line"><span class="detail-key">${t.dobKey}:</span> ${p.dob}</div>` : ""}
-        ${p.showPhone && p.phone ? `<div class="detail-line"><span class="detail-key">${t.phoneKey}:</span> ${p.phone}</div>` : ""}
-      `;
-      document.getElementById("sideIntroContent").innerHTML = detailsMarkup || `<div class="empty-note">—</div>`;
-      document.getElementById("aboutTabContent").innerHTML = detailsMarkup || `<div class="empty-note">—</div>`;
+      const sideMarkup = buildDetailsMarkup(p, bioStr, false);
+      const aboutMarkup = buildDetailsMarkup(p, bioStr, true);
+      document.getElementById("sideIntroContent").innerHTML = sideMarkup || `<div class="empty-note">—</div>`;
+      document.getElementById("aboutTabContent").innerHTML = aboutMarkup || `<div class="empty-note">—</div>`;
 
       renderSocialButtons(document.getElementById("sideSocialContent"), data.socials);
       renderSocialButtons(document.getElementById("fullSocialContent"), data.socials);
@@ -1040,7 +957,7 @@
       if (!upcoming.length) {
         upBox.innerHTML = `<div class="empty-note">${t.emptyDramas}</div>`;
       } else {
-        upcoming.forEach(d => upBox.appendChild(buildDramaCard(d, nameStr, avatarSrc, true)));
+        upcoming.forEach((d, i) => upBox.appendChild(buildDramaCard(d, i, nameStr, avatarSrc, true)));
       }
 
       const relBox = document.getElementById("releasedDramaContainer");
@@ -1048,22 +965,24 @@
       if (!released.length) {
         relBox.innerHTML = `<div class="empty-note">${t.emptyDramas}</div>`;
       } else {
-        released.forEach(d => relBox.appendChild(buildDramaCard(d, nameStr, avatarSrc, false)));
+        released.forEach((d, i) => relBox.appendChild(buildDramaCard(d, i, nameStr, avatarSrc, false)));
       }
 
       const worksBox = document.getElementById("worksTabContent");
       worksBox.innerHTML = "";
-      const works = (data.otherWorks || []).filter(w => w.url);
+      const works = (data.otherWorks || []).filter(w => String(w.url || "").trim());
       if (!works.length) {
         worksBox.innerHTML = `<div class="empty-note">${t.emptyWorks}</div>`;
       } else {
         works.forEach(w => {
           const a = document.createElement("a");
-          a.href = w.url;
+          a.href = w.url.trim();
           a.target = "_blank";
           a.rel = "noopener noreferrer";
-          a.className = "work-card";
-          a.innerHTML = `<span>${resolveText(w.label, currentLang) || t.linkText}</span><span>↗</span>`;
+          a.className = "custom-work-btn";
+          if (w.color) a.style.background = w.color;
+          const iconPrefix = w.icon ? `${w.icon} ` : "";
+          a.textContent = `${iconPrefix}${resolveText(w.label, currentLang) || t.openBtn}`.trim();
           worksBox.appendChild(a);
         });
       }
@@ -1074,9 +993,9 @@
       if (!posts.length && !upcoming.length && !released.length) {
         feedBox.innerHTML = `<div class="card empty-note">${t.emptyPosts}</div>`;
       } else {
-        posts.forEach(post => feedBox.appendChild(buildPostCard(post, nameStr, avatarSrc)));
-        upcoming.forEach(d => feedBox.appendChild(buildDramaCard(d, nameStr, avatarSrc, true)));
-        released.forEach(d => feedBox.appendChild(buildDramaCard(d, nameStr, avatarSrc, false)));
+        posts.forEach((post, i) => feedBox.appendChild(buildPostCard(post, i, nameStr, avatarSrc)));
+        upcoming.forEach((d, i) => feedBox.appendChild(buildDramaCard(d, i, nameStr, avatarSrc, true)));
+        released.forEach((d, i) => feedBox.appendChild(buildDramaCard(d, i, nameStr, avatarSrc, false)));
       }
     }
 
@@ -1089,368 +1008,17 @@
     document.getElementById("langEnBtn").addEventListener("click", () => setLanguage("en"));
     document.getElementById("langBnBtn").addEventListener("click", () => setLanguage("bn"));
 
-    /* Admin Editor Helpers */
-    function esc(v) {
-      return String(v || "").replace(/"/g, "&quot;");
-    }
-
-    function addSocialRow(item = {}) {
-      const wrap = document.createElement("div");
-      wrap.className = "sub-editor-card social-row-item";
-      wrap.innerHTML = `
-        <div class="sub-editor-head">
-          <span>Social Button</span>
-          <button type="button" class="btn-danger remove-row-btn">Remove</button>
-        </div>
-        <div class="editor-grid-2">
-          <input type="text" class="input-ctrl s-en" value="${esc(item.label?.en)}" placeholder="Label (EN)" />
-          <input type="text" class="input-ctrl s-bn" value="${esc(item.label?.bn)}" placeholder="লেবেল (বাংলা)" />
-        </div>
-        <input type="url" class="input-ctrl s-url" style="margin-top:8px;" value="${esc(item.url)}" placeholder="https://..." />
-      `;
-      wrap.querySelector(".remove-row-btn").addEventListener("click", () => wrap.remove());
-      document.getElementById("edSocialList").appendChild(wrap);
-    }
-
-    function addUpcomingRow(item = {}) {
-      const wrap = document.createElement("div");
-      wrap.className = "sub-editor-card upcoming-row-item";
-      wrap.innerHTML = `
-        <div class="sub-editor-head">
-          <span>Upcoming Drama</span>
-          <button type="button" class="btn-danger remove-row-btn">Remove</button>
-        </div>
-        <div class="editor-grid-2">
-          <input type="text" class="input-ctrl u-title-en" value="${esc(item.title?.en)}" placeholder="Title (EN)" />
-          <input type="text" class="input-ctrl u-title-bn" value="${esc(item.title?.bn)}" placeholder="নাটকের নাম (বাংলা)" />
-        </div>
-        <div class="editor-grid-2" style="margin-top:8px;">
-          <input type="text" class="input-ctrl u-date" value="${esc(item.launchDate)}" placeholder="Launch Date" />
-          <input type="url" class="input-ctrl u-img" value="${esc(item.image)}" placeholder="Thumbnail URL" />
-        </div>
-        <div class="editor-grid-2" style="margin-top:8px;">
-          <textarea class="textarea-ctrl u-desc-en" placeholder="Details (EN)">${item.details?.en || ""}</textarea>
-          <textarea class="textarea-ctrl u-desc-bn" placeholder="বিবরণ (বাংলা)">${item.details?.bn || ""}</textarea>
-        </div>
-      `;
-      wrap.querySelector(".remove-row-btn").addEventListener("click", () => wrap.remove());
-      document.getElementById("edUpcomingList").appendChild(wrap);
-    }
-
-    function addReleasedRow(item = {}) {
-      const wrap = document.createElement("div");
-      wrap.className = "sub-editor-card released-row-item";
-      wrap.innerHTML = `
-        <div class="sub-editor-head">
-          <span>Released Drama</span>
-          <button type="button" class="btn-danger remove-row-btn">Remove</button>
-        </div>
-        <div class="editor-grid-2">
-          <input type="text" class="input-ctrl r-title-en" value="${esc(item.title?.en)}" placeholder="Title (EN)" />
-          <input type="text" class="input-ctrl r-title-bn" value="${esc(item.title?.bn)}" placeholder="নাটকের নাম (বাংলা)" />
-        </div>
-        <div class="editor-grid-2" style="margin-top:8px;">
-          <input type="url" class="input-ctrl r-url" value="${esc(item.url)}" placeholder="Drama Watch URL" />
-          <input type="url" class="input-ctrl r-img" value="${esc(item.image)}" placeholder="Thumbnail URL" />
-        </div>
-        <div class="editor-grid-2" style="margin-top:8px;">
-          <textarea class="textarea-ctrl r-desc-en" placeholder="Details (EN)">${item.details?.en || ""}</textarea>
-          <textarea class="textarea-ctrl r-desc-bn" placeholder="বিবরণ (বাংলা)">${item.details?.bn || ""}</textarea>
-        </div>
-      `;
-      wrap.querySelector(".remove-row-btn").addEventListener("click", () => wrap.remove());
-      document.getElementById("edReleasedList").appendChild(wrap);
-    }
-
-    function addWorkRow(item = {}) {
-      const wrap = document.createElement("div");
-      wrap.className = "sub-editor-card work-row-item";
-      wrap.innerHTML = `
-        <div class="sub-editor-head">
-          <span>Work Link</span>
-          <button type="button" class="btn-danger remove-row-btn">Remove</button>
-        </div>
-        <div class="editor-grid-2">
-          <input type="text" class="input-ctrl w-en" value="${esc(item.label?.en)}" placeholder="Title (EN)" />
-          <input type="text" class="input-ctrl w-bn" value="${esc(item.label?.bn)}" placeholder="কাজের নাম (বাংলা)" />
-        </div>
-        <input type="url" class="input-ctrl w-url" style="margin-top:8px;" value="${esc(item.url)}" placeholder="https://..." />
-      `;
-      wrap.querySelector(".remove-row-btn").addEventListener("click", () => wrap.remove());
-      document.getElementById("edWorksList").appendChild(wrap);
-    }
-
-    function addPostRow(item = {}) {
-      const wrap = document.createElement("div");
-      wrap.className = "sub-editor-card post-row-item";
-      wrap.innerHTML = `
-        <div class="sub-editor-head">
-          <span>Post</span>
-          <button type="button" class="btn-danger remove-row-btn">Remove</button>
-        </div>
-        <div class="editor-grid-2">
-          <input type="text" class="input-ctrl p-date" value="${esc(item.date)}" placeholder="Date / Time" />
-          <input type="url" class="input-ctrl p-img" value="${esc(item.image)}" placeholder="Photo URL (Optional)" />
-        </div>
-        <div class="editor-grid-2" style="margin-top:8px;">
-          <textarea class="textarea-ctrl p-text-en" placeholder="Post text (EN)">${item.text?.en || ""}</textarea>
-          <textarea class="textarea-ctrl p-text-bn" placeholder="পোস্ট লেখা (বাংলা)">${item.text?.bn || ""}</textarea>
-        </div>
-      `;
-      wrap.querySelector(".remove-row-btn").addEventListener("click", () => wrap.remove());
-      document.getElementById("edPostsList").appendChild(wrap);
-    }
-
-    function populateEditor(data) {
-      const p = data.profile || {};
-      document.getElementById("edAdminLink").value = getStoredAdminLink();
-      document.getElementById("edMasterKey").value = localStorage.getItem(MASTER_KEY_STORAGE) || "";
-      document.getElementById("edNewPassword").value = "";
-      document.getElementById("passwordUpdateStatus").textContent = "";
-      document.getElementById("edNameEn").value = p.name?.en || "";
-      document.getElementById("edNameBn").value = p.name?.bn || "";
-      document.getElementById("edBioEn").value = p.bio?.en || "";
-      document.getElementById("edBioBn").value = p.bio?.bn || "";
-      document.getElementById("edDob").value = p.dob || "";
-      document.getElementById("edPhone").value = p.phone || "";
-      document.getElementById("edAvatar").value = p.avatarUrl || "";
-      document.getElementById("edCover").value = p.coverUrl || "";
-      document.getElementById("edShowPhone").checked = Boolean(p.showPhone);
-
-      ["edSocialList", "edUpcomingList", "edReleasedList", "edWorksList", "edPostsList"].forEach(id => {
-        document.getElementById(id).innerHTML = "";
-      });
-
-      (data.socials || []).forEach(addSocialRow);
-      (data.upcomingDramas || []).forEach(addUpcomingRow);
-      (data.releasedDramas || []).forEach(addReleasedRow);
-      (data.otherWorks || []).forEach(addWorkRow);
-      (data.posts || []).forEach(addPostRow);
-    }
-
-    function openLoginModal() {
-      const isSetup = !isPasswordAlreadySetup();
-      const savedKey = localStorage.getItem(MASTER_KEY_STORAGE) || "";
-
-      document.getElementById("loginModalTitle").textContent = isSetup ? "Setup Password (First Time)" : "Edit Login";
-      document.getElementById("passwordFieldLabel").textContent = isSetup ? "Create New Password" : "Password";
-      document.getElementById("adminPassword").placeholder = isSetup ? "Create a strong password" : "Enter password";
-      document.getElementById("confirmPasswordWrap").style.display = isSetup ? "block" : "none";
-      document.getElementById("submitLoginBtn").textContent = isSetup ? "Save & Login" : "Login";
-
-      document.getElementById("adminLinkInput").value = getStoredAdminLink();
-      document.getElementById("modalMasterKeyWrap").style.display = savedKey ? "none" : "block";
-      document.getElementById("jsonbinMasterKey").value = savedKey;
-      document.getElementById("adminPassword").value = "";
-      document.getElementById("confirmAdminPassword").value = "";
-      document.getElementById("loginError").textContent = "";
-      document.getElementById("loginModal").classList.add("open");
-    }
-
-    document.getElementById("addSocialItemBtn").addEventListener("click", () => addSocialRow());
-    document.getElementById("addUpcomingItemBtn").addEventListener("click", () => addUpcomingRow());
-    document.getElementById("addReleasedItemBtn").addEventListener("click", () => addReleasedRow());
-    document.getElementById("addWorkItemBtn").addEventListener("click", () => addWorkRow());
-    document.getElementById("addPostItemBtn").addEventListener("click", () => addPostRow());
-
-    document.getElementById("adminToggleBtn").addEventListener("click", () => {
-      if (isOwnerLoggedIn) {
-        const panel = document.getElementById("editorPanel");
-        panel.classList.toggle("visible");
-        if (panel.classList.contains("visible")) populateEditor(profileData);
-      } else {
-        openLoginModal();
-      }
-    });
-
-    document.getElementById("closeLoginBtn").addEventListener("click", () => {
-      document.getElementById("loginModal").classList.remove("open");
-    });
-
-    document.getElementById("submitLoginBtn").addEventListener("click", () => {
-      const errEl = document.getElementById("loginError");
-      const linkVal = document.getElementById("adminLinkInput").value.trim();
-      const pass = document.getElementById("adminPassword").value;
-      const masterKeyInput = document.getElementById("jsonbinMasterKey").value.trim();
-      const existingMasterKey = localStorage.getItem(MASTER_KEY_STORAGE) || "";
-      const finalMasterKey = masterKeyInput || existingMasterKey;
-
-      if (!linkVal) {
-        errEl.textContent = "Please enter admin link.";
-        return;
-      }
-
-      if (!pass || pass.length < 4) {
-        errEl.textContent = "Password must be at least 4 characters.";
-        return;
-      }
-
-      if (!isPasswordAlreadySetup()) {
-        const confirmPass = document.getElementById("confirmAdminPassword").value;
-        if (pass !== confirmPass) {
-          errEl.textContent = "Passwords do not match.";
-          return;
-        }
-        localStorage.setItem(ADMIN_PASS_STORAGE, hashPassword(pass));
-      } else {
-        if (hashPassword(pass) !== getStoredPasswordHash()) {
-          errEl.textContent = "Invalid password.";
-          return;
-        }
-      }
-
-      localStorage.setItem(ADMIN_LINK_STORAGE, linkVal);
-      if (finalMasterKey) {
-        localStorage.setItem(MASTER_KEY_STORAGE, finalMasterKey);
-      }
-
-      isOwnerLoggedIn = true;
-      sessionStorage.setItem(AUTH_SESSION_KEY, "true");
-      document.getElementById("loginModal").classList.remove("open");
-      document.getElementById("adminPassword").value = "";
-      document.getElementById("confirmAdminPassword").value = "";
-      errEl.textContent = "";
-      applyLanguageUI();
-      populateEditor(profileData);
-      document.getElementById("editorPanel").classList.add("visible");
-    });
-
-    document.getElementById("updatePasswordBtn").addEventListener("click", () => {
-      const statusEl = document.getElementById("passwordUpdateStatus");
-      const linkVal = document.getElementById("edAdminLink").value.trim();
-      const newPass = document.getElementById("edNewPassword").value;
-      const masterKeyVal = document.getElementById("edMasterKey").value.trim();
-
-      if (linkVal) {
-        localStorage.setItem(ADMIN_LINK_STORAGE, linkVal);
-      }
-      if (masterKeyVal) {
-        localStorage.setItem(MASTER_KEY_STORAGE, masterKeyVal);
-      }
-
-      if (newPass) {
-        if (newPass.length < 4) {
-          statusEl.textContent = "New password must be at least 4 characters.";
-          return;
-        }
-        localStorage.setItem(ADMIN_PASS_STORAGE, hashPassword(newPass));
-        document.getElementById("edNewPassword").value = "";
-      }
-
-      statusEl.textContent = "Saved successfully.";
-    });
-
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      isOwnerLoggedIn = false;
-      sessionStorage.removeItem(AUTH_SESSION_KEY);
-      document.getElementById("editorPanel").classList.remove("visible");
-      applyLanguageUI();
-    });
-
-    document.getElementById("saveAllBtn").addEventListener("click", async () => {
-      const statusEl = document.getElementById("saveStatusText");
-      statusEl.textContent = "Saving...";
-
-      const masterKey = document.getElementById("edMasterKey").value.trim();
-      if (masterKey) {
-        localStorage.setItem(MASTER_KEY_STORAGE, masterKey);
-      }
-      const adminLinkVal = document.getElementById("edAdminLink").value.trim();
-      if (adminLinkVal) {
-        localStorage.setItem(ADMIN_LINK_STORAGE, adminLinkVal);
-      }
-
-      const nextData = {
-        profile: {
-          name: {
-            en: document.getElementById("edNameEn").value.trim(),
-            bn: document.getElementById("edNameBn").value.trim()
-          },
-          bio: {
-            en: document.getElementById("edBioEn").value.trim(),
-            bn: document.getElementById("edBioBn").value.trim()
-          },
-          dob: document.getElementById("edDob").value.trim(),
-          phone: document.getElementById("edPhone").value.trim(),
-          showPhone: document.getElementById("edShowPhone").checked,
-          avatarUrl: document.getElementById("edAvatar").value.trim(),
-          coverUrl: document.getElementById("edCover").value.trim()
-        },
-        socials: Array.from(document.querySelectorAll(".social-row-item")).map(el => ({
-          label: { en: el.querySelector(".s-en").value.trim(), bn: el.querySelector(".s-bn").value.trim() },
-          url: el.querySelector(".s-url").value.trim()
-        })).filter(x => x.url || x.label.en || x.label.bn),
-        upcomingDramas: Array.from(document.querySelectorAll(".upcoming-row-item")).map(el => ({
-          title: { en: el.querySelector(".u-title-en").value.trim(), bn: el.querySelector(".u-title-bn").value.trim() },
-          launchDate: el.querySelector(".u-date").value.trim(),
-          image: el.querySelector(".u-img").value.trim(),
-          details: { en: el.querySelector(".u-desc-en").value.trim(), bn: el.querySelector(".u-desc-bn").value.trim() }
-        })).filter(x => x.title.en || x.title.bn || x.image),
-        releasedDramas: Array.from(document.querySelectorAll(".released-row-item")).map(el => ({
-          title: { en: el.querySelector(".r-title-en").value.trim(), bn: el.querySelector(".r-title-bn").value.trim() },
-          url: el.querySelector(".r-url").value.trim(),
-          image: el.querySelector(".r-img").value.trim(),
-          details: { en: el.querySelector(".r-desc-en").value.trim(), bn: el.querySelector(".r-desc-bn").value.trim() }
-        })).filter(x => x.title.en || x.title.bn || x.url || x.image),
-        otherWorks: Array.from(document.querySelectorAll(".work-row-item")).map(el => ({
-          label: { en: el.querySelector(".w-en").value.trim(), bn: el.querySelector(".w-bn").value.trim() },
-          url: el.querySelector(".w-url").value.trim()
-        })).filter(x => x.url),
-        posts: Array.from(document.querySelectorAll(".post-row-item")).map(el => ({
-          date: el.querySelector(".p-date").value.trim(),
-          image: el.querySelector(".p-img").value.trim(),
-          text: { en: el.querySelector(".p-text-en").value.trim(), bn: el.querySelector(".p-text-bn").value.trim() }
-        })).filter(x => x.text.en || x.text.bn || x.image)
-      };
-
-      profileData = nextData;
-      localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: profileData }));
-      renderProfile(profileData);
-
-      if (!masterKey) {
-        statusEl.textContent = "Saved locally in browser. Add JSONBin X-Master-Key to sync online.";
-        return;
-      }
-
-      try {
-        const res = await fetch(JSONBIN_WRITE_URL, {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Master-Key": masterKey
-          },
-          body: JSON.stringify(nextData)
-        });
-
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
-
-        statusEl.textContent = "Saved to JSONBin successfully.";
-      } catch (err) {
-        console.error(err);
-        statusEl.textContent = "Save failed. Check X-Master-Key and Bin permissions.";
-      }
-    });
-
     async function fetchFromJsonBin() {
       const headers = {};
       const savedKey = localStorage.getItem(MASTER_KEY_STORAGE);
-      if (savedKey) {
-        headers["X-Master-Key"] = savedKey;
-      }
-
+      if (savedKey) headers["X-Master-Key"] = savedKey;
       const res = await fetch(JSONBIN_READ_URL, { headers });
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
-      }
-      const json = await res.json();
-      return normalizeBinPayload(json);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return normalizeBinPayload(await res.json());
     }
 
     async function loadInitial() {
       applyLanguageUI();
-
       try {
         const cachedRaw = localStorage.getItem(CACHE_KEY);
         if (cachedRaw) {
@@ -1458,30 +1026,15 @@
           if (Date.now() - cached.savedAt < CACHE_TTL && cached.payload) {
             profileData = normalizeBinPayload(cached.payload);
             renderProfile(profileData);
-            if (isOwnerLoggedIn) {
-              populateEditor(profileData);
-              document.getElementById("editorPanel").classList.add("visible");
-            }
             return;
           }
         }
-
-        const remoteData = await fetchFromJsonBin();
-        profileData = remoteData;
+        profileData = await fetchFromJsonBin();
         localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: profileData }));
-
         renderProfile(profileData);
-        if (isOwnerLoggedIn) {
-          populateEditor(profileData);
-          document.getElementById("editorPanel").classList.add("visible");
-        }
       } catch (err) {
         console.error(err);
         renderProfile(profileData);
-        if (isOwnerLoggedIn) {
-          populateEditor(profileData);
-          document.getElementById("editorPanel").classList.add("visible");
-        }
       }
     }
 
