@@ -457,6 +457,7 @@
       font-size: 0.88rem;
     }
     .status-text { font-size: 0.86rem; font-weight: 600; margin-top: 8px; color: var(--fb-blue); }
+    .error-text { font-size: 0.86rem; font-weight: 600; margin-top: 8px; color: var(--danger); }
   </style>
 </head>
 <body>
@@ -471,7 +472,7 @@
         <button type="button" class="lang-btn active" id="langEnBtn">EN</button>
         <button type="button" class="lang-btn" id="langBnBtn">বাংলা</button>
       </div>
-      <button type="button" class="admin-trigger-btn" id="adminToggleBtn">Admin</button>
+      <button type="button" class="admin-trigger-btn" id="adminToggleBtn">Edit</button>
     </div>
   </header>
 
@@ -558,15 +559,28 @@
     </div>
   </main>
 
-  <!-- Admin Login Modal -->
+  <!-- Admin Login / First-Time Password Setup Modal -->
   <div class="modal-backdrop" id="loginModal">
     <div class="modal-box">
-      <h3 id="loginModalTitle">Admin Login</h3>
-      <label class="field-label" for="adminPassword">Admin Password</label>
-      <input type="password" id="adminPassword" class="input-ctrl" placeholder="Enter admin password" />
-      <label class="field-label" for="jsonbinMasterKey">JSONBin X-Master-Key (for saving online)</label>
-      <input type="password" id="jsonbinMasterKey" class="input-ctrl" placeholder="$2a$10$..." />
-      <div class="status-text" id="loginError"></div>
+      <h3 id="loginModalTitle">Edit Login</h3>
+
+      <label class="field-label" for="adminLinkInput">Admin Link</label>
+      <input type="text" id="adminLinkInput" class="input-ctrl" placeholder="Enter admin link" />
+
+      <label class="field-label" for="adminPassword" id="passwordFieldLabel">Password</label>
+      <input type="password" id="adminPassword" class="input-ctrl" placeholder="Enter password" />
+
+      <div id="confirmPasswordWrap" style="display: none;">
+        <label class="field-label" for="confirmAdminPassword">Confirm New Password</label>
+        <input type="password" id="confirmAdminPassword" class="input-ctrl" placeholder="Re-enter password" />
+      </div>
+
+      <div id="modalMasterKeyWrap">
+        <label class="field-label" for="jsonbinMasterKey">JSONBin X-Master-Key (saved automatically)</label>
+        <input type="password" id="jsonbinMasterKey" class="input-ctrl" placeholder="$2a$10$..." />
+      </div>
+
+      <div class="error-text" id="loginError"></div>
       <div class="btn-row">
         <button type="button" class="btn-secondary" id="closeLoginBtn">Cancel</button>
         <button type="button" class="btn-primary" id="submitLoginBtn">Login</button>
@@ -577,14 +591,32 @@
   <!-- Owner Editor Panel -->
   <section class="editor-panel" id="editorPanel">
     <div class="editor-banner">
-      <strong id="editorBannerText">Admin Editor Active (JSONBin: 6b1e756a9ae09061bbab5c96)</strong>
+      <strong id="editorBannerText">Edit Panel Active</strong>
       <button type="button" class="btn-secondary" id="logoutBtn">Logout</button>
     </div>
 
     <div class="card">
-      <h2 class="card-heading">JSONBin Connection</h2>
-      <label class="field-label" for="edMasterKey">X-Master-Key</label>
-      <input type="password" id="edMasterKey" class="input-ctrl" placeholder="Paste your JSONBin Master Key" />
+      <h2 class="card-heading">JSONBin Connection, Admin Link & Password</h2>
+      <div class="editor-grid-2">
+        <div>
+          <label class="field-label" for="edAdminLink">Admin Link</label>
+          <input type="text" id="edAdminLink" class="input-ctrl" placeholder="Enter admin link" />
+        </div>
+        <div>
+          <label class="field-label" for="edMasterKey">X-Master-Key (Saved in Browser)</label>
+          <input type="password" id="edMasterKey" class="input-ctrl" placeholder="Paste JSONBin Master Key once" />
+        </div>
+      </div>
+      <div class="editor-grid-2" style="margin-top: 8px;">
+        <div>
+          <label class="field-label" for="edNewPassword">Change Password (Optional)</label>
+          <input type="password" id="edNewPassword" class="input-ctrl" placeholder="Enter new password to change" />
+        </div>
+        <div style="display: flex; align-items: flex-end;">
+          <button type="button" class="btn-secondary" id="updatePasswordBtn">Save Link & Password</button>
+        </div>
+      </div>
+      <div class="status-text" id="passwordUpdateStatus"></div>
     </div>
 
     <div class="card">
@@ -674,7 +706,8 @@
     const JSONBIN_BIN_ID = "6b1e756a9ae09061bbab5c96";
     const JSONBIN_READ_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`;
     const JSONBIN_WRITE_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
-    const ADMIN_PASSCODE = "admin123";
+    const ADMIN_PASS_STORAGE = "fb_profile_admin_pass_hash_v1";
+    const ADMIN_LINK_STORAGE = "fb_profile_admin_link_v1";
     const MASTER_KEY_STORAGE = "jsonbin_x_master_key_v1";
     const AUTH_SESSION_KEY = "fb_profile_jsonbin_authed_v1";
 
@@ -711,8 +744,8 @@
           launchDate: "Coming Soon",
           image: "https://placehold.co/800x420/e7f3ff/1877f2?text=Upcoming+Drama+Thumbnail",
           details: {
-            en: "Currently in production. Edit details and exact launch date from Admin.",
-            bn: "কাজ চলমান রয়েছে। অ্যাডমিন থেকে বিবরণ ও লঞ্চ ডেট এডিট করুন।"
+            en: "Currently in production. Edit details and exact launch date from Edit.",
+            bn: "কাজ চলমান রয়েছে। Edit থেকে বিবরণ ও লঞ্চ ডেট এডিট করুন।"
           }
         }
       ],
@@ -735,8 +768,8 @@
           date: "Today",
           image: "",
           text: {
-            en: "Welcome to my personal profile. Click Admin at the top to edit everything.",
-            bn: "আমার পার্সোনাল প্রোফাইলে স্বাগতম। সবকিছু এডিট করতে উপরে Admin বাটনে ক্লিক করুন।"
+            en: "Welcome to my personal profile. Click Edit at the top to update everything.",
+            bn: "আমার পার্সোনাল প্রোফাইলে স্বাগতম। সবকিছু এডিট করতে উপরে Edit বাটনে ক্লিক করুন।"
           }
         }
       ]
@@ -744,12 +777,12 @@
 
     const CACHE_KEY = "fb_profile_en_bn_cache_v2";
     const LANG_KEY = "fb_profile_selected_lang";
-    const CACHE_TTL = 1000 * 60 * 5; // 5 minutes cache for live updates
+    const CACHE_TTL = 1000 * 60 * 5;
 
     const LABELS = {
       en: {
         brand: "Profile",
-        adminBtn: "Admin",
+        editBtn: "Edit",
         defaultName: "Your Name",
         tabPosts: "Posts",
         tabAbout: "About",
@@ -775,7 +808,7 @@
       },
       bn: {
         brand: "প্রোফাইল",
-        adminBtn: "অ্যাডমিন",
+        editBtn: "Edit",
         defaultName: "আপনার নাম",
         tabPosts: "পোস্ট",
         tabAbout: "পরিচিতি",
@@ -804,6 +837,31 @@
     let currentLang = localStorage.getItem(LANG_KEY) === "bn" ? "bn" : "en";
     let profileData = structuredClone(DEFAULT_PROFILE_DATA);
     let isOwnerLoggedIn = sessionStorage.getItem(AUTH_SESSION_KEY) === "true";
+
+    function hashPassword(text) {
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= ch;
+        h2 = Math.imul(h2, 0x85ebca6b);
+      }
+      return `${(h1 >>> 0).toString(16)}_${(h2 >>> 0).toString(16)}_${text.length}`;
+    }
+
+    function getStoredPasswordHash() {
+      return localStorage.getItem(ADMIN_PASS_STORAGE) || "";
+    }
+
+    function isPasswordAlreadySetup() {
+      return Boolean(getStoredPasswordHash());
+    }
+
+    function getStoredAdminLink() {
+      return localStorage.getItem(ADMIN_LINK_STORAGE) || "";
+    }
 
     function normalizeBinPayload(raw) {
       const record = raw && typeof raw === "object" && raw.record ? raw.record : raw;
@@ -843,7 +901,7 @@
       document.getElementById("langBnBtn").classList.toggle("active", currentLang === "bn");
 
       document.getElementById("navBrandText").textContent = t.brand;
-      document.getElementById("adminToggleBtn").textContent = isOwnerLoggedIn ? "Editor" : t.adminBtn;
+      document.getElementById("adminToggleBtn").textContent = t.editBtn;
       document.getElementById("tabPosts").textContent = t.tabPosts;
       document.getElementById("tabAbout").textContent = t.tabAbout;
       document.getElementById("tabDramas").textContent = t.tabDramas;
@@ -1145,7 +1203,10 @@
 
     function populateEditor(data) {
       const p = data.profile || {};
+      document.getElementById("edAdminLink").value = getStoredAdminLink();
       document.getElementById("edMasterKey").value = localStorage.getItem(MASTER_KEY_STORAGE) || "";
+      document.getElementById("edNewPassword").value = "";
+      document.getElementById("passwordUpdateStatus").textContent = "";
       document.getElementById("edNameEn").value = p.name?.en || "";
       document.getElementById("edNameBn").value = p.name?.bn || "";
       document.getElementById("edBioEn").value = p.bio?.en || "";
@@ -1167,6 +1228,25 @@
       (data.posts || []).forEach(addPostRow);
     }
 
+    function openLoginModal() {
+      const isSetup = !isPasswordAlreadySetup();
+      const savedKey = localStorage.getItem(MASTER_KEY_STORAGE) || "";
+
+      document.getElementById("loginModalTitle").textContent = isSetup ? "Setup Password (First Time)" : "Edit Login";
+      document.getElementById("passwordFieldLabel").textContent = isSetup ? "Create New Password" : "Password";
+      document.getElementById("adminPassword").placeholder = isSetup ? "Create a strong password" : "Enter password";
+      document.getElementById("confirmPasswordWrap").style.display = isSetup ? "block" : "none";
+      document.getElementById("submitLoginBtn").textContent = isSetup ? "Save & Login" : "Login";
+
+      document.getElementById("adminLinkInput").value = getStoredAdminLink();
+      document.getElementById("modalMasterKeyWrap").style.display = savedKey ? "none" : "block";
+      document.getElementById("jsonbinMasterKey").value = savedKey;
+      document.getElementById("adminPassword").value = "";
+      document.getElementById("confirmAdminPassword").value = "";
+      document.getElementById("loginError").textContent = "";
+      document.getElementById("loginModal").classList.add("open");
+    }
+
     document.getElementById("addSocialItemBtn").addEventListener("click", () => addSocialRow());
     document.getElementById("addUpcomingItemBtn").addEventListener("click", () => addUpcomingRow());
     document.getElementById("addReleasedItemBtn").addEventListener("click", () => addReleasedRow());
@@ -1179,9 +1259,7 @@
         panel.classList.toggle("visible");
         if (panel.classList.contains("visible")) populateEditor(profileData);
       } else {
-        document.getElementById("loginError").textContent = "";
-        document.getElementById("jsonbinMasterKey").value = localStorage.getItem(MASTER_KEY_STORAGE) || "";
-        document.getElementById("loginModal").classList.add("open");
+        openLoginModal();
       }
     });
 
@@ -1191,26 +1269,75 @@
 
     document.getElementById("submitLoginBtn").addEventListener("click", () => {
       const errEl = document.getElementById("loginError");
+      const linkVal = document.getElementById("adminLinkInput").value.trim();
       const pass = document.getElementById("adminPassword").value;
-      const masterKey = document.getElementById("jsonbinMasterKey").value.trim();
+      const masterKeyInput = document.getElementById("jsonbinMasterKey").value.trim();
+      const existingMasterKey = localStorage.getItem(MASTER_KEY_STORAGE) || "";
+      const finalMasterKey = masterKeyInput || existingMasterKey;
 
-      if (pass !== ADMIN_PASSCODE) {
-        errEl.textContent = "Invalid admin password.";
+      if (!linkVal) {
+        errEl.textContent = "Please enter admin link.";
         return;
       }
 
-      if (masterKey) {
-        localStorage.setItem(MASTER_KEY_STORAGE, masterKey);
+      if (!pass || pass.length < 4) {
+        errEl.textContent = "Password must be at least 4 characters.";
+        return;
+      }
+
+      if (!isPasswordAlreadySetup()) {
+        const confirmPass = document.getElementById("confirmAdminPassword").value;
+        if (pass !== confirmPass) {
+          errEl.textContent = "Passwords do not match.";
+          return;
+        }
+        localStorage.setItem(ADMIN_PASS_STORAGE, hashPassword(pass));
+      } else {
+        if (hashPassword(pass) !== getStoredPasswordHash()) {
+          errEl.textContent = "Invalid password.";
+          return;
+        }
+      }
+
+      localStorage.setItem(ADMIN_LINK_STORAGE, linkVal);
+      if (finalMasterKey) {
+        localStorage.setItem(MASTER_KEY_STORAGE, finalMasterKey);
       }
 
       isOwnerLoggedIn = true;
       sessionStorage.setItem(AUTH_SESSION_KEY, "true");
       document.getElementById("loginModal").classList.remove("open");
       document.getElementById("adminPassword").value = "";
+      document.getElementById("confirmAdminPassword").value = "";
       errEl.textContent = "";
       applyLanguageUI();
       populateEditor(profileData);
       document.getElementById("editorPanel").classList.add("visible");
+    });
+
+    document.getElementById("updatePasswordBtn").addEventListener("click", () => {
+      const statusEl = document.getElementById("passwordUpdateStatus");
+      const linkVal = document.getElementById("edAdminLink").value.trim();
+      const newPass = document.getElementById("edNewPassword").value;
+      const masterKeyVal = document.getElementById("edMasterKey").value.trim();
+
+      if (linkVal) {
+        localStorage.setItem(ADMIN_LINK_STORAGE, linkVal);
+      }
+      if (masterKeyVal) {
+        localStorage.setItem(MASTER_KEY_STORAGE, masterKeyVal);
+      }
+
+      if (newPass) {
+        if (newPass.length < 4) {
+          statusEl.textContent = "New password must be at least 4 characters.";
+          return;
+        }
+        localStorage.setItem(ADMIN_PASS_STORAGE, hashPassword(newPass));
+        document.getElementById("edNewPassword").value = "";
+      }
+
+      statusEl.textContent = "Saved successfully.";
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
@@ -1227,6 +1354,10 @@
       const masterKey = document.getElementById("edMasterKey").value.trim();
       if (masterKey) {
         localStorage.setItem(MASTER_KEY_STORAGE, masterKey);
+      }
+      const adminLinkVal = document.getElementById("edAdminLink").value.trim();
+      if (adminLinkVal) {
+        localStorage.setItem(ADMIN_LINK_STORAGE, adminLinkVal);
       }
 
       const nextData = {
