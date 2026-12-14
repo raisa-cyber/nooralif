@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Personal Profile</title>
+  <title>Profile</title>
   <meta name="description" content="Personal profile, dramas, release dates, social links, and posts." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -469,7 +469,7 @@
 <body>
   <header class="navbar">
     <div class="nav-left">
-      <div class="na-logo" aria-label="N.A Logo">N.A</div>
+      <div class="na-logo" id="navLogoBadge" aria-label="Profile Logo">...</div>
       <span class="nav-title" id="navBrandText">Profile</span>
     </div>
     <div class="nav-right">
@@ -489,11 +489,11 @@
       <div class="cover-photo" id="coverPhoto"></div>
       <div class="profile-info-bar">
         <div class="avatar-frame" id="avatarFrame">
-          <img src="https://placehold.co/300x300/1877f2/ffffff?text=N.A" alt="Avatar" id="avatarPhoto" />
+          <img src="" alt="Avatar" id="avatarPhoto" />
         </div>
         <div class="headline-box">
           <h1 id="displayName">
-            <span id="displayNameText">Noor Alif</span>
+            <span id="displayNameText">Loading...</span>
             <span class="verified-badge" id="verifiedBadge" title="Verified" aria-label="Verified">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" fill="#eab308" />
@@ -501,7 +501,7 @@
               </svg>
             </span>
           </h1>
-          <p class="headline-bio" id="displayBio">Official profile for drama updates, release dates, and personal posts.</p>
+          <p class="headline-bio" id="displayBio"></p>
         </div>
       </div>
 
@@ -648,79 +648,34 @@
 
     const DEFAULT_PROFILE_DATA = {
       profile: {
-        name: { en: "Noor Alif", bn: "নূর আলিফ" },
-        bio: {
-          en: "Official profile for drama updates, release dates, and personal posts.",
-          bn: "নাটকের আপডেট, রিলিজ ডেট এবং নিজস্ব পোস্ট শেয়ার করার প্রোফাইল।"
-        },
-        role: { en: "Actor & Creator", bn: "অভিনেতা ও ক্রিয়েটর" },
-        address: { en: "Dhaka, Bangladesh", bn: "ঢাকা, বাংলাদেশ" },
-        hometown: { en: "Pabna", bn: "পাবনা" },
-        education: { en: "Honours", bn: "অনার্স" },
-        relationship: { en: "Single", bn: "অবিবাহিত" },
-        email: "nooralif@example.com",
-        dob: "16 Feb 2006",
-        phone: "+880 17XX-XXXXXX",
-        showPhone: true,
-        extraInfo: {
-          en: "New drama projects and updates coming soon.",
-          bn: "নতুন নাটক ও কাজের আপডেট শিগগিরই আসছে।"
-        },
-        avatarUrl: "https://placehold.co/300x300/1877f2/ffffff?text=N.A",
+        name: { en: "Profile", bn: "প্রোফাইল" },
+        bio: { en: "", bn: "" },
+        role: { en: "", bn: "" },
+        address: { en: "", bn: "" },
+        hometown: { en: "", bn: "" },
+        education: { en: "", bn: "" },
+        relationship: { en: "", bn: "" },
+        email: "",
+        dob: "",
+        phone: "",
+        showPhone: false,
+        extraInfo: { en: "", bn: "" },
+        avatarUrl: "",
         coverUrl: ""
       },
-      socials: [
-        { label: { en: "Facebook", bn: "ফেসবুক" }, icon: "📘", url: "https://facebook.com", color: "#1877f2" },
-        { label: { en: "YouTube", bn: "ইউটিউব" }, icon: "▶️", url: "https://youtube.com", color: "#dc2626" }
-      ],
-      upcomingDramas: [
-        {
-          id: "up_sample_1",
-          title: { en: "Upcoming Drama Project", bn: "আপকামিং নাটক প্রজেক্ট" },
-          launchDate: "Coming Soon",
-          image: "https://placehold.co/800x420/1e3a8a/ffffff?text=Upcoming+Drama",
-          caption: {
-            en: "Stay tuned for the official release date and teaser.",
-            bn: "অফিসিয়াল রিলিজ ডেট ও টিজারের জন্য সাথেই থাকুন।"
-          }
-        }
-      ],
-      releasedDramas: [
-        {
-          id: "rel_sample_1",
-          title: { en: "Featured Drama", bn: "ফিচার্ড নাটক" },
-          url: "https://youtube.com",
-          image: "https://placehold.co/800x420/0f172a/ffffff?text=Released+Drama",
-          caption: {
-            en: "Watch the full episode on YouTube.",
-            bn: "সম্পূর্ণ পর্বটি ইউটিউবে দেখুন।"
-          }
-        }
-      ],
-      otherWorks: [
-        { label: { en: "All Works", bn: "সব কাজ" }, icon: "🎬", url: "https://youtube.com", color: "#1877f2" }
-      ],
-      posts: [
-        {
-          id: "post_sample_1",
-          createdAt: new Date().toISOString(),
-          date: formatPostDate(new Date(), "en"),
-          image: "https://placehold.co/800x420/2563eb/ffffff?text=Noor+Alif+Post",
-          caption: {
-            en: "Welcome to my official profile. Every post automatically shows its posting date right below the name.",
-            bn: "আমার অফিশিয়াল প্রোফাইলে স্বাগতম। প্রতিটি পোস্টে নামের ঠিক নিচে পোস্টের তারিখ স্বয়ংক্রিয়ভাবে দেখাবে।"
-          },
-          linkUrl: "",
-          linkLabel: { en: "", bn: "" }
-        }
-      ],
+      socials: [],
+      upcomingDramas: [],
+      releasedDramas: [],
+      otherWorks: [],
+      posts: [],
       reactions: {}
     };
 
     const LABELS = {
       en: {
         brand: "Profile",
-        defaultName: "Noor Alif",
+        defaultName: "Profile",
+        loadingText: "Loading...",
         tabPosts: "Posts",
         tabAbout: "About",
         tabDramas: "Dramas",
@@ -756,7 +711,8 @@
       },
       bn: {
         brand: "প্রোফাইল",
-        defaultName: "নূর আলিফ",
+        defaultName: "প্রোফাইল",
+        loadingText: "লোড হচ্ছে...",
         tabPosts: "পোস্ট",
         tabAbout: "পরিচিতি",
         tabDramas: "নাটক",
@@ -845,11 +801,11 @@
           relationship: { ...dp.relationship, ...(rp.relationship || {}) },
           extraInfo: { ...dp.extraInfo, ...(rp.extraInfo || {}) }
         },
-        socials: Array.isArray(record.socials) && record.socials.length ? record.socials : DEFAULT_PROFILE_DATA.socials,
-        upcomingDramas: Array.isArray(record.upcomingDramas) ? record.upcomingDramas : DEFAULT_PROFILE_DATA.upcomingDramas,
-        releasedDramas: Array.isArray(record.releasedDramas) ? record.releasedDramas : DEFAULT_PROFILE_DATA.releasedDramas,
-        otherWorks: Array.isArray(record.otherWorks) && record.otherWorks.length ? record.otherWorks : DEFAULT_PROFILE_DATA.otherWorks,
-        posts: Array.isArray(record.posts) ? record.posts : DEFAULT_PROFILE_DATA.posts,
+        socials: Array.isArray(record.socials) ? record.socials : [],
+        upcomingDramas: Array.isArray(record.upcomingDramas) ? record.upcomingDramas : [],
+        releasedDramas: Array.isArray(record.releasedDramas) ? record.releasedDramas : [],
+        otherWorks: Array.isArray(record.otherWorks) ? record.otherWorks : [],
+        posts: Array.isArray(record.posts) ? record.posts : [],
         reactions: record.reactions && typeof record.reactions === "object" ? record.reactions : {}
       };
     }
@@ -991,7 +947,7 @@
       card.innerHTML = `
         <div class="feed-top">
           <div class="feed-user">
-            <img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(ownerName)}" />
+            ${avatarUrl ? `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(ownerName)}" />` : ""}
             <div>
               <div class="feed-user-name">${escapeHtml(ownerName)}${VERIFIED_BADGE_SVG}</div>
               <div class="feed-sub">${escapeHtml(title)}</div>
@@ -1032,7 +988,7 @@
       card.innerHTML = `
         <div class="feed-top">
           <div class="feed-user">
-            <img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(ownerName)}" />
+            ${avatarUrl ? `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(ownerName)}" />` : ""}
             <div>
               <div class="feed-user-name">${escapeHtml(ownerName)}${VERIFIED_BADGE_SVG}</div>
               <div class="feed-sub">${escapeHtml(dateStr)}</div>
@@ -1076,15 +1032,25 @@
       return lines.join("");
     }
 
+    function buildInitialsBadge(nameStr) {
+      const parts = String(nameStr || "").trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return "••";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+    }
+
     function renderProfile(data) {
       applyLanguageUI();
       if (!data) return;
 
       const t = LABELS[currentLang];
       const p = data.profile || {};
-      const fallbackAvatar = "https://placehold.co/300x300/1877f2/ffffff?text=N.A";
-      const avatarSrc = sanitizeUrl(p.avatarUrl) || fallbackAvatar;
+      const nameStr = resolveText(p.name, currentLang) || t.defaultName;
+      const bioStr = resolveText(p.bio, currentLang);
+      const avatarSrc = sanitizeUrl(p.avatarUrl);
       const coverSrc = sanitizeUrl(p.coverUrl);
+
+      document.getElementById("navLogoBadge").textContent = buildInitialsBadge(nameStr);
 
       const coverEl = document.getElementById("coverPhoto");
       if (coverSrc) {
@@ -1095,11 +1061,17 @@
         coverEl.onclick = null;
       }
 
-      document.getElementById("avatarPhoto").src = avatarSrc;
-      document.getElementById("avatarFrame").onclick = () => openLightbox(avatarSrc);
+      const avatarImgEl = document.getElementById("avatarPhoto");
+      if (avatarSrc) {
+        avatarImgEl.src = avatarSrc;
+        avatarImgEl.style.display = "block";
+        document.getElementById("avatarFrame").onclick = () => openLightbox(avatarSrc);
+      } else {
+        avatarImgEl.removeAttribute("src");
+        avatarImgEl.style.display = "none";
+        document.getElementById("avatarFrame").onclick = null;
+      }
 
-      const nameStr = resolveText(p.name, currentLang) || t.defaultName;
-      const bioStr = resolveText(p.bio, currentLang);
       document.getElementById("displayNameText").textContent = nameStr;
       document.title = nameStr;
       document.getElementById("displayBio").textContent = bioStr;
@@ -1181,7 +1153,9 @@
 
     async function loadInitial() {
       applyThemeUI();
-      renderProfile(profileData);
+      applyLanguageUI();
+      document.getElementById("displayNameText").textContent = LABELS[currentLang].loadingText;
+
       try {
         const cachedRaw = localStorage.getItem(CACHE_KEY);
         if (cachedRaw) {
@@ -1189,6 +1163,7 @@
           if (Date.now() - cached.savedAt < CACHE_TTL && cached.payload) {
             profileData = normalizePayload(cached.payload);
             renderProfile(profileData);
+            return;
           }
         }
         profileData = await fetchFromFirestore();
