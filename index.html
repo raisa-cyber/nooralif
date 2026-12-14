@@ -247,6 +247,34 @@
       gap: 16px;
       align-items: start;
     }
+
+    .drama-switcher {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .drama-mode-btn {
+      border: 1px solid var(--fb-border);
+      background: var(--fb-subcard);
+      color: var(--fb-text);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .drama-mode-btn:hover {
+      background: var(--fb-hover);
+    }
+    .drama-mode-btn.active {
+      background: var(--fb-blue);
+      border-color: var(--fb-blue);
+      color: #ffffff;
+    }
+
     @media (max-width: 820px) {
       .two-col { grid-template-columns: 1fr; }
       .cover-photo { height: 195px; }
@@ -285,13 +313,23 @@
       color: #fff;
       font-weight: 600;
       font-size: 0.88rem;
-      padding: 9px 16px;
+      padding: 9px 15px;
       border-radius: 6px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    a.social-btn:hover { background: var(--fb-blue-hover); }
+    a.social-btn:hover {
+      background: var(--fb-blue-hover);
+      transform: translateY(-1px);
+    }
+    .social-logo-svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
 
     .feed-item {
       background: var(--fb-card);
@@ -469,7 +507,7 @@
 <body>
   <header class="navbar">
     <div class="nav-left">
-      <div class="na-logo" id="navLogoBadge" aria-label="Profile Logo">...</div>
+      <div class="na-logo" id="navLogoBadge" aria-label="Profile Logo">••</div>
       <span class="nav-title" id="navBrandText">Profile</span>
     </div>
     <div class="nav-right">
@@ -543,12 +581,12 @@
 
     <div class="section-view" id="view-dramas">
       <div class="card">
-        <h2 class="card-heading" id="upcomingHeading">Upcoming Dramas & Launch Dates</h2>
-        <div id="upcomingDramaContainer"></div>
-      </div>
-      <div class="card">
-        <h2 class="card-heading" id="releasedHeading">Dramas Worked On</h2>
-        <div id="releasedDramaContainer"></div>
+        <div class="drama-switcher" role="group" aria-label="Drama Category">
+          <button type="button" class="drama-mode-btn active" id="btnUpcomingMode" data-drama-mode="upcoming">Upcoming Dramas</button>
+          <button type="button" class="drama-mode-btn" id="btnReleasedMode" data-drama-mode="released">Dramas Worked On</button>
+        </div>
+        <h2 class="card-heading" id="activeDramaHeading">Upcoming Dramas & Launch Dates</h2>
+        <div id="activeDramaContainer"></div>
       </div>
     </div>
 
@@ -576,7 +614,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, updateDoc, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyATVa9EuRSy4NvOUh-YCR929gAawcRndZw",
@@ -596,7 +634,32 @@
     const LANG_KEY = "fb_profile_selected_lang";
     const THEME_KEY = "fb_profile_theme_mode";
     const LOVED_ITEMS_KEY = "fb_profile_user_loved_items_v1";
-    const CACHE_TTL = 1000 * 60 * 2;
+
+    const SOCIAL_LOGOS = {
+      facebook: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>`,
+      youtube: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>`,
+      telegram: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.66c.18-.8-.58-1.46-1.33-1.17L2.88 10.35c-.82.32-.78 1.5.06 1.76l4.48 1.4 1.73 5.56c.24.78 1.24.98 1.76.35l2.48-3.03 4.68 3.45c.65.48 1.58.13 1.75-.66l2.13-13.15zM8.33 13.06l9.66-6.09-7.77 7.2-.31 3.34-1.58-4.45z"/></svg>`,
+      instagram: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>`,
+      tiktok: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z"/></svg>`,
+      whatsapp: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.02c-.24.68-1.4 1.3-1.92 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.63-2.96-1.28-4.89-4.26-5.04-4.46-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.6-.37.8-.37.2 0 .4.01.58.01.19 0 .44-.07.69.52.25.6.85 2.08.92 2.23.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.08.99.3.15.5.22.58.35.08.12.08.72-.16 1.4z"/></svg>`,
+      x: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+      linkedin: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>`,
+      link: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.982 2.982 0 0 0 0-4.24 2.982 2.982 0 0 0-4.24 0l-3.53 3.53a2.982 2.982 0 0 0 0 4.24l.46.46zm2.82-2.82c-.41-.39-.41-1.03 0-1.42.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.43l-.47.47a2.982 2.982 0 0 0 0 4.24 2.982 2.982 0 0 0 4.24 0l3.53-3.53a2.982 2.982 0 0 0 0-4.24l-.46-.46z"/></svg>`
+    };
+
+    function detectSocialLogoKey(item = {}) {
+      if (item.key && SOCIAL_LOGOS[item.key]) return item.key;
+      const combined = `${item.label?.en || ""} ${item.label?.bn || ""} ${item.url || ""}`.toLowerCase();
+      if (combined.includes("facebook") || combined.includes("fb.com")) return "facebook";
+      if (combined.includes("youtube") || combined.includes("youtu.be")) return "youtube";
+      if (combined.includes("telegram") || combined.includes("t.me")) return "telegram";
+      if (combined.includes("instagram")) return "instagram";
+      if (combined.includes("tiktok")) return "tiktok";
+      if (combined.includes("whatsapp") || combined.includes("wa.me")) return "whatsapp";
+      if (combined.includes("twitter") || combined.includes("x.com")) return "x";
+      if (combined.includes("linkedin")) return "linkedin";
+      return "";
+    }
 
     const VERIFIED_BADGE_SVG = `
       <span class="verified-badge-sm" title="Verified" aria-label="Verified">
@@ -650,16 +713,29 @@
       profile: {
         name: { en: "Profile", bn: "প্রোফাইল" },
         bio: { en: "", bn: "" },
+        showBio: true,
         role: { en: "", bn: "" },
+        showRole: true,
         address: { en: "", bn: "" },
+        showAddress: true,
         hometown: { en: "", bn: "" },
+        showHometown: true,
         education: { en: "", bn: "" },
+        showEducation: true,
         relationship: { en: "", bn: "" },
+        showRelationship: true,
+        bloodGroup: { en: "", bn: "" },
+        showBloodGroup: true,
+        height: { en: "", bn: "" },
+        showHeight: true,
         email: "",
+        showEmail: true,
         dob: "",
+        showDob: true,
         phone: "",
         showPhone: false,
         extraInfo: { en: "", bn: "" },
+        showExtraInfo: true,
         avatarUrl: "",
         coverUrl: ""
       },
@@ -681,6 +757,8 @@
         tabDramas: "Dramas",
         tabSocial: "Social Media",
         tabWorks: "Work Links",
+        btnUpcoming: "Upcoming Dramas",
+        btnReleased: "Dramas Worked On",
         intro: "Intro",
         aboutTitle: "Personal Details",
         socialTitle: "Social Media",
@@ -695,6 +773,8 @@
         hometownKey: "Hometown",
         educationKey: "Education",
         relationshipKey: "Relationship",
+        bloodGroupKey: "Blood Group",
+        heightKey: "Height",
         emailKey: "Email",
         dobKey: "Date of Birth",
         phoneKey: "Phone",
@@ -707,7 +787,8 @@
         emptyPosts: "No posts available.",
         emptyDramas: "No dramas added yet.",
         emptySocial: "No social links added yet.",
-        emptyWorks: "No work links added yet."
+        emptyWorks: "No work links added yet.",
+        emptyDetails: "No details set yet."
       },
       bn: {
         brand: "প্রোফাইল",
@@ -718,6 +799,8 @@
         tabDramas: "নাটক",
         tabSocial: "সোশ্যাল মিডিয়া",
         tabWorks: "কাজের লিংক",
+        btnUpcoming: "লঞ্চ হবে",
+        btnReleased: "কাজ হয়ে গেছে",
         intro: "পরিচিতি",
         aboutTitle: "ব্যক্তিগত তথ্য",
         socialTitle: "সোশ্যাল মিডিয়া",
@@ -732,6 +815,8 @@
         hometownKey: "নিজ জেলা / বাড়ি",
         educationKey: "শিক্ষা",
         relationshipKey: "সম্পর্ক",
+        bloodGroupKey: "ব্লাড গ্রুপ",
+        heightKey: "হাইট",
         emailKey: "ইমেইল",
         dobKey: "জন্মতারিখ",
         phoneKey: "ফোন নম্বর",
@@ -744,15 +829,17 @@
         emptyPosts: "কোনো পোস্ট যুক্ত করা হয়নি।",
         emptyDramas: "কোনো নাটকের তথ্য যুক্ত করা হয়নি।",
         emptySocial: "কোনো সোশ্যাল লিংক যুক্ত করা হয়নি।",
-        emptyWorks: "কোনো কাজের লিংক যুক্ত করা হয়নি।"
+        emptyWorks: "কোনো কাজের লিংক যুক্ত করা হয়নি।",
+        emptyDetails: "কোনো তথ্য সেট করা হয়নি।"
       }
     };
 
     let currentLang = localStorage.getItem(LANG_KEY) === "bn" ? "bn" : "en";
     let isDarkMode = localStorage.getItem(THEME_KEY) === "dark";
+    let activeDramaMode = "upcoming";
     let profileData = structuredClone(DEFAULT_PROFILE_DATA);
     let lovedIds = new Set(JSON.parse(localStorage.getItem(LOVED_ITEMS_KEY) || "[]"));
-    let isSyncingReactions = false;
+    let pendingLoveIds = new Set();
 
     function applyThemeUI() {
       const t = LABELS[currentLang];
@@ -799,6 +886,8 @@
           hometown: { ...dp.hometown, ...(rp.hometown || {}) },
           education: { ...dp.education, ...(rp.education || {}) },
           relationship: { ...dp.relationship, ...(rp.relationship || {}) },
+          bloodGroup: { ...dp.bloodGroup, ...(rp.bloodGroup || {}) },
+          height: { ...dp.height, ...(rp.height || {}) },
           extraInfo: { ...dp.extraInfo, ...(rp.extraInfo || {}) }
         },
         socials: Array.isArray(record.socials) ? record.socials : [],
@@ -830,13 +919,16 @@
       document.getElementById("tabSocial").textContent = t.tabSocial;
       document.getElementById("tabWorks").textContent = t.tabWorks;
 
+      document.getElementById("btnUpcomingMode").textContent = t.btnUpcoming;
+      document.getElementById("btnReleasedMode").textContent = t.btnReleased;
+      document.getElementById("btnUpcomingMode").classList.toggle("active", activeDramaMode === "upcoming");
+      document.getElementById("btnReleasedMode").classList.toggle("active", activeDramaMode === "released");
+
       document.getElementById("sideIntroHeading").textContent = t.intro;
       document.getElementById("aboutTabHeading").textContent = t.aboutTitle;
       document.getElementById("sideSocialHeading").textContent = t.socialTitle;
       document.getElementById("socialTabHeading").textContent = t.socialTitle;
       document.getElementById("worksTabHeading").textContent = t.worksTitle;
-      document.getElementById("upcomingHeading").textContent = t.upcomingTitle;
-      document.getElementById("releasedHeading").textContent = t.releasedTitle;
       applyThemeUI();
     }
 
@@ -851,16 +943,48 @@
       });
     });
 
-    async function syncReactionsToFirestore() {
+    document.querySelectorAll(".drama-mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeDramaMode = btn.dataset.dramaMode === "released" ? "released" : "upcoming";
+        renderProfile(profileData);
+      });
+    });
+
+    async function applyAtomicLoveToggle(itemId) {
+      if (pendingLoveIds.has(itemId)) return;
+      pendingLoveIds.add(itemId);
+
+      const wasLoved = lovedIds.has(itemId);
+      const delta = wasLoved ? -1 : 1;
+      if (!profileData.reactions) profileData.reactions = {};
+      const currentCount = Math.max(0, Number(profileData.reactions[itemId] || 0));
+
+      if (wasLoved) {
+        lovedIds.delete(itemId);
+        profileData.reactions[itemId] = Math.max(0, currentCount - 1);
+      } else {
+        lovedIds.add(itemId);
+        profileData.reactions[itemId] = currentCount + 1;
+      }
+
+      localStorage.setItem(LOVED_ITEMS_KEY, JSON.stringify(Array.from(lovedIds)));
       localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: profileData }));
-      if (isSyncingReactions) return;
-      isSyncingReactions = true;
+      renderProfile(profileData);
+
       try {
-        await setDoc(PROFILE_DOC_REF, { reactions: profileData.reactions || {} }, { merge: true });
+        await updateDoc(PROFILE_DOC_REF, {
+          [`reactions.${itemId}`]: increment(delta)
+        });
       } catch (err) {
         console.error(err);
+        const snap = await getDoc(PROFILE_DOC_REF);
+        if (snap.exists()) {
+          profileData = normalizePayload(snap.data());
+          renderProfile(profileData);
+        }
+      } finally {
+        pendingLoveIds.delete(itemId);
       }
-      isSyncingReactions = false;
     }
 
     function createLoveControl(itemId, actionLinkUrl = "", actionLinkLabel = "") {
@@ -875,23 +999,7 @@
       btn.type = "button";
       btn.className = `love-btn ${isLoved ? "loved" : ""}`;
       btn.innerHTML = `<span>${isLoved ? "❤️" : "🤍"}</span><span>${escapeHtml(t.loveLabel)}</span><span>(${count})</span>`;
-
-      btn.addEventListener("click", async () => {
-        const currentCount = Math.max(0, Number(profileData.reactions?.[itemId] || 0));
-        if (!profileData.reactions) profileData.reactions = {};
-
-        if (lovedIds.has(itemId)) {
-          lovedIds.delete(itemId);
-          profileData.reactions[itemId] = Math.max(0, currentCount - 1);
-        } else {
-          lovedIds.add(itemId);
-          profileData.reactions[itemId] = currentCount + 1;
-        }
-
-        localStorage.setItem(LOVED_ITEMS_KEY, JSON.stringify(Array.from(lovedIds)));
-        renderProfile(profileData);
-        await syncReactionsToFirestore();
-      });
+      btn.addEventListener("click", () => applyAtomicLoveToggle(itemId));
 
       wrap.appendChild(btn);
 
@@ -912,7 +1020,7 @@
     function renderSocialButtons(container, socials) {
       const t = LABELS[currentLang];
       container.innerHTML = "";
-      const items = (socials || []).filter(s => sanitizeUrl(s.url));
+      const items = (socials || []).filter(s => s && s.enabled !== false && sanitizeUrl(s.url));
       if (!items.length) {
         container.innerHTML = `<div class="empty-note">${escapeHtml(t.emptySocial)}</div>`;
         return;
@@ -926,8 +1034,16 @@
         if (s.color && /^#[0-9a-fA-F]{3,8}$/.test(s.color)) {
           a.style.background = s.color;
         }
-        const iconPrefix = s.icon ? `${s.icon} ` : "";
-        a.textContent = `${iconPrefix}${resolveText(s.label, currentLang) || t.linkText}`.trim();
+        const labelText = resolveText(s.label, currentLang) || t.linkText;
+        const logoKey = detectSocialLogoKey(s);
+
+        if (logoKey && SOCIAL_LOGOS[logoKey]) {
+          a.innerHTML = `${SOCIAL_LOGOS[logoKey]}<span>${escapeHtml(labelText)}</span>`;
+        } else if (s.icon) {
+          a.innerHTML = `<span>${escapeHtml(s.icon)}</span><span>${escapeHtml(labelText)}</span>`;
+        } else {
+          a.innerHTML = `${SOCIAL_LOGOS.link}<span>${escapeHtml(labelText)}</span>`;
+        }
         container.appendChild(a);
       });
     }
@@ -1008,6 +1124,10 @@
       return card;
     }
 
+    function isFieldEnabled(p, flagName) {
+      return p[flagName] !== false;
+    }
+
     function buildDetailsMarkup(p, bioStr, includeExtended) {
       const t = LABELS[currentLang];
       const roleStr = resolveText(p.role, currentLang);
@@ -1015,19 +1135,47 @@
       const hometownStr = resolveText(p.hometown, currentLang);
       const educationStr = resolveText(p.education, currentLang);
       const relationshipStr = resolveText(p.relationship, currentLang);
+      const bloodGroupStr = resolveText(p.bloodGroup, currentLang);
+      const heightStr = resolveText(p.height, currentLang);
       const extraStr = resolveText(p.extraInfo, currentLang);
 
       const lines = [];
-      if (bioStr) lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.bioKey)}:</span> ${escapeHtml(bioStr)}</div>`);
-      if (roleStr) lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.roleKey)}:</span> ${escapeHtml(roleStr)}</div>`);
-      if (addressStr) lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.addressKey)}:</span> ${escapeHtml(addressStr)}</div>`);
-      if (includeExtended && hometownStr) lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.hometownKey)}:</span> ${escapeHtml(hometownStr)}</div>`);
-      if (includeExtended && educationStr) lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.educationKey)}:</span> ${escapeHtml(educationStr)}</div>`);
-      if (includeExtended && relationshipStr) lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.relationshipKey)}:</span> ${escapeHtml(relationshipStr)}</div>`);
-      if (p.dob) lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.dobKey)}:</span> ${escapeHtml(p.dob)}</div>`);
-      if (p.showPhone && p.phone) lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.phoneKey)}:</span> ${escapeHtml(p.phone)}</div>`);
-      if (includeExtended && p.email) lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.emailKey)}:</span> ${escapeHtml(p.email)}</div>`);
-      if (includeExtended && extraStr) lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.extraKey)}:</span> ${escapeHtml(extraStr)}</div>`);
+      if (isFieldEnabled(p, "showBio") && bioStr) {
+        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.bioKey)}:</span> ${escapeHtml(bioStr)}</div>`);
+      }
+      if (isFieldEnabled(p, "showRole") && roleStr) {
+        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.roleKey)}:</span> ${escapeHtml(roleStr)}</div>`);
+      }
+      if (isFieldEnabled(p, "showAddress") && addressStr) {
+        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.addressKey)}:</span> ${escapeHtml(addressStr)}</div>`);
+      }
+      if (includeExtended && isFieldEnabled(p, "showHometown") && hometownStr) {
+        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.hometownKey)}:</span> ${escapeHtml(hometownStr)}</div>`);
+      }
+      if (includeExtended && isFieldEnabled(p, "showEducation") && educationStr) {
+        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.educationKey)}:</span> ${escapeHtml(educationStr)}</div>`);
+      }
+      if (includeExtended && isFieldEnabled(p, "showRelationship") && relationshipStr) {
+        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.relationshipKey)}:</span> ${escapeHtml(relationshipStr)}</div>`);
+      }
+      if (includeExtended && isFieldEnabled(p, "showBloodGroup") && bloodGroupStr) {
+        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.bloodGroupKey)}:</span> ${escapeHtml(bloodGroupStr)}</div>`);
+      }
+      if (includeExtended && isFieldEnabled(p, "showHeight") && heightStr) {
+        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.heightKey)}:</span> ${escapeHtml(heightStr)}</div>`);
+      }
+      if (isFieldEnabled(p, "showDob") && p.dob) {
+        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.dobKey)}:</span> ${escapeHtml(p.dob)}</div>`);
+      }
+      if (p.showPhone && p.phone) {
+        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.phoneKey)}:</span> ${escapeHtml(p.phone)}</div>`);
+      }
+      if (includeExtended && isFieldEnabled(p, "showEmail") && p.email) {
+        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.emailKey)}:</span> ${escapeHtml(p.email)}</div>`);
+      }
+      if (includeExtended && isFieldEnabled(p, "showExtraInfo") && extraStr) {
+        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.extraKey)}:</span> ${escapeHtml(extraStr)}</div>`);
+      }
 
       return lines.join("");
     }
@@ -1074,33 +1222,28 @@
 
       document.getElementById("displayNameText").textContent = nameStr;
       document.title = nameStr;
-      document.getElementById("displayBio").textContent = bioStr;
+      document.getElementById("displayBio").textContent = isFieldEnabled(p, "showBio") ? bioStr : "";
 
       const sideMarkup = buildDetailsMarkup(p, bioStr, false);
       const aboutMarkup = buildDetailsMarkup(p, bioStr, true);
-      document.getElementById("sideIntroContent").innerHTML = sideMarkup || `<div class="empty-note">—</div>`;
-      document.getElementById("aboutTabContent").innerHTML = aboutMarkup || `<div class="empty-note">—</div>`;
+      document.getElementById("sideIntroContent").innerHTML = sideMarkup || `<div class="empty-note">${escapeHtml(t.emptyDetails)}</div>`;
+      document.getElementById("aboutTabContent").innerHTML = aboutMarkup || `<div class="empty-note">${escapeHtml(t.emptyDetails)}</div>`;
 
       renderSocialButtons(document.getElementById("sideSocialContent"), data.socials);
       renderSocialButtons(document.getElementById("fullSocialContent"), data.socials);
 
       const upcoming = data.upcomingDramas || [];
       const released = data.releasedDramas || [];
+      const isUpcoming = activeDramaMode === "upcoming";
+      const listToShow = isUpcoming ? upcoming : released;
 
-      const upBox = document.getElementById("upcomingDramaContainer");
-      upBox.innerHTML = "";
-      if (!upcoming.length) {
-        upBox.innerHTML = `<div class="empty-note">${escapeHtml(t.emptyDramas)}</div>`;
+      document.getElementById("activeDramaHeading").textContent = isUpcoming ? t.upcomingTitle : t.releasedTitle;
+      const activeDramaBox = document.getElementById("activeDramaContainer");
+      activeDramaBox.innerHTML = "";
+      if (!listToShow.length) {
+        activeDramaBox.innerHTML = `<div class="empty-note">${escapeHtml(t.emptyDramas)}</div>`;
       } else {
-        upcoming.forEach((d, i) => upBox.appendChild(buildDramaCard(d, i, nameStr, avatarSrc, true)));
-      }
-
-      const relBox = document.getElementById("releasedDramaContainer");
-      relBox.innerHTML = "";
-      if (!released.length) {
-        relBox.innerHTML = `<div class="empty-note">${escapeHtml(t.emptyDramas)}</div>`;
-      } else {
-        released.forEach((d, i) => relBox.appendChild(buildDramaCard(d, i, nameStr, avatarSrc, false)));
+        listToShow.forEach((d, i) => activeDramaBox.appendChild(buildDramaCard(d, i, nameStr, avatarSrc, isUpcoming)));
       }
 
       const worksBox = document.getElementById("worksTabContent");
@@ -1145,13 +1288,7 @@
     document.getElementById("langEnBtn").addEventListener("click", () => setLanguage("en"));
     document.getElementById("langBnBtn").addEventListener("click", () => setLanguage("bn"));
 
-    async function fetchFromFirestore() {
-      const snap = await getDoc(PROFILE_DOC_REF);
-      if (!snap.exists()) return structuredClone(DEFAULT_PROFILE_DATA);
-      return normalizePayload(snap.data());
-    }
-
-    async function loadInitial() {
+    function loadInitial() {
       applyThemeUI();
       applyLanguageUI();
       document.getElementById("displayNameText").textContent = LABELS[currentLang].loadingText;
@@ -1160,19 +1297,29 @@
         const cachedRaw = localStorage.getItem(CACHE_KEY);
         if (cachedRaw) {
           const cached = JSON.parse(cachedRaw);
-          if (Date.now() - cached.savedAt < CACHE_TTL && cached.payload) {
+          if (cached.payload) {
             profileData = normalizePayload(cached.payload);
             renderProfile(profileData);
-            return;
           }
         }
-        profileData = await fetchFromFirestore();
-        localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: profileData }));
-        renderProfile(profileData);
-      } catch (err) {
-        console.error(err);
-        renderProfile(profileData);
-      }
+      } catch (_) {}
+
+      onSnapshot(
+        PROFILE_DOC_REF,
+        (snap) => {
+          if (snap.exists()) {
+            profileData = normalizePayload(snap.data());
+            localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: profileData }));
+            renderProfile(profileData);
+          } else {
+            renderProfile(profileData);
+          }
+        },
+        (err) => {
+          console.error(err);
+          renderProfile(profileData);
+        }
+      );
     }
 
     loadInitial();
