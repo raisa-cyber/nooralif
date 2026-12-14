@@ -15,12 +15,34 @@
       --fb-blue-soft: #e7f3ff;
       --fb-bg: #f0f2f5;
       --fb-card: #ffffff;
+      --fb-subcard: #f7f8fa;
       --fb-text: #050505;
       --fb-muted: #65676b;
       --fb-border: #dadde1;
       --fb-hover: #f2f2f2;
+      --fb-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      --fb-nav-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
       --love-red: #e11d48;
       --love-soft: #ffe4e6;
+      --love-border: #fda4af;
+    }
+
+    body.dark-mode {
+      --fb-blue: #2d88ff;
+      --fb-blue-hover: #4599ff;
+      --fb-blue-soft: rgba(45, 136, 255, 0.18);
+      --fb-bg: #18191a;
+      --fb-card: #242526;
+      --fb-subcard: #2c2d2e;
+      --fb-text: #e4e6eb;
+      --fb-muted: #b0b3b8;
+      --fb-border: #3e4042;
+      --fb-hover: #3a3b3c;
+      --fb-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --fb-nav-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      --love-red: #fb7185;
+      --love-soft: rgba(244, 63, 94, 0.18);
+      --love-border: rgba(251, 113, 133, 0.45);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,6 +52,7 @@
       color: var(--fb-text);
       font-family: "Inter", "Hind Siliguri", Arial, sans-serif;
       line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .navbar {
@@ -43,7 +66,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+      box-shadow: var(--fb-nav-shadow);
     }
     .nav-left {
       display: flex;
@@ -75,6 +98,23 @@
       align-items: center;
       gap: 8px;
     }
+    .theme-toggle-btn {
+      border: 1px solid var(--fb-border);
+      background: var(--fb-bg);
+      color: var(--fb-text);
+      border-radius: 18px;
+      padding: 5px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .theme-toggle-btn:hover {
+      background: var(--fb-hover);
+    }
     .lang-box {
       display: inline-flex;
       background: var(--fb-bg);
@@ -99,7 +139,7 @@
 
     .header-wrap {
       background: var(--fb-card);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      box-shadow: var(--fb-shadow);
     }
     .header-inner {
       max-width: 940px;
@@ -126,7 +166,7 @@
       height: 156px;
       border-radius: 50%;
       border: 4px solid var(--fb-card);
-      background: #e4e6eb;
+      background: var(--fb-hover);
       overflow: hidden;
       margin-top: -64px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
@@ -212,12 +252,13 @@
       .cover-photo { height: 195px; }
       .avatar-frame { width: 120px; height: 120px; margin-top: -50px; }
       .headline-box h1 { font-size: 1.45rem; }
+      .theme-toggle-text { display: none; }
     }
 
     .card {
       background: var(--fb-card);
       border-radius: 8px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      box-shadow: var(--fb-shadow);
       padding: 16px;
       margin-bottom: 16px;
     }
@@ -232,61 +273,6 @@
       white-space: pre-line;
     }
     .detail-key { color: var(--fb-muted); font-weight: 600; }
-
-    .composer-box textarea,
-    .composer-box input {
-      width: 100%;
-      border: 1px solid var(--fb-border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      color: var(--fb-text);
-      background: #f9fafb;
-      margin-bottom: 10px;
-    }
-    .composer-box textarea:focus,
-    .composer-box input:focus {
-      outline: none;
-      border-color: var(--fb-blue);
-      background: #fff;
-    }
-    .composer-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .composer-row input {
-      flex: 1 1 200px;
-      margin-bottom: 0;
-    }
-    .composer-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-    .date-preview-pill {
-      background: var(--fb-blue-soft);
-      color: var(--fb-blue);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 14px;
-    }
-    .publish-btn {
-      border: none;
-      background: var(--fb-blue);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 9px 18px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .publish-btn:hover { background: var(--fb-blue-hover); }
 
     .social-wrap {
       display: flex;
@@ -310,7 +296,7 @@
     .feed-item {
       background: var(--fb-card);
       border-radius: 8px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      box-shadow: var(--fb-shadow);
       margin-bottom: 16px;
       overflow: hidden;
     }
@@ -331,7 +317,7 @@
       height: 40px;
       border-radius: 50%;
       object-fit: cover;
-      background: #e4e6eb;
+      background: var(--fb-hover);
     }
     .feed-user-name { font-weight: 600; font-size: 0.94rem; display: inline-flex; align-items: center; }
     .feed-sub { font-size: 0.8rem; color: var(--fb-muted); margin-top: 1px; }
@@ -354,7 +340,7 @@
       max-height: 450px;
       object-fit: cover;
       display: block;
-      background: #e4e6eb;
+      background: var(--fb-hover);
       cursor: zoom-in;
     }
     .feed-actions {
@@ -368,7 +354,7 @@
     }
     .love-btn {
       border: 1px solid var(--fb-border);
-      background: #fff;
+      background: var(--fb-card);
       color: var(--fb-text);
       border-radius: 6px;
       padding: 6px 12px;
@@ -382,13 +368,13 @@
     .love-btn:hover { background: var(--fb-hover); }
     .love-btn.loved {
       background: var(--love-soft);
-      border-color: #fda4af;
+      border-color: var(--love-border);
       color: var(--love-red);
     }
     .feed-footer {
       padding: 10px 16px;
       border-top: 1px solid var(--fb-border);
-      background: #f7f8fa;
+      background: var(--fb-subcard);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -487,6 +473,10 @@
       <span class="nav-title" id="navBrandText">Profile</span>
     </div>
     <div class="nav-right">
+      <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark mode">
+        <span id="themeIcon">🌙</span>
+        <span class="theme-toggle-text" id="themeLabel">Dark</span>
+      </button>
       <div class="lang-box" role="group" aria-label="Language">
         <button type="button" class="lang-btn active" id="langEnBtn">EN</button>
         <button type="button" class="lang-btn" id="langBnBtn">বাংলা</button>
@@ -539,18 +529,6 @@
           </div>
         </aside>
         <section>
-          <div class="card composer-box">
-            <h2 class="card-heading" id="composerHeading">Create Post</h2>
-            <textarea id="postCaptionInput" rows="3" placeholder="What's on your mind?"></textarea>
-            <div class="composer-row">
-              <input type="url" id="postImageInput" placeholder="Image URL (optional)" />
-              <input type="url" id="postLinkInput" placeholder="Link URL (optional)" />
-            </div>
-            <div class="composer-actions">
-              <span class="date-preview-pill" id="liveDatePreview"></span>
-              <button type="button" class="publish-btn" id="publishPostBtn">Post</button>
-            </div>
-          </div>
           <div id="timelineFeed"></div>
         </section>
       </div>
@@ -616,6 +594,7 @@
 
     const CACHE_KEY = "fb_profile_fs_cache_v1";
     const LANG_KEY = "fb_profile_selected_lang";
+    const THEME_KEY = "fb_profile_theme_mode";
     const LOVED_ITEMS_KEY = "fb_profile_user_loved_items_v1";
     const CACHE_TTL = 1000 * 60 * 2;
 
@@ -627,6 +606,24 @@
         </svg>
       </span>
     `;
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function sanitizeUrl(url) {
+      const trimmed = String(url ?? "").trim();
+      if (!trimmed) return "";
+      if (/^(https?:\/\/|data:image\/(png|jpe?g|gif|webp);base64,)/i.test(trimmed)) {
+        return trimmed;
+      }
+      return "";
+    }
 
     function formatPostDate(dateInput = new Date(), lang = "en") {
       const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
@@ -735,12 +732,8 @@
         worksTitle: "Work Platforms & Project Links",
         upcomingTitle: "Upcoming Dramas & Launch Dates",
         releasedTitle: "Dramas Worked On",
-        composerTitle: "Create a Post",
-        captionPlaceholder: "Write your post...",
-        imagePlaceholder: "Image URL (optional)",
-        linkPlaceholder: "Link URL (optional)",
-        postBtn: "Post",
-        dateBadgePrefix: "Post Date",
+        darkMode: "Dark",
+        lightMode: "Light",
         bioKey: "Bio",
         roleKey: "Work / Role",
         addressKey: "Current Address",
@@ -775,12 +768,8 @@
         worksTitle: "কাজের প্ল্যাটফর্ম ও প্রজেক্ট লিংক",
         upcomingTitle: "আপকামিং নাটক ও লঞ্চ ডেট",
         releasedTitle: "যেসব নাটকে কাজ করেছি",
-        composerTitle: "নতুন পোস্ট করুন",
-        captionPlaceholder: "আপনার পোস্টের লেখা লিখুন...",
-        imagePlaceholder: "ছবির লিংক (ঐচ্ছিক)",
-        linkPlaceholder: "লিংক (ঐচ্ছিক)",
-        postBtn: "পোস্ট করুন",
-        dateBadgePrefix: "পোস্টের তারিখ",
+        darkMode: "ডার্ক",
+        lightMode: "লাইট",
         bioKey: "বায়ো",
         roleKey: "পেশা / কাজ",
         addressKey: "বর্তমান ঠিকানা",
@@ -804,13 +793,28 @@
     };
 
     let currentLang = localStorage.getItem(LANG_KEY) === "bn" ? "bn" : "en";
+    let isDarkMode = localStorage.getItem(THEME_KEY) === "dark";
     let profileData = structuredClone(DEFAULT_PROFILE_DATA);
     let lovedIds = new Set(JSON.parse(localStorage.getItem(LOVED_ITEMS_KEY) || "[]"));
-    let isSyncingData = false;
+    let isSyncingReactions = false;
+
+    function applyThemeUI() {
+      const t = LABELS[currentLang];
+      document.body.classList.toggle("dark-mode", isDarkMode);
+      document.getElementById("themeIcon").textContent = isDarkMode ? "☀️" : "🌙";
+      document.getElementById("themeLabel").textContent = isDarkMode ? t.lightMode : t.darkMode;
+    }
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      isDarkMode = !isDarkMode;
+      localStorage.setItem(THEME_KEY, isDarkMode ? "dark" : "light");
+      applyThemeUI();
+    });
 
     function openLightbox(src) {
-      if (!src) return;
-      document.getElementById("lightboxImg").src = src;
+      const safeSrc = sanitizeUrl(src);
+      if (!safeSrc) return;
+      document.getElementById("lightboxImg").src = safeSrc;
       document.getElementById("imageLightbox").classList.add("open");
     }
 
@@ -877,13 +881,7 @@
       document.getElementById("worksTabHeading").textContent = t.worksTitle;
       document.getElementById("upcomingHeading").textContent = t.upcomingTitle;
       document.getElementById("releasedHeading").textContent = t.releasedTitle;
-
-      document.getElementById("composerHeading").textContent = t.composerTitle;
-      document.getElementById("postCaptionInput").placeholder = t.captionPlaceholder;
-      document.getElementById("postImageInput").placeholder = t.imagePlaceholder;
-      document.getElementById("postLinkInput").placeholder = t.linkPlaceholder;
-      document.getElementById("publishPostBtn").textContent = t.postBtn;
-      document.getElementById("liveDatePreview").textContent = `${t.dateBadgePrefix}: ${formatPostDate(new Date(), currentLang)}`;
+      applyThemeUI();
     }
 
     document.querySelectorAll(".tab-item").forEach(btn => {
@@ -897,50 +895,17 @@
       });
     });
 
-    async function syncProfileToFirestore() {
+    async function syncReactionsToFirestore() {
       localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: profileData }));
-      if (isSyncingData) return;
-      isSyncingData = true;
+      if (isSyncingReactions) return;
+      isSyncingReactions = true;
       try {
-        await setDoc(PROFILE_DOC_REF, profileData);
+        await setDoc(PROFILE_DOC_REF, { reactions: profileData.reactions || {} }, { merge: true });
       } catch (err) {
         console.error(err);
       }
-      isSyncingData = false;
+      isSyncingReactions = false;
     }
-
-    document.getElementById("publishPostBtn").addEventListener("click", async () => {
-      const captionEl = document.getElementById("postCaptionInput");
-      const imageEl = document.getElementById("postImageInput");
-      const linkEl = document.getElementById("postLinkInput");
-
-      const textVal = captionEl.value.trim();
-      const imageVal = imageEl.value.trim();
-      const linkVal = linkEl.value.trim();
-
-      if (!textVal && !imageVal && !linkVal) return;
-
-      const now = new Date();
-      const newPost = {
-        id: `post_${Date.now()}`,
-        createdAt: now.toISOString(),
-        date: formatPostDate(now, "en"),
-        image: imageVal,
-        caption: { en: textVal, bn: textVal },
-        linkUrl: linkVal,
-        linkLabel: { en: "", bn: "" }
-      };
-
-      if (!Array.isArray(profileData.posts)) profileData.posts = [];
-      profileData.posts.unshift(newPost);
-
-      captionEl.value = "";
-      imageEl.value = "";
-      linkEl.value = "";
-
-      renderProfile(profileData);
-      await syncProfileToFirestore();
-    });
 
     function createLoveControl(itemId, actionLinkUrl = "", actionLinkLabel = "") {
       const t = LABELS[currentLang];
@@ -953,7 +918,7 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `love-btn ${isLoved ? "loved" : ""}`;
-      btn.innerHTML = `<span>${isLoved ? "❤️" : "🤍"}</span><span>${t.loveLabel}</span><span>(${count})</span>`;
+      btn.innerHTML = `<span>${isLoved ? "❤️" : "🤍"}</span><span>${escapeHtml(t.loveLabel)}</span><span>(${count})</span>`;
 
       btn.addEventListener("click", async () => {
         const currentCount = Math.max(0, Number(profileData.reactions?.[itemId] || 0));
@@ -969,12 +934,12 @@
 
         localStorage.setItem(LOVED_ITEMS_KEY, JSON.stringify(Array.from(lovedIds)));
         renderProfile(profileData);
-        await syncProfileToFirestore();
+        await syncReactionsToFirestore();
       });
 
       wrap.appendChild(btn);
 
-      const cleanUrl = String(actionLinkUrl || "").trim();
+      const cleanUrl = sanitizeUrl(actionLinkUrl);
       if (cleanUrl) {
         const linkEl = document.createElement("a");
         linkEl.href = cleanUrl;
@@ -991,18 +956,20 @@
     function renderSocialButtons(container, socials) {
       const t = LABELS[currentLang];
       container.innerHTML = "";
-      const items = (socials || []).filter(s => String(s.url || "").trim());
+      const items = (socials || []).filter(s => sanitizeUrl(s.url));
       if (!items.length) {
-        container.innerHTML = `<div class="empty-note">${t.emptySocial}</div>`;
+        container.innerHTML = `<div class="empty-note">${escapeHtml(t.emptySocial)}</div>`;
         return;
       }
       items.forEach(s => {
         const a = document.createElement("a");
-        a.href = s.url.trim();
+        a.href = sanitizeUrl(s.url);
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         a.className = "social-btn";
-        if (s.color) a.style.background = s.color;
+        if (s.color && /^#[0-9a-fA-F]{3,8}$/.test(s.color)) {
+          a.style.background = s.color;
+        }
         const iconPrefix = s.icon ? `${s.icon} ` : "";
         a.textContent = `${iconPrefix}${resolveText(s.label, currentLang) || t.linkText}`.trim();
         container.appendChild(a);
@@ -1014,7 +981,8 @@
       const title = resolveText(item.title, currentLang);
       const caption = resolveText(item.caption, currentLang) || resolveText(item.details, currentLang);
       const launch = item.launchDate || "";
-      const dramaLink = String(item.url || "").trim();
+      const dramaLink = sanitizeUrl(item.url);
+      const safeImg = sanitizeUrl(item.image);
       const itemId = item.id || `${upcoming ? "up" : "rel"}_${index}_${title}`;
 
       const card = document.createElement("article");
@@ -1023,27 +991,27 @@
       card.innerHTML = `
         <div class="feed-top">
           <div class="feed-user">
-            <img src="${avatarUrl}" alt="${ownerName}" />
+            <img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(ownerName)}" />
             <div>
-              <div class="feed-user-name">${ownerName}${VERIFIED_BADGE_SVG}</div>
-              <div class="feed-sub">${title}</div>
+              <div class="feed-user-name">${escapeHtml(ownerName)}${VERIFIED_BADGE_SVG}</div>
+              <div class="feed-sub">${escapeHtml(title)}</div>
             </div>
           </div>
-          ${launch ? `<span class="date-tag">${t.launchPrefix}: ${launch}</span>` : ""}
+          ${launch ? `<span class="date-tag">${escapeHtml(t.launchPrefix)}: ${escapeHtml(launch)}</span>` : ""}
         </div>
-        ${caption ? `<div class="feed-text">${caption}</div>` : ""}
-        ${item.image ? `<img src="${item.image}" alt="${title}" class="feed-image" />` : ""}
+        ${caption ? `<div class="feed-text">${escapeHtml(caption)}</div>` : ""}
+        ${safeImg ? `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(title)}" class="feed-image" />` : ""}
         <div class="feed-footer">
-          <span class="drama-label">${title}</span>
+          <span class="drama-label">${escapeHtml(title)}</span>
           ${dramaLink
-            ? `<a href="${dramaLink}" target="_blank" rel="noopener noreferrer" class="link-btn">${t.watchBtn}</a>`
+            ? `<a href="${escapeHtml(dramaLink)}" target="_blank" rel="noopener noreferrer" class="link-btn">${escapeHtml(t.watchBtn)}</a>`
             : ""}
         </div>
       `;
 
       const imgEl = card.querySelector(".feed-image");
-      if (imgEl) {
-        imgEl.addEventListener("click", () => openLightbox(item.image));
+      if (imgEl && safeImg) {
+        imgEl.addEventListener("click", () => openLightbox(safeImg));
       }
 
       card.insertBefore(createLoveControl(itemId), card.querySelector(".feed-footer"));
@@ -1054,8 +1022,9 @@
       const t = LABELS[currentLang];
       const caption = resolveText(post.caption, currentLang) || resolveText(post.text, currentLang);
       const dateStr = resolvePostDate(post, currentLang);
-      const postLinkUrl = String(post.linkUrl || post.url || "").trim();
+      const postLinkUrl = sanitizeUrl(post.linkUrl || post.url);
       const postLinkLabel = resolveText(post.linkLabel, currentLang) || resolveText(post.buttonText, currentLang) || t.openBtn;
+      const safeImg = sanitizeUrl(post.image);
       const itemId = post.id || `post_${index}_${dateStr}`;
 
       const card = document.createElement("article");
@@ -1063,20 +1032,20 @@
       card.innerHTML = `
         <div class="feed-top">
           <div class="feed-user">
-            <img src="${avatarUrl}" alt="${ownerName}" />
+            <img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(ownerName)}" />
             <div>
-              <div class="feed-user-name">${ownerName}${VERIFIED_BADGE_SVG}</div>
-              <div class="feed-sub">${dateStr}</div>
+              <div class="feed-user-name">${escapeHtml(ownerName)}${VERIFIED_BADGE_SVG}</div>
+              <div class="feed-sub">${escapeHtml(dateStr)}</div>
             </div>
           </div>
         </div>
-        ${caption ? `<div class="feed-text">${caption}</div>` : ""}
-        ${post.image ? `<img src="${post.image}" alt="Post" class="feed-image" />` : ""}
+        ${caption ? `<div class="feed-text">${escapeHtml(caption)}</div>` : ""}
+        ${safeImg ? `<img src="${escapeHtml(safeImg)}" alt="Post" class="feed-image" />` : ""}
       `;
 
       const imgEl = card.querySelector(".feed-image");
-      if (imgEl) {
-        imgEl.addEventListener("click", () => openLightbox(post.image));
+      if (imgEl && safeImg) {
+        imgEl.addEventListener("click", () => openLightbox(safeImg));
       }
 
       card.appendChild(createLoveControl(itemId, postLinkUrl, postLinkLabel));
@@ -1093,16 +1062,16 @@
       const extraStr = resolveText(p.extraInfo, currentLang);
 
       const lines = [];
-      if (bioStr) lines.push(`<div class="detail-line"><span class="detail-key">${t.bioKey}:</span> ${bioStr}</div>`);
-      if (roleStr) lines.push(`<div class="detail-line"><span class="detail-key">${t.roleKey}:</span> ${roleStr}</div>`);
-      if (addressStr) lines.push(`<div class="detail-line"><span class="detail-key">${t.addressKey}:</span> ${addressStr}</div>`);
-      if (includeExtended && hometownStr) lines.push(`<div class="detail-line"><span class="detail-key">${t.hometownKey}:</span> ${hometownStr}</div>`);
-      if (includeExtended && educationStr) lines.push(`<div class="detail-line"><span class="detail-key">${t.educationKey}:</span> ${educationStr}</div>`);
-      if (includeExtended && relationshipStr) lines.push(`<div class="detail-line"><span class="detail-key">${t.relationshipKey}:</span> ${relationshipStr}</div>`);
-      if (p.dob) lines.push(`<div class="detail-line"><span class="detail-key">${t.dobKey}:</span> ${p.dob}</div>`);
-      if (p.showPhone && p.phone) lines.push(`<div class="detail-line"><span class="detail-key">${t.phoneKey}:</span> ${p.phone}</div>`);
-      if (includeExtended && p.email) lines.push(`<div class="detail-line"><span class="detail-key">${t.emailKey}:</span> ${p.email}</div>`);
-      if (includeExtended && extraStr) lines.push(`<div class="detail-line"><span class="detail-key">${t.extraKey}:</span> ${extraStr}</div>`);
+      if (bioStr) lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.bioKey)}:</span> ${escapeHtml(bioStr)}</div>`);
+      if (roleStr) lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.roleKey)}:</span> ${escapeHtml(roleStr)}</div>`);
+      if (addressStr) lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.addressKey)}:</span> ${escapeHtml(addressStr)}</div>`);
+      if (includeExtended && hometownStr) lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.hometownKey)}:</span> ${escapeHtml(hometownStr)}</div>`);
+      if (includeExtended && educationStr) lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.educationKey)}:</span> ${escapeHtml(educationStr)}</div>`);
+      if (includeExtended && relationshipStr) lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.relationshipKey)}:</span> ${escapeHtml(relationshipStr)}</div>`);
+      if (p.dob) lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.dobKey)}:</span> ${escapeHtml(p.dob)}</div>`);
+      if (p.showPhone && p.phone) lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.phoneKey)}:</span> ${escapeHtml(p.phone)}</div>`);
+      if (includeExtended && p.email) lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.emailKey)}:</span> ${escapeHtml(p.email)}</div>`);
+      if (includeExtended && extraStr) lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.extraKey)}:</span> ${escapeHtml(extraStr)}</div>`);
 
       return lines.join("");
     }
@@ -1114,12 +1083,13 @@
       const t = LABELS[currentLang];
       const p = data.profile || {};
       const fallbackAvatar = "https://placehold.co/300x300/1877f2/ffffff?text=N.A";
-      const avatarSrc = p.avatarUrl || fallbackAvatar;
+      const avatarSrc = sanitizeUrl(p.avatarUrl) || fallbackAvatar;
+      const coverSrc = sanitizeUrl(p.coverUrl);
 
       const coverEl = document.getElementById("coverPhoto");
-      if (p.coverUrl) {
-        coverEl.style.backgroundImage = `url('${p.coverUrl}')`;
-        coverEl.onclick = () => openLightbox(p.coverUrl);
+      if (coverSrc) {
+        coverEl.style.backgroundImage = `url('${coverSrc.replace(/'/g, "%27")}')`;
+        coverEl.onclick = () => openLightbox(coverSrc);
       } else {
         coverEl.style.backgroundImage = "";
         coverEl.onclick = null;
@@ -1148,7 +1118,7 @@
       const upBox = document.getElementById("upcomingDramaContainer");
       upBox.innerHTML = "";
       if (!upcoming.length) {
-        upBox.innerHTML = `<div class="empty-note">${t.emptyDramas}</div>`;
+        upBox.innerHTML = `<div class="empty-note">${escapeHtml(t.emptyDramas)}</div>`;
       } else {
         upcoming.forEach((d, i) => upBox.appendChild(buildDramaCard(d, i, nameStr, avatarSrc, true)));
       }
@@ -1156,24 +1126,26 @@
       const relBox = document.getElementById("releasedDramaContainer");
       relBox.innerHTML = "";
       if (!released.length) {
-        relBox.innerHTML = `<div class="empty-note">${t.emptyDramas}</div>`;
+        relBox.innerHTML = `<div class="empty-note">${escapeHtml(t.emptyDramas)}</div>`;
       } else {
         released.forEach((d, i) => relBox.appendChild(buildDramaCard(d, i, nameStr, avatarSrc, false)));
       }
 
       const worksBox = document.getElementById("worksTabContent");
       worksBox.innerHTML = "";
-      const works = (data.otherWorks || []).filter(w => String(w.url || "").trim());
+      const works = (data.otherWorks || []).filter(w => sanitizeUrl(w.url));
       if (!works.length) {
-        worksBox.innerHTML = `<div class="empty-note">${t.emptyWorks}</div>`;
+        worksBox.innerHTML = `<div class="empty-note">${escapeHtml(t.emptyWorks)}</div>`;
       } else {
         works.forEach(w => {
           const a = document.createElement("a");
-          a.href = w.url.trim();
+          a.href = sanitizeUrl(w.url);
           a.target = "_blank";
           a.rel = "noopener noreferrer";
           a.className = "custom-work-btn";
-          if (w.color) a.style.background = w.color;
+          if (w.color && /^#[0-9a-fA-F]{3,8}$/.test(w.color)) {
+            a.style.background = w.color;
+          }
           const iconPrefix = w.icon ? `${w.icon} ` : "";
           a.textContent = `${iconPrefix}${resolveText(w.label, currentLang) || t.openBtn}`.trim();
           worksBox.appendChild(a);
@@ -1184,7 +1156,7 @@
       feedBox.innerHTML = "";
       const posts = data.posts || [];
       if (!posts.length && !upcoming.length && !released.length) {
-        feedBox.innerHTML = `<div class="card empty-note">${t.emptyPosts}</div>`;
+        feedBox.innerHTML = `<div class="card empty-note">${escapeHtml(t.emptyPosts)}</div>`;
       } else {
         posts.forEach((post, i) => feedBox.appendChild(buildPostCard(post, i, nameStr, avatarSrc)));
         upcoming.forEach((d, i) => feedBox.appendChild(buildDramaCard(d, i, nameStr, avatarSrc, true)));
@@ -1208,6 +1180,7 @@
     }
 
     async function loadInitial() {
+      applyThemeUI();
       renderProfile(profileData);
       try {
         const cachedRaw = localStorage.getItem(CACHE_KEY);
@@ -1216,7 +1189,6 @@
           if (Date.now() - cached.savedAt < CACHE_TTL && cached.payload) {
             profileData = normalizePayload(cached.payload);
             renderProfile(profileData);
-            return;
           }
         }
         profileData = await fetchFromFirestore();
