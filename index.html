@@ -434,30 +434,6 @@
     }
     a.link-btn:hover { background: var(--fb-blue-hover); }
 
-    .work-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    a.custom-work-btn {
-      text-decoration: none;
-      background: var(--fb-blue);
-      color: #ffffff;
-      border-radius: 8px;
-      padding: 11px 18px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-    a.custom-work-btn:hover {
-      transform: translateY(-1px);
-      opacity: 0.94;
-    }
-
     .empty-note {
       text-align: center;
       padding: 20px;
@@ -548,7 +524,6 @@
         <button type="button" class="tab-item" data-tab="about" id="tabAbout">About</button>
         <button type="button" class="tab-item" data-tab="dramas" id="tabDramas">Dramas</button>
         <button type="button" class="tab-item" data-tab="social" id="tabSocial">Social Media</button>
-        <button type="button" class="tab-item" data-tab="works" id="tabWorks">Work Links</button>
       </nav>
     </div>
   </div>
@@ -596,13 +571,6 @@
         <div class="social-wrap" id="fullSocialContent"></div>
       </div>
     </div>
-
-    <div class="section-view" id="view-works">
-      <div class="card">
-        <h2 class="card-heading" id="worksTabHeading">Work Platforms & Project Links</h2>
-        <div class="work-grid" id="worksTabContent"></div>
-      </div>
-    </div>
   </main>
 
   <div class="lightbox-backdrop" id="imageLightbox">
@@ -644,6 +612,10 @@
       whatsapp: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.02c-.24.68-1.4 1.3-1.92 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.63-2.96-1.28-4.89-4.26-5.04-4.46-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.6-.37.8-.37.2 0 .4.01.58.01.19 0 .44-.07.69.52.25.6.85 2.08.92 2.23.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.08.99.3.15.5.22.58.35.08.12.08.72-.16 1.4z"/></svg>`,
       x: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
       linkedin: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>`,
+      messenger: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.2 5.42 3.15 7.16.16.15.26.35.27.57l.05 1.78c.02.56.6.93 1.11.7l1.98-.87c.17-.08.36-.1.55-.05.97.27 2.01.41 2.89.41 5.64 0 10-4.13 10-9.7S17.64 2 12 2zm1.01 13.06-2.55-2.72-4.97 2.72 5.47-5.8 2.61 2.72 4.91-2.72-5.46 5.8z"/></svg>`,
+      threads: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.762 2.119-1.207 3.583-1.286a13.2 13.2 0 0 1 2.607.123v-1.21c0-.94-.326-1.653-.97-2.118-.578-.418-1.367-.622-2.345-.607-1.148.017-2.046.329-2.671.926l-1.39-1.45c1.003-.96 2.345-1.458 3.99-1.482 1.564-.022 2.838.374 3.788 1.178.983.833 1.503 2.042 1.546 3.595l.014.48c1.193.588 2.084 1.425 2.65 2.495.752 1.425.925 3.854-.84 5.95-1.766 2.096-4.187 3.166-7.206 3.186h-.014zm.03-11.205c-1.883.099-3.058.854-3.004 1.923.035.69.43 1.24 1.11 1.55.568.258 1.326.373 2.132.328 1.07-.06 1.87-.455 2.445-1.208.377-.493.643-1.14.796-1.93a11.34 11.34 0 0 0-3.524-.663z"/></svg>`,
+      snapchat: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.03.19.06.337.06.404 0 .938-.223 1.216-.361.26-.13.503-.206.727-.206.447 0 .823.27.943.673.133.448-.055.948-.47 1.244-.36.256-.97.547-1.662.785-.245.084-.41.298-.427.555-.023.337.053.724.228 1.15.498 1.211 1.564 2.427 3.168 3.128.316.138.526.442.536.786.01.345-.182.66-.489.804-.847.397-1.894.687-2.942.816-.17.021-.312.142-.356.308-.083.31-.21.747-.42 1.064-.247.372-.637.547-1.192.547-.456 0-.968-.114-1.522-.237-.665-.148-1.418-.315-2.226-.315-.825 0-1.564.172-2.215.324-.568.133-1.06.248-1.503.248-.605 0-1.012-.202-1.246-.617-.182-.323-.292-.72-.365-1.005-.042-.163-.182-.282-.35-.303-1.049-.13-2.096-.42-2.943-.817-.307-.144-.499-.459-.489-.803.01-.344.22-.648.536-.786 1.604-.701 2.67-1.917 3.168-3.128.175-.426.251-.813.228-1.15-.017-.257-.182-.471-.427-.555-.692-.238-1.302-.529-1.662-.785-.415-.296-.603-.796-.47-1.244.12-.403.496-.673.943-.673.224 0 .467.076.727.206.278.138.812.361 1.216.361.147 0 .262-.03.337-.06-.008-.165-.018-.33-.03-.51l-.003-.06c-.104-1.628-.23-3.654.299-4.847C7.859 1.069 11.216.793 12.206.793z"/></svg>`,
+      pinterest: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.017 2C6.486 2 2 6.486 2 12.017c0 4.243 2.637 7.868 6.36 9.327-.088-.792-.167-2.008.035-2.873.182-.782 1.174-4.977 1.174-4.977s-.3-.6-.3-1.487c0-1.393.808-2.433 1.813-2.433.855 0 1.268.642 1.268 1.411 0 .86-.548 2.146-.831 3.338-.236.999.5 1.814 1.484 1.814 1.781 0 3.151-1.878 3.151-4.587 0-2.398-1.723-4.075-4.184-4.075-2.85 0-4.522 2.138-4.522 4.347 0 .861.331 1.784.745 2.286.082.099.094.186.069.287-.076.316-.246.999-.279 1.139-.044.183-.145.222-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.965-.527-2.291-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.531 0 10.017-4.486 10.017-10.017C22.034 6.486 17.548 2 12.017 2z"/></svg>`,
       link: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.982 2.982 0 0 0 0-4.24 2.982 2.982 0 0 0-4.24 0l-3.53 3.53a2.982 2.982 0 0 0 0 4.24l.46.46zm2.82-2.82c-.41-.39-.41-1.03 0-1.42.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.43l-.47.47a2.982 2.982 0 0 0 0 4.24 2.982 2.982 0 0 0 4.24 0l3.53-3.53a2.982 2.982 0 0 0 0-4.24l-.46-.46z"/></svg>`
     };
 
@@ -658,6 +630,10 @@
       if (combined.includes("whatsapp") || combined.includes("wa.me")) return "whatsapp";
       if (combined.includes("twitter") || combined.includes("x.com")) return "x";
       if (combined.includes("linkedin")) return "linkedin";
+      if (combined.includes("messenger") || combined.includes("m.me")) return "messenger";
+      if (combined.includes("threads")) return "threads";
+      if (combined.includes("snapchat")) return "snapchat";
+      if (combined.includes("pinterest")) return "pinterest";
       return "";
     }
 
@@ -756,13 +732,11 @@
         tabAbout: "About",
         tabDramas: "Dramas",
         tabSocial: "Social Media",
-        tabWorks: "Work Links",
         btnUpcoming: "Upcoming Dramas",
         btnReleased: "Dramas Worked On",
         intro: "Intro",
         aboutTitle: "Personal Details",
         socialTitle: "Social Media",
-        worksTitle: "Work Platforms & Project Links",
         upcomingTitle: "Upcoming Dramas & Launch Dates",
         releasedTitle: "Dramas Worked On",
         darkMode: "Dark",
@@ -787,7 +761,6 @@
         emptyPosts: "No posts available.",
         emptyDramas: "No dramas added yet.",
         emptySocial: "No social links added yet.",
-        emptyWorks: "No work links added yet.",
         emptyDetails: "No details set yet."
       },
       bn: {
@@ -798,13 +771,11 @@
         tabAbout: "পরিচিতি",
         tabDramas: "নাটক",
         tabSocial: "সোশ্যাল মিডিয়া",
-        tabWorks: "কাজের লিংক",
         btnUpcoming: "লঞ্চ হবে",
         btnReleased: "কাজ হয়ে গেছে",
         intro: "পরিচিতি",
         aboutTitle: "ব্যক্তিগত তথ্য",
         socialTitle: "সোশ্যাল মিডিয়া",
-        worksTitle: "কাজের প্ল্যাটফর্ম ও প্রজেক্ট লিংক",
         upcomingTitle: "আপকামিং নাটক ও লঞ্চ ডেট",
         releasedTitle: "যেসব নাটকে কাজ করেছি",
         darkMode: "ডার্ক",
@@ -829,7 +800,6 @@
         emptyPosts: "কোনো পোস্ট যুক্ত করা হয়নি।",
         emptyDramas: "কোনো নাটকের তথ্য যুক্ত করা হয়নি।",
         emptySocial: "কোনো সোশ্যাল লিংক যুক্ত করা হয়নি।",
-        emptyWorks: "কোনো কাজের লিংক যুক্ত করা হয়নি।",
         emptyDetails: "কোনো তথ্য সেট করা হয়নি।"
       }
     };
@@ -917,7 +887,6 @@
       document.getElementById("tabAbout").textContent = t.tabAbout;
       document.getElementById("tabDramas").textContent = t.tabDramas;
       document.getElementById("tabSocial").textContent = t.tabSocial;
-      document.getElementById("tabWorks").textContent = t.tabWorks;
 
       document.getElementById("btnUpcomingMode").textContent = t.btnUpcoming;
       document.getElementById("btnReleasedMode").textContent = t.btnReleased;
@@ -928,7 +897,6 @@
       document.getElementById("aboutTabHeading").textContent = t.aboutTitle;
       document.getElementById("sideSocialHeading").textContent = t.socialTitle;
       document.getElementById("socialTabHeading").textContent = t.socialTitle;
-      document.getElementById("worksTabHeading").textContent = t.worksTitle;
       applyThemeUI();
     }
 
@@ -1244,27 +1212,6 @@
         activeDramaBox.innerHTML = `<div class="empty-note">${escapeHtml(t.emptyDramas)}</div>`;
       } else {
         listToShow.forEach((d, i) => activeDramaBox.appendChild(buildDramaCard(d, i, nameStr, avatarSrc, isUpcoming)));
-      }
-
-      const worksBox = document.getElementById("worksTabContent");
-      worksBox.innerHTML = "";
-      const works = (data.otherWorks || []).filter(w => sanitizeUrl(w.url));
-      if (!works.length) {
-        worksBox.innerHTML = `<div class="empty-note">${escapeHtml(t.emptyWorks)}</div>`;
-      } else {
-        works.forEach(w => {
-          const a = document.createElement("a");
-          a.href = sanitizeUrl(w.url);
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.className = "custom-work-btn";
-          if (w.color && /^#[0-9a-fA-F]{3,8}$/.test(w.color)) {
-            a.style.background = w.color;
-          }
-          const iconPrefix = w.icon ? `${w.icon} ` : "";
-          a.textContent = `${iconPrefix}${resolveText(w.label, currentLang) || t.openBtn}`.trim();
-          worksBox.appendChild(a);
-        });
       }
 
       const feedBox = document.getElementById("timelineFeed");
