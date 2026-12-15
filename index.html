@@ -25,6 +25,9 @@
       --love-red: #e11d48;
       --love-soft: #ffe4e6;
       --love-border: #fda4af;
+      --soon-bg: #fef3c7;
+      --soon-text: #b45309;
+      --soon-border: #fcd34d;
     }
 
     body.dark-mode {
@@ -43,6 +46,9 @@
       --love-red: #fb7185;
       --love-soft: rgba(244, 63, 94, 0.18);
       --love-border: rgba(251, 113, 133, 0.45);
+      --soon-bg: rgba(245, 158, 11, 0.18);
+      --soon-text: #fbbf24;
+      --soon-border: rgba(251, 191, 36, 0.4);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -341,14 +347,16 @@
     .feed-top {
       padding: 12px 16px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
     }
     .feed-user {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
     }
     .feed-user img {
       width: 40px;
@@ -356,18 +364,46 @@
       border-radius: 50%;
       object-fit: cover;
       background: var(--fb-hover);
+      flex-shrink: 0;
+    }
+    .feed-user > div:last-child {
+      min-width: 0;
     }
     .feed-user-name { font-weight: 600; font-size: 0.94rem; display: inline-flex; align-items: center; }
-    .feed-sub { font-size: 0.8rem; color: var(--fb-muted); margin-top: 1px; }
+    .feed-sub { font-size: 0.8rem; color: var(--fb-muted); margin-top: 1px; word-break: break-word; }
+
+    .drama-meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .coming-soon-badge {
+      background: var(--soon-bg);
+      color: var(--soon-text);
+      border: 1px solid var(--soon-border);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.3;
+    }
     .date-tag {
       background: var(--fb-blue-soft);
       color: var(--fb-blue);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 12px;
-      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.3;
+      max-width: 100%;
     }
+
     .feed-text {
       padding: 0 16px 12px;
       font-size: 0.94rem;
@@ -780,6 +816,7 @@
         phoneKey: "Phone",
         extraKey: "More Details",
         launchPrefix: "Launch Date",
+        comingSoonBadge: "Coming Soon",
         watchBtn: "Watch Drama",
         openBtn: "Open Link",
         loveLabel: "Love",
@@ -819,6 +856,7 @@
         phoneKey: "ফোন নম্বর",
         extraKey: "অতিরিক্ত তথ্য",
         launchPrefix: "লঞ্চ ডেট",
+        comingSoonBadge: "কামিং সুন",
         watchBtn: "নাটকটি দেখুন",
         openBtn: "লিংক খুলুন",
         loveLabel: "লাভ",
@@ -900,6 +938,42 @@
       if (typeof field === "string") return field;
       if (lang === "bn") return field.bn || field.en || "";
       return field.en || field.bn || "";
+    }
+
+    function resolveLaunchDate(item, lang) {
+      if (!item || typeof item !== "object") return "";
+      let raw = "";
+      if (item.launchDate && typeof item.launchDate === "object") {
+        raw = resolveText(item.launchDate, lang);
+      } else {
+        raw = String(item.launchDate ?? item.releaseDate ?? item.date ?? "");
+      }
+      const cleaned = raw.trim();
+      if (!cleaned) return "";
+      if (/^(coming\s*soon|কামিং\s*সুন|শীঘ্রই\s*আসছে|tba|n\/a|none|null)$/i.test(cleaned)) {
+        return "";
+      }
+      return cleaned;
+    }
+
+    function resolveComingSoonBadge(item, upcoming, lang) {
+      const t = LABELS[lang];
+      if (!upcoming) return "";
+      if (item && item.showComingSoonBadge === false) return "";
+      if (item && item.comingSoonBadge && typeof item.comingSoonBadge === "object") {
+        const custom = resolveText(item.comingSoonBadge, lang).trim();
+        if (custom) return custom;
+      }
+      if (item && typeof item.comingSoonBadge === "string" && item.comingSoonBadge.trim()) {
+        return item.comingSoonBadge.trim();
+      }
+      return t.comingSoonBadge;
+    }
+
+    function shouldShowLaunchDate(item, upcoming, launchValue) {
+      if (!launchValue) return false;
+      if (item && (item.showLaunchDate === false || item.showDate === false)) return false;
+      return true;
     }
 
     function applyLanguageUI() {
@@ -1041,10 +1115,14 @@
       const t = LABELS[currentLang];
       const title = resolveText(item.title, currentLang);
       const caption = resolveText(item.caption, currentLang) || resolveText(item.details, currentLang);
-      const launch = item.launchDate || "";
+      const rawLaunch = resolveLaunchDate(item, currentLang);
+      const launch = shouldShowLaunchDate(item, upcoming, rawLaunch) ? rawLaunch : "";
+      const comingSoonText = resolveComingSoonBadge(item, upcoming, currentLang);
       const dramaLink = sanitizeUrl(item.url);
       const safeImg = sanitizeUrl(item.image);
       const itemId = item.id || `${upcoming ? "up" : "rel"}_${index}_${title}`;
+
+      const hasBadges = Boolean(comingSoonText || launch);
 
       const card = document.createElement("article");
       card.className = "feed-item";
@@ -1055,10 +1133,15 @@
             ${avatarUrl ? `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(ownerName)}" />` : ""}
             <div>
               <div class="feed-user-name">${escapeHtml(ownerName)}${VERIFIED_BADGE_SVG}</div>
-              <div class="feed-sub">${escapeHtml(title)}</div>
+              ${title ? `<div class="feed-sub">${escapeHtml(title)}</div>` : ""}
+              ${hasBadges ? `
+                <div class="drama-meta-badges">
+                  ${comingSoonText ? `<span class="coming-soon-badge">${escapeHtml(comingSoonText)}</span>` : ""}
+                  ${launch ? `<span class="date-tag">${escapeHtml(t.launchPrefix)}: ${escapeHtml(launch)}</span>` : ""}
+                </div>
+              ` : ""}
             </div>
           </div>
-          ${launch ? `<span class="date-tag">${escapeHtml(t.launchPrefix)}: ${escapeHtml(launch)}</span>` : ""}
         </div>
         ${caption ? `<div class="feed-text">${escapeHtml(caption)}</div>` : ""}
         ${safeImg ? `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(title)}" class="feed-image" />` : ""}
