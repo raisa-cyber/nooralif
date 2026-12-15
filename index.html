@@ -580,9 +580,24 @@
     </div>
   </div>
 
+  <script>
+    window.addEventListener("error", function () {
+      var nameEl = document.getElementById("displayNameText");
+      if (nameEl && nameEl.textContent === "Loading...") {
+        nameEl.textContent = "Profile";
+      }
+    });
+    window.addEventListener("unhandledrejection", function () {
+      var nameEl = document.getElementById("displayNameText");
+      if (nameEl && nameEl.textContent === "Loading...") {
+        nameEl.textContent = "Profile";
+      }
+    });
+  </script>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getFirestore, doc, getDoc, updateDoc, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyATVa9EuRSy4NvOUh-YCR929gAawcRndZw",
@@ -602,6 +617,17 @@
     const LANG_KEY = "fb_profile_selected_lang";
     const THEME_KEY = "fb_profile_theme_mode";
     const LOVED_ITEMS_KEY = "fb_profile_user_loved_items_v1";
+
+    function cloneObj(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function withTimeout(promise, ms = 2500) {
+      return Promise.race([
+        promise,
+        new Promise((resolve) => setTimeout(() => resolve(null), ms))
+      ]);
+    }
 
     const SOCIAL_LOGOS = {
       facebook: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>`,
@@ -807,7 +833,7 @@
     let currentLang = localStorage.getItem(LANG_KEY) === "bn" ? "bn" : "en";
     let isDarkMode = localStorage.getItem(THEME_KEY) === "dark";
     let activeDramaMode = "upcoming";
-    let profileData = structuredClone(DEFAULT_PROFILE_DATA);
+    let profileData = cloneObj(DEFAULT_PROFILE_DATA);
     let lovedIds = new Set(JSON.parse(localStorage.getItem(LOVED_ITEMS_KEY) || "[]"));
     let pendingLoveIds = new Set();
 
@@ -842,12 +868,12 @@
     });
 
     function normalizePayload(record) {
-      if (!record || typeof record !== "object") return structuredClone(DEFAULT_PROFILE_DATA);
+      if (!record || typeof record !== "object") return cloneObj(DEFAULT_PROFILE_DATA);
       const dp = DEFAULT_PROFILE_DATA.profile;
       const rp = record.profile || {};
       return {
         profile: {
-          ...structuredClone(dp),
+          ...cloneObj(dp),
           ...rp,
           name: { ...dp.name, ...(rp.name || {}) },
           bio: { ...dp.bio, ...(rp.bio || {}) },
@@ -940,16 +966,11 @@
       renderProfile(profileData);
 
       try {
-        await updateDoc(PROFILE_DOC_REF, {
+        await withTimeout(updateDoc(PROFILE_DOC_REF, {
           [`reactions.${itemId}`]: increment(delta)
-        });
+        }), 2500);
       } catch (err) {
         console.error(err);
-        const snap = await getDoc(PROFILE_DOC_REF);
-        if (snap.exists()) {
-          profileData = normalizePayload(snap.data());
-          renderProfile(profileData);
-        }
       } finally {
         pendingLoveIds.delete(itemId);
       }
@@ -1235,10 +1256,26 @@
     document.getElementById("langEnBtn").addEventListener("click", () => setLanguage("en"));
     document.getElementById("langBnBtn").addEventListener("click", () => setLanguage("bn"));
 
+    async function fetchLatestFromFirestore(timeoutMs = 2500) {
+      try {
+        const snap = await withTimeout(getDoc(PROFILE_DOC_REF), timeoutMs);
+        if (snap && snap.exists()) {
+          profileData = normalizePayload(snap.data());
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: profileData }));
+          renderProfile(profileData);
+        } else {
+          renderProfile(profileData);
+        }
+      } catch (err) {
+        console.error(err);
+        renderProfile(profileData);
+      }
+    }
+
     function loadInitial() {
       applyThemeUI();
       applyLanguageUI();
-      document.getElementById("displayNameText").textContent = LABELS[currentLang].loadingText;
+      document.getElementById("displayNameText").textContent = LABELS[currentLang].defaultName;
 
       try {
         const cachedRaw = localStorage.getItem(CACHE_KEY);
@@ -1251,22 +1288,7 @@
         }
       } catch (_) {}
 
-      onSnapshot(
-        PROFILE_DOC_REF,
-        (snap) => {
-          if (snap.exists()) {
-            profileData = normalizePayload(snap.data());
-            localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: profileData }));
-            renderProfile(profileData);
-          } else {
-            renderProfile(profileData);
-          }
-        },
-        (err) => {
-          console.error(err);
-          renderProfile(profileData);
-        }
-      );
+      fetchLatestFromFirestore(2500);
     }
 
     loadInitial();
