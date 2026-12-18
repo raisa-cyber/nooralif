@@ -1,0 +1,3656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:," />
+  <title>Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --blue: #1877f2;
+      --blue-hover: #166fe5;
+      --sky: #38bdf8;
+      --navy: #0f172a;
+      --gold: #eab308;
+      --gold-soft: #fef9c3;
+      --bg: #eef2f8;
+      --card: #ffffff;
+      --subcard: #f7f9fc;
+      --input-bg: #ffffff;
+      --text: #0b1526;
+      --muted: #5b6b82;
+      --border: #dde5f0;
+      --hover: #eef4fd;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --switch-off: #cbd5e1;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.22);
+      --glass: rgba(255, 255, 255, 0.82);
+      --focus-ring: 0 0 0 4px rgba(24, 119, 242, 0.16);
+      --gradient: linear-gradient(135deg, #0f172a 0%, #1877f2 58%, #38bdf8 100%);
+    }
+
+    body.dark-mode {
+      color-scheme: dark;
+      --blue: #2d88ff;
+      --blue-hover: #4599ff;
+      --bg: #0b1120;
+      --card: #151e30;
+      --subcard: #1a2740;
+      --input-bg: #101a2c;
+      --text: #e8eef8;
+      --muted: #9db0c9;
+      --border: #27364f;
+      --hover: #1d2c46;
+      --danger: #f87171;
+      --danger-soft: rgba(220, 38, 38, 0.14);
+      --success: #4ade80;
+      --success-soft: rgba(21, 128, 61, 0.16);
+      --switch-off: #3b4c68;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --glass: rgba(16, 26, 44, 0.85);
+      --focus-ring: 0 0 0 4px rgba(45, 136, 255, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background:
+        radial-gradient(900px 480px at 85% -120px, rgba(56, 189, 248, 0.16), transparent 60%),
+        radial-gradient(700px 420px at -140px 10%, rgba(24, 119, 242, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Hind Siliguri", Arial, sans-serif;
+      line-height: 1.55;
+      min-height: 100dvh;
+      padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, .sora { font-family: "Sora", "Hind Siliguri", "Inter", sans-serif; }
+
+    button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+    button { font-family: inherit; }
+
+    body.mode-en .bn-field { display: none !important; }
+    body.mode-bn .en-field { display: none !important; }
+
+    /* ---------- Login ---------- */
+    .login-shell {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      background:
+        radial-gradient(620px 380px at 82% 8%, rgba(234, 179, 8, 0.28), transparent 62%),
+        radial-gradient(760px 520px at 8% 92%, rgba(56, 189, 248, 0.35), transparent 62%),
+        linear-gradient(150deg, #0a1226 0%, #0f2a5c 42%, #1877f2 78%, #38bdf8 115%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--glass);
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+      padding: 34px 30px 28px;
+      animation: rise 0.5s ease both;
+    }
+
+    body.dark-mode .login-card { border-color: rgba(255, 255, 255, 0.14); }
+
+    .login-badge {
+      width: 62px;
+      height: 62px;
+      border-radius: 19px;
+      background: var(--gradient);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: "Sora", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      box-shadow: 0 12px 26px rgba(24, 119, 242, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      margin-bottom: 18px;
+      user-select: none;
+    }
+
+    .login-card h2 { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; }
+    .login-sub { color: var(--muted); font-size: 0.92rem; margin: 6px 0 8px; }
+    .login-gold-line {
+      width: 46px; height: 4px; border-radius: 99px;
+      background: linear-gradient(90deg, var(--gold), #facc15);
+      margin: 14px 0 4px;
+    }
+
+    .password-wrap { position: relative; }
+    .password-wrap .input-ctrl { padding-right: 52px; }
+    .show-pass-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 10px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .show-pass-btn:hover { background: var(--hover); color: var(--blue); }
+    .show-pass-btn svg { width: 20px; height: 20px; }
+
+    /* ---------- Dashboard layout ---------- */
+    .dash-shell { display: flex; align-items: stretch; }
+
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 266px;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 18px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      color: #eaf2ff;
+      background:
+        radial-gradient(420px 300px at 110% -60px, rgba(56, 189, 248, 0.45), transparent 65%),
+        radial-gradient(340px 260px at -80px 105%, rgba(234, 179, 8, 0.22), transparent 65%),
+        linear-gradient(175deg, #0a1226 0%, #10275a 55%, #1450b4 115%);
+      box-shadow: 12px 0 34px rgba(10, 18, 38, 0.22);
+    }
+
+    .brand-row { display: flex; align-items: center; gap: 12px; padding: 2px 6px 20px; }
+    .na-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.06));
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-family: "Sora", sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .brand-name { font-family: "Sora", "Hind Siliguri", sans-serif; font-weight: 800; font-size: 1.05rem; line-height: 1.25; }
+    .brand-sub { font-size: 0.78rem; color: rgba(219, 234, 254, 0.75); }
+    .brand-sub .gold-dot { color: var(--gold); }
+
+    .side-nav { display: flex; flex-direction: column; gap: 6px; }
+    .admin-tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(219, 234, 254, 0.85);
+      font-weight: 600;
+      font-size: 0.94rem;
+      padding: 12px 14px;
+      min-height: 48px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+    .admin-tab-btn svg { width: 20px; height: 20px; flex-shrink: 0; opacity: 0.9; }
+    .admin-tab-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+    .admin-tab-btn.active {
+      background: linear-gradient(120deg, rgba(255,255,255,0.24), rgba(255,255,255,0.1));
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+    .admin-tab-btn.active svg { color: #fde68a; opacity: 1; }
+
+    .sidebar-foot { margin-top: auto; padding-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .side-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      color: #eaf2ff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      transition: background-color 0.18s ease;
+    }
+    .side-link:hover { background: rgba(255, 255, 255, 0.14); }
+    .side-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .main-wrap { flex: 1; min-width: 0; margin-left: 266px; }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--glass);
+      backdrop-filter: blur(16px) saturate(1.4);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .top-title { font-family: "Sora", "Hind Siliguri", sans-serif; font-weight: 800; font-size: 1.12rem; letter-spacing: -0.01em; }
+    .top-title small { display: block; font-family: "Inter", "Hind Siliguri", sans-serif; font-weight: 500; font-size: 0.8rem; color: var(--muted); letter-spacing: 0; }
+    .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .theme-toggle-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      min-height: 40px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .theme-toggle-btn:hover { background: var(--hover); border-color: var(--blue); }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--subcard);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      min-height: 36px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .lang-mode-btn.active {
+      background: var(--gradient);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(24, 119, 242, 0.35);
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 22px 22px 40px;
+    }
+
+    /* ---------- Stats ---------- */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .stat-icon {
+      width: 48px; height: 48px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: #fff;
+    }
+    .stat-icon svg { width: 23px; height: 23px; }
+    .stat-icon.blue { background: linear-gradient(135deg, #1877f2, #38bdf8); box-shadow: 0 8px 18px rgba(24,119,242,0.35); }
+    .stat-icon.gold { background: linear-gradient(135deg, #d97706, #eab308); box-shadow: 0 8px 18px rgba(234,179,8,0.35); }
+    .stat-icon.violet { background: linear-gradient(135deg, #6d28d9, #a855f7); box-shadow: 0 8px 18px rgba(124,58,237,0.32); }
+    .stat-icon.green { background: linear-gradient(135deg, #15803d, #22c55e); box-shadow: 0 8px 18px rgba(34,197,94,0.32); }
+    .stat-num { font-family: "Sora", sans-serif; font-size: 1.65rem; font-weight: 800; line-height: 1.1; }
+    .stat-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+
+    /* ---------- Cards & forms ---------- */
+    .admin-section { display: none; }
+    .admin-section.active { display: block; animation: rise 0.35s ease both; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .card-heading { font-size: 1.22rem; font-weight: 800; letter-spacing: -0.01em; }
+    .card-sub { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+    .card-head { margin-bottom: 8px; }
+
+    .group-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 24px 0 2px;
+    }
+    .group-label::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .group-label .group-dot {
+      width: 8px; height: 8px; border-radius: 99px;
+      background: linear-gradient(135deg, var(--gold), #facc15);
+      flex-shrink: 0;
+    }
+
+    .field-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 14px 0 6px;
+      flex-wrap: wrap;
+    }
+    .field-label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 14px 0 6px;
+    }
+    .field-header-row .field-label { margin: 0; }
+
+    /* Toggle switch (same checkbox IDs) */
+    .toggle-inline-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      min-height: 36px;
+      padding: 4px 2px;
+    }
+    .toggle-inline-label input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 40px;
+      height: 23px;
+      border-radius: 999px;
+      background: var(--switch-off);
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
+      margin: 0;
+    }
+    .toggle-inline-label input[type="checkbox"]::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+      transition: transform 0.2s ease;
+    }
+    .toggle-inline-label input[type="checkbox"]:checked {
+      background: linear-gradient(120deg, var(--blue), var(--sky));
+    }
+    .toggle-inline-label input[type="checkbox"]:checked::after { transform: translateX(17px); }
+    .toggle-inline-label input[type="checkbox"]:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .input-ctrl, .textarea-ctrl, .select-ctrl {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 14px;
+      min-height: 46px;
+      font-size: 16px;
+      font-family: inherit;
+      background: var(--input-bg);
+      color: var(--text);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .input-ctrl::placeholder, .textarea-ctrl::placeholder { color: var(--muted); opacity: 0.75; }
+    .input-ctrl:focus, .textarea-ctrl:focus, .select-ctrl:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: var(--focus-ring);
+    }
+    .textarea-ctrl { min-height: 78px; resize: vertical; line-height: 1.55; }
+
+    .editor-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 6px 16px;
+    }
+    .editor-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 6px 16px;
+    }
+    .side-by-side-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .side-by-side-list .sub-editor-card { margin-bottom: 0; }
+
+    .sub-editor-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin: 14px 0 4px;
+      background: var(--subcard);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .sub-editor-card:focus-within {
+      border-color: var(--blue);
+      box-shadow: var(--focus-ring);
+    }
+    .sub-editor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-family: "Sora", "Hind Siliguri", sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+    }
+    .row-title { display: inline-flex; align-items: center; gap: 9px; }
+    .row-title::before {
+      content: "";
+      width: 9px; height: 9px; border-radius: 99px;
+      background: linear-gradient(135deg, var(--blue), var(--sky));
+      box-shadow: 0 0 0 4px rgba(24, 119, 242, 0.14);
+    }
+
+    .platform-title-wrap { display: inline-flex; align-items: center; gap: 10px; }
+    .platform-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: inline-grid;
+      place-items: center;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.2);
+    }
+    .sub-head-actions { display: inline-flex; align-items: center; gap: 10px; }
+
+    .mini-preview {
+      margin-top: 10px;
+      max-height: 170px;
+      max-width: 100%;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      justify-content: flex-end;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      border: none;
+      background: var(--gradient);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 12px 22px;
+      min-height: 48px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 10px 22px rgba(24, 119, 242, 0.32);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(24, 119, 242, 0.4);
+    }
+    .btn-primary:active:not(:disabled) { transform: translateY(0); }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; box-shadow: none; }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      display: inline-block;
+      animation: spin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .btn-secondary {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      padding: 10px 18px;
+      min-height: 44px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .btn-secondary:hover { background: var(--hover); border-color: var(--blue); color: var(--blue); }
+
+    .btn-add {
+      width: 100%;
+      border: 1.5px dashed var(--border);
+      background: transparent;
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 14px 18px;
+      min-height: 52px;
+      border-radius: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-add:hover { background: var(--hover); border-color: var(--blue); }
+
+    .btn-danger {
+      border: 1px solid transparent;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-weight: 700;
+      padding: 8px 15px;
+      min-height: 38px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.83rem;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-danger:hover { border-color: var(--danger); }
+
+    .action-bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    /* Separate Add bar above each list, in a fixed spot at the top of its
+       section. It is NOT sticky/fixed: it scrolls away with the page and
+       never floats in front of the content. */
+    .add-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 16px 0 4px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--glass);
+      backdrop-filter: blur(16px) saturate(1.4);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      box-shadow: var(--shadow);
+    }
+    .add-top-text { font-weight: 800; font-size: 0.96rem; line-height: 1.35; min-width: 0; }
+    .add-top-text small {
+      display: block;
+      font-weight: 500;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .btn-add-top { flex-shrink: 0; min-width: 196px; }
+
+    /* Posts toolbar: the Add Post button in one fixed place at the
+       top of the Posts tab (static, never floats). Saving happens
+       with Done inside each editor — there is no separate save
+       button anywhere in the panel. */
+    .toolbar-actions {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .toolbar-actions .btn-primary { min-width: 0; }
+
+    /* Dramas: Upcoming and Released are two separate options side
+       by side at the very top. Tapping one shows only that list, so
+       there is no scrolling past one category to find the other.
+       Both lists stay in the DOM (only visibility changes), so the
+       hidden category is still collected when saving. Static —
+       nothing here floats while scrolling. */
+    .drama-toolbar { flex-direction: column; align-items: stretch; gap: 12px; margin: 0 0 18px; }
+    .drama-toolbar .add-top-text { text-align: left; }
+    .drama-switcher {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+      padding: 6px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--subcard);
+    }
+    .drama-category-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.94rem;
+      line-height: 1.3;
+      min-height: 52px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: normal;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .drama-category-btn:hover { color: var(--blue); background: var(--hover); }
+    .drama-category-btn.active {
+      background: var(--gradient);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(24, 119, 242, 0.32);
+    }
+    .drama-category-count {
+      min-width: 26px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--hover);
+      color: var(--blue);
+      font-size: 0.8rem;
+      font-weight: 800;
+      line-height: 1.5;
+      flex-shrink: 0;
+    }
+    .drama-category-btn.active .drama-category-count {
+      background: rgba(255, 255, 255, 0.24);
+      color: #fff;
+    }
+    /* One Add button for the selected category only. */
+    .drama-toolbar .btn-primary {
+      width: 100%;
+      min-height: 52px;
+      padding: 11px 14px;
+      white-space: normal;
+      line-height: 1.35;
+    }
+    #atab-dramas[data-drama-category="upcoming"] .drama-add-released,
+    #atab-dramas[data-drama-category="released"] .drama-add-upcoming,
+    #atab-dramas[data-drama-category="upcoming"] [data-drama-panel="released"],
+    #atab-dramas[data-drama-category="released"] [data-drama-panel="upcoming"] {
+      display: none;
+    }
+
+    /* Confirmation password setup state */
+    .confirm-state {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 7px 14px;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      background: var(--hover);
+      color: var(--muted);
+    }
+    .confirm-state::before {
+      content: "";
+      width: 9px; height: 9px; border-radius: 99px;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+    .confirm-state.is-set { background: var(--success-soft); color: var(--success); border-color: var(--success); }
+    .confirm-state.not-set { background: var(--gold-soft); color: #92400e; border-color: #fcd34d; }
+    body.dark-mode .confirm-state.not-set { background: rgba(234, 179, 8, 0.16); color: #fbbf24; border-color: rgba(251, 191, 36, 0.4); }
+
+    /* ---------- Confirmation password modal ---------- */
+    .confirm-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 260;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 16px calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      background: rgba(7, 14, 30, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .confirm-modal-backdrop.open { display: flex; }
+    .confirm-modal {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+      padding: 28px 26px 24px;
+      animation: rise 0.3s ease both;
+    }
+    .confirm-modal-icon {
+      width: 56px; height: 56px;
+      border-radius: 18px;
+      background: var(--gradient);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 26px rgba(24, 119, 242, 0.35);
+      margin-bottom: 16px;
+    }
+    .confirm-modal-icon svg { width: 27px; height: 27px; }
+    .confirm-modal h2 { font-size: 1.28rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; }
+    .confirm-modal-sub { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+    .confirm-modal .error-text:empty { display: none; }
+    .confirm-modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+    .confirm-modal-actions .btn-secondary,
+    .confirm-modal-actions .btn-primary { flex: 1 1 0; min-height: 50px; }
+    .confirm-modal.is-shaking { animation: confirm-shake 0.35s ease; }
+    @keyframes confirm-shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      55% { transform: translateX(6px); }
+      80% { transform: translateX(-3px); }
+    }
+
+    /* ---------- Post cards: collapsed summary + pencil edit ---------- */
+    .post-summary {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .post-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      background: var(--hover);
+    }
+    .post-summary-text { flex: 1; min-width: 0; }
+    .post-summary-caption {
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+    }
+    .post-summary-date { color: var(--muted); font-size: 0.82rem; margin-top: 3px; }
+    .post-edit-btn {
+      margin-left: auto;
+      align-self: flex-start;
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--blue);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow);
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s ease;
+    }
+    .post-edit-btn svg { width: 20px; height: 20px; }
+    .post-edit-btn:hover, .post-edit-btn:focus-visible {
+      background: var(--gradient);
+      border-color: transparent;
+      color: #fff;
+      transform: translateY(-1px);
+      outline: none;
+    }
+    /* Edit fields stay in the DOM (Done collects them) but are hidden
+       in the collapsed card; they show on the post's own screen. */
+    .post-editor { display: none; }
+
+
+    /* ---------- Pencil edit pattern (posts, dramas, profile, social) ---------- */
+    .item-summary { display:flex; align-items:center; gap:14px; min-width:0; }
+    .item-thumb { width:64px; height:64px; border-radius:14px; object-fit:cover; border:1px solid var(--border); flex-shrink:0; background:var(--hover); }
+    .item-summary-text { flex:1; min-width:0; }
+    .item-summary-title { font-weight:800; font-size:1rem; line-height:1.4; overflow-wrap:anywhere; }
+    .item-summary-meta { margin-top:5px; display:flex; flex-wrap:wrap; gap:6px; }
+    .summary-badge { display:inline-flex; align-items:center; gap:5px; background:var(--hover); color:var(--blue); border:1px solid var(--border); font-size:0.78rem; font-weight:700; padding:3px 10px; border-radius:999px; max-width:100%; overflow-wrap:anywhere; }
+    .summary-badge.gold { background:var(--gold-soft); color:#92400e; border-color:#fcd34d; }
+    body.dark-mode .summary-badge.gold { background:rgba(234,179,8,0.16); color:#fbbf24; border-color:rgba(251,191,36,0.4); }
+    .item-summary-caption { color:var(--muted); font-size:0.88rem; margin-top:5px; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
+    .pencil-btn { margin-left:auto; align-self:flex-start; flex-shrink:0; width:44px; height:44px; border-radius:50%; border:1.5px solid var(--border); background:var(--card); color:var(--blue); cursor:pointer; display:grid; place-items:center; box-shadow:var(--shadow); transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .16s ease; }
+    .pencil-btn svg { width:20px; height:20px; }
+    .pencil-btn:hover,.pencil-btn:focus-visible { background:var(--gradient); border-color:transparent; color:#fff; transform:translateY(-1px); outline:none; }
+    .item-editor { display:none; }
+    /* Cancel throws the changes away and leaves the editor screen
+       without saving; its colour makes that clear. */
+    .btn-cancel { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .btn-cancel:hover { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    /* Collapsed drama card actions: pencil to edit, small trash to
+       remove (with an in-page confirmation, so a stray tap is safe). */
+    .summary-actions { margin-left:auto; align-self:flex-start; flex-shrink:0; display:flex; gap:8px; }
+    .summary-actions .pencil-btn, .summary-actions .post-edit-btn { margin-left:0; }
+    .trash-btn { flex-shrink:0; width:44px; height:44px; border-radius:50%; border:1.5px solid var(--border); background:var(--card); color:var(--danger); cursor:pointer; display:grid; place-items:center; box-shadow:var(--shadow); transition:background-color .18s ease,border-color .18s ease,transform .16s ease; }
+    .trash-btn svg { width:19px; height:19px; }
+    .trash-btn:hover,.trash-btn:focus-visible { background:var(--danger-soft); border-color:var(--danger); transform:translateY(-1px); outline:none; }
+
+    /* ---------- Editor page: every add/edit gets its own screen ----------
+       Adding or editing a profile, post, drama or social/share link
+       opens this separate full-screen page instead of a form inside
+       the dashboard. The dashboard behind it is covered; the only
+       actions here are Done and Cancel in the footer, always visible
+       above the keyboard. */
+    .editor-page {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(900px 480px at 85% -120px, rgba(56, 189, 248, 0.16), transparent 60%),
+        radial-gradient(700px 420px at -140px 10%, rgba(24, 119, 242, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      animation: rise 0.3s ease both;
+    }
+    .editor-page[hidden] { display: none; }
+    .editor-page-head {
+      background: var(--glass);
+      backdrop-filter: blur(16px) saturate(1.4);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      flex-shrink: 0;
+    }
+    .editor-page-head-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .editor-back-btn {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 9px 16px 9px 12px;
+      min-height: 44px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .editor-back-btn svg { width: 18px; height: 18px; }
+    .editor-back-btn:hover { background: var(--hover); border-color: var(--blue); color: var(--blue); }
+    .editor-page-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .editor-page-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .editor-page-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 16px 28px;
+    }
+    .editor-page-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    /* The item's own fields live here while the page is open. */
+    .editor-page .item-editor,
+    .editor-page .post-editor,
+    .editor-page .card-editor { display: block; }
+    .editor-page-card .editor-grid-2 > div:first-child .field-label { margin-top: 0; }
+    .editor-page-card .post-editor > .field-label:first-child { margin-top: 0; }
+    .editor-page-card .card-editor .card-head { margin-bottom: 4px; }
+    .editor-page-foot {
+      background: var(--glass);
+      backdrop-filter: blur(16px) saturate(1.4);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      border-top: 1px solid var(--border);
+      padding: 14px 16px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      flex-shrink: 0;
+    }
+    .editor-page-foot-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      gap: 12px;
+    }
+    .editor-page-foot .btn-secondary,
+    .editor-page-foot .btn-primary {
+      flex: 1 1 0;
+      min-height: 54px;
+      font-size: 1rem;
+      border-radius: 999px;
+    }
+    @media (max-width: 960px) {
+      .editor-page-inner { padding: 14px 12px 22px; }
+      .editor-page-card { padding: 18px 16px; border-radius: 20px; }
+      .editor-page-title { font-size: 1.05rem; }
+      .editor-page-foot { padding-left: 12px; padding-right: 12px; }
+    }
+    /* Profile / Social cards */
+    .pencil-card { position:relative; }
+    .pencil-card .card-editor { display:none; }
+    .card-summary-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px; }
+    .profile-cover { height:150px; border-radius:18px; background:var(--gradient); background-size:cover; background-position:center; border:1px solid var(--border); }
+    .profile-summary-main { display:flex; gap:16px; align-items:flex-end; padding:0 6px; margin-top:-42px; flex-wrap:wrap; }
+    .profile-summary-avatar { width:92px; height:92px; border-radius:50%; object-fit:cover; border:4px solid var(--card); background:var(--hover); box-shadow:var(--shadow); flex-shrink:0; }
+    .profile-summary-initials { width:92px; height:92px; border-radius:50%; border:4px solid var(--card); background:var(--gradient); color:#fff; display:grid; place-items:center; font-family:"Sora",sans-serif; font-size:1.5rem; font-weight:800; box-shadow:var(--shadow); flex-shrink:0; }
+    .profile-summary-name { font-family:"Sora","Hind Siliguri",sans-serif; font-size:1.45rem; font-weight:800; line-height:1.25; overflow-wrap:anywhere; }
+    .profile-summary-role { color:var(--blue); font-weight:700; font-size:0.92rem; margin-top:2px; }
+    .profile-summary-bio { color:var(--muted); font-size:0.94rem; margin:14px 6px 0; white-space:pre-line; overflow-wrap:anywhere; }
+    .profile-detail-list { margin:18px 6px 4px; display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px 22px; }
+    .profile-detail-row { font-size:0.92rem; overflow-wrap:anywhere; }
+    .profile-detail-key { color:var(--muted); font-weight:700; }
+    .summary-empty { color:var(--muted); text-align:center; padding:22px 12px; font-size:0.92rem; }
+    .social-chip-wrap { display:flex; flex-wrap:wrap; gap:10px; }
+    .social-chip { display:inline-flex; min-width:0; align-items:center; gap:9px; border:1px solid var(--border); background:var(--subcard); border-radius:999px; padding:7px 16px 7px 8px; font-weight:700; font-size:0.9rem; max-width:100%; }
+    .social-chip .platform-badge { width:30px; height:30px; border-radius:50%; font-size:0.85rem; }
+    .social-chip-url { min-width:0; color:var(--muted); font-weight:500; font-size:0.82rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:220px; }
+
+    /* Newly added row: scroll target clear of the top bar + highlight */
+    .sub-editor-card { scroll-margin-top: calc(var(--topbar-h, 76px) + 18px); }
+    .sub-editor-card.is-new {
+      border-color: var(--blue);
+      animation: new-row-pulse 1.8s ease both;
+    }
+    @keyframes new-row-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(24, 119, 242, 0.45); }
+      35% { box-shadow: 0 0 0 7px rgba(24, 119, 242, 0.22); }
+      100% { box-shadow: 0 0 0 0 rgba(24, 119, 242, 0); }
+    }
+
+    /* ---------- Save status & toast ---------- */
+    .status-text, .success-text, .error-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 10px;
+      border-radius: 12px;
+    }
+    .status-text { color: var(--blue); }
+    .success-text { color: var(--success); }
+    .error-text { color: var(--danger); }
+    .status-text:not(:empty), .success-text:not(:empty), .error-text:not(:empty) {
+      padding: 10px 14px;
+    }
+    .status-text:not(:empty) { background: var(--hover); }
+    .success-text:not(:empty) { background: var(--success-soft); }
+    .error-text:not(:empty) { background: var(--danger-soft); }
+
+    /* One short success toast: it appears once after a save and fades
+       away by itself, instead of a green box staying on the page. */
+    .save-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      z-index: 320;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #15803d, #22c55e);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(21, 128, 61, 0.42);
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, 14px);
+      transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+      pointer-events: none;
+    }
+    .save-toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+    .save-toast svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .save-toast.is-error {
+      background: linear-gradient(135deg, #b91c1c, #ef4444);
+      box-shadow: 0 16px 36px rgba(220, 38, 38, 0.42);
+    }
+    #editorPageSaveStatus { max-width: 860px; margin: 0 auto 10px; }
+    #editorPageSaveStatus:empty { margin: 0 auto; padding: 0; }
+
+    .login-card .btn-row .btn-primary { flex: 1; }
+    .login-card .btn-row .btn-secondary { min-height: 48px; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      .dash-shell { flex-direction: column; }
+      .sidebar {
+        position: static;
+        width: 100%;
+        padding: 16px 14px 12px;
+        box-shadow: 0 12px 30px rgba(10, 18, 38, 0.22);
+      }
+      .brand-row { padding-bottom: 12px; }
+      .side-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .side-nav::-webkit-scrollbar { display: none; }
+      .admin-tab-btn { flex-shrink: 0; padding: 10px 14px; min-height: 46px; }
+      .sidebar-foot { flex-direction: row; margin-top: 8px; padding-top: 10px; }
+      .sidebar-foot .side-link { flex: 1; justify-content: center; }
+      .main-wrap { margin-left: 0; }
+      .top-bar { padding: 10px 14px; position: static; }
+      .item-thumb { width:54px; height:54px; border-radius:12px; }
+      .profile-cover { height:110px; }
+      .profile-summary-avatar,.profile-summary-initials { width:76px; height:76px; }
+      .profile-summary-main { margin-top:-34px; }
+      .top-title small { display: none; }
+      .container { padding: 16px 14px 34px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .stat-card { padding: 14px; gap: 11px; border-radius: 18px; }
+      .stat-icon { width: 42px; height: 42px; border-radius: 13px; }
+      .stat-num { font-size: 1.4rem; }
+      .card { padding: 18px 16px; border-radius: 20px; }
+      .add-top-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px;
+      }
+      .add-top-text { text-align: center; }
+      .btn-add-top { width: 100%; min-width: 0; }
+      .toolbar-actions { width: 100%; flex-wrap: nowrap; }
+      .toolbar-actions .btn-primary {
+        flex: 1 1 0;
+        width: auto;
+        padding-left: 10px;
+        padding-right: 10px;
+        font-size: 0.88rem;
+        white-space: nowrap;
+      }
+      .drama-toolbar .add-top-text { text-align: left; }
+      .drama-category-btn { font-size: 0.87rem; padding: 9px 6px; gap: 6px; }
+      .drama-toolbar .btn-primary { font-size: 0.9rem; padding: 10px 8px; }
+      .confirm-modal { padding: 24px 20px 20px; border-radius: 20px; }
+      .post-thumb { width: 54px; height: 54px; border-radius: 12px; }
+      .sub-editor-card { scroll-margin-top: calc(var(--topbar-h, 76px) + 14px); }
+      .login-card { padding: 28px 22px 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .spinner { animation-duration: 0.75s !important; animation-iteration-count: infinite !important; }
+    }
+  </style>
+</head>
+<body class="mode-en">
+  <!-- New Password Setup / Admin Login -->
+  <div class="login-shell" id="loginBox">
+    <div class="login-card">
+      <div class="login-badge" id="loginBadge" aria-hidden="true">••</div>
+      <h2 id="loginTitle">Checking Admin Access...</h2>
+      <p class="login-sub">Manage your profile, posts, dramas and social links from one place.</p>
+      <div class="login-gold-line" aria-hidden="true"></div>
+
+      <label class="field-label" for="passwordInput" id="passwordLabel">Password</label>
+      <div class="password-wrap">
+        <input type="password" id="passwordInput" class="input-ctrl" placeholder="Enter password (min 4 chars)" autocomplete="current-password" />
+        <button type="button" class="show-pass-btn" data-show-pass="passwordInput" aria-label="Show or hide password">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+
+      <div id="confirmWrap" style="display: none;">
+        <label class="field-label" for="confirmPasswordInput">Confirm New Password</label>
+        <div class="password-wrap">
+          <input type="password" id="confirmPasswordInput" class="input-ctrl" placeholder="Re-enter new password" autocomplete="new-password" />
+          <button type="button" class="show-pass-btn" data-show-pass="confirmPasswordInput" aria-label="Show or hide password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="status-text" id="loginStatus" role="status"></div>
+      <div class="error-text" id="loginError" role="alert"></div>
+      <div class="btn-row">
+        <a href="index.html" class="btn-secondary">Back to Profile</a>
+        <button type="button" class="btn-primary" id="loginBtn" disabled>Login</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Control Panel -->
+  <div id="editorApp" style="display: none;">
+    <div class="dash-shell">
+      <aside class="sidebar">
+        <div class="brand-row">
+          <div class="na-logo" id="adminBadge" aria-hidden="true">••</div>
+          <div>
+            <div class="brand-name">Admin Panel</div>
+            <div class="brand-sub"><span class="gold-dot">●</span> Website Control Center</div>
+          </div>
+        </div>
+
+        <nav class="side-nav" role="tablist" aria-label="Admin sections">
+          <button type="button" class="admin-tab-btn active" data-atab="profile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+            <span>Profile &amp; About</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-atab="posts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+            <span>Posts</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-atab="dramas">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg>
+            <span>Dramas</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-atab="social">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.7 10.7 6.6-3.4M8.7 13.3l6.6 3.4"/></svg>
+            <span>Social Media</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-atab="security">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span>Password</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <a href="index.html" class="side-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>View Profile</span>
+          </a>
+          <button type="button" class="side-link" id="logoutBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>
+            <span>Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="main-wrap">
+        <header class="top-bar">
+          <div class="top-title">
+            <span class="en-field">Dashboard</span><span class="bn-field">ড্যাশবোর্ড</span>
+            <small class="en-field">Edit your website content, then press Done to save it.</small>
+            <small class="bn-field">ওয়েবসাইটের কনটেন্ট এডিট করে ডান চাপলেই সেভ হয়ে যাবে।</small>
+          </div>
+          <div class="top-right">
+            <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark mode">
+              <span id="themeIcon">🌙</span>
+              <span id="themeLabel">Dark</span>
+            </button>
+            <div class="lang-switch" role="group" aria-label="Editor Language Mode">
+              <button type="button" class="lang-mode-btn active" id="modeEnBtn">English</button>
+              <button type="button" class="lang-mode-btn" id="modeBnBtn">বাংলা</button>
+            </div>
+          </div>
+        </header>
+
+        <main class="container">
+          <!-- Stats -->
+          <div class="stats-grid" aria-label="Content summary">
+            <div class="stat-card">
+              <div class="stat-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+              </div>
+              <div>
+                <div class="stat-num" id="statPosts">0</div>
+                <div class="stat-label"><span class="en-field">Total Posts</span><span class="bn-field">মোট পোস্ট</span></div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon gold">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </div>
+              <div>
+                <div class="stat-num" id="statUpcoming">0</div>
+                <div class="stat-label"><span class="en-field">Upcoming Dramas</span><span class="bn-field">আপকামিং নাটক</span></div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon violet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg>
+              </div>
+              <div>
+                <div class="stat-num" id="statReleased">0</div>
+                <div class="stat-label"><span class="en-field">Released Dramas</span><span class="bn-field">রিলিজ হওয়া নাটক</span></div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.7 10.7 6.6-3.4M8.7 13.3l6.6 3.4"/></svg>
+              </div>
+              <div>
+                <div class="stat-num" id="statSocials">0</div>
+                <div class="stat-label"><span class="en-field">Social Links</span><span class="bn-field">সোশ্যাল লিংক</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 1: Profile & Personal Details -->
+          <div class="admin-section active" id="atab-profile">
+            <div class="card pencil-card" id="profileCard">
+              <div class="card-summary">
+                <div class="card-summary-head">
+                  <div>
+                    <h2 class="card-heading en-field">Profile Details</h2>
+                    <h2 class="card-heading bn-field">প্রোফাইল ডিটেইলস</h2>
+                    <p class="card-sub en-field">Tap the pencil to edit your profile.</p>
+                    <p class="card-sub bn-field">এডিট করতে পেন্সিল আইকনে ট্যাপ করুন।</p>
+                  </div>
+                  <button type="button" class="pencil-btn" id="profileEditBtn" aria-label="Edit profile / প্রোফাইল এডিট করুন" aria-expanded="false" title="Edit profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
+                </div>
+                <div id="profileSummaryContent"></div>
+              </div>
+              <div class="card-editor" id="profileEditor">
+              <div class="card-head">
+                <p class="card-sub en-field">Your name, bio and personal information shown on the profile page. Use the Show switch to hide any field.</p>
+                <p class="card-sub bn-field">প্রোফাইল পেজে দেখানো নাম, বায়ো ও ব্যক্তিগত তথ্য। যেকোনো ফিল্ড লুকাতে Show সুইচ বন্ধ করুন।</p>
+              </div>
+
+              <div class="group-label"><span class="group-dot"></span><span class="en-field">Identity</span><span class="bn-field">পরিচয়</span></div>
+
+              <div class="editor-grid-2">
+                <div class="en-field">
+                  <label class="field-label" for="edNameEn">Name (English)</label>
+                  <input type="text" id="edNameEn" class="input-ctrl" placeholder="e.g. Raisa Islam" />
+                </div>
+                <div class="bn-field">
+                  <label class="field-label" for="edNameBn">নাম (বাংলা)</label>
+                  <input type="text" id="edNameBn" class="input-ctrl" placeholder="যেমন: রাইসা ইসলাম" />
+                </div>
+
+                <div>
+                  <div class="field-header-row">
+                    <label class="field-label en-field" for="edRoleEn">Profession / Role (English)</label>
+                    <label class="field-label bn-field" for="edRoleBn">পেশা / পরিচয় (বাংলা)</label>
+                    <label class="toggle-inline-label">
+                      <input type="checkbox" id="edShowRole" /> Show
+                    </label>
+                  </div>
+                  <div class="en-field">
+                    <input type="text" id="edRoleEn" class="input-ctrl" placeholder="e.g. Vocalist &amp; Creator" />
+                  </div>
+                  <div class="bn-field">
+                    <input type="text" id="edRoleBn" class="input-ctrl" placeholder="যেমন: কণ্ঠশিল্পী ও ক্রিয়েটর" />
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="field-header-row">
+                  <label class="field-label en-field" for="edBioEn">Bio (English)</label>
+                  <label class="field-label bn-field" for="edBioBn">বায়ো (বাংলা)</label>
+                  <label class="toggle-inline-label">
+                    <input type="checkbox" id="edShowBio" /> Show
+                  </label>
+                </div>
+                <div class="en-field">
+                  <textarea id="edBioEn" class="textarea-ctrl" placeholder="Write bio in English..."></textarea>
+                </div>
+                <div class="bn-field">
+                  <textarea id="edBioBn" class="textarea-ctrl" placeholder="বাংলায় বায়ো লিখুন..."></textarea>
+                </div>
+              </div>
+
+              <div class="group-label"><span class="group-dot"></span><span class="en-field">Personal Details</span><span class="bn-field">ব্যক্তিগত তথ্য</span></div>
+
+              <div class="editor-grid-2">
+                <div>
+                  <div class="field-header-row">
+                    <label class="field-label en-field" for="edAddressEn">Current Address (English)</label>
+                    <label class="field-label bn-field" for="edAddressBn">বর্তমান ঠিকানা (বাংলা)</label>
+                    <label class="toggle-inline-label">
+                      <input type="checkbox" id="edShowAddress" /> Show
+                    </label>
+                  </div>
+                  <div class="en-field">
+                    <input type="text" id="edAddressEn" class="input-ctrl" placeholder="e.g. Narayanganj, Bangladesh" />
+                  </div>
+                  <div class="bn-field">
+                    <input type="text" id="edAddressBn" class="input-ctrl" placeholder="যেমন: নারায়ণগঞ্জ, বাংলাদেশ" />
+                  </div>
+                </div>
+
+                <div>
+                  <div class="field-header-row">
+                    <label class="field-label en-field" for="edHometownEn">Hometown / District (English)</label>
+                    <label class="field-label bn-field" for="edHometownBn">নিজ জেলা / বাড়ি (বাংলা)</label>
+                    <label class="toggle-inline-label">
+                      <input type="checkbox" id="edShowHometown" /> Show
+                    </label>
+                  </div>
+                  <div class="en-field">
+                    <input type="text" id="edHometownEn" class="input-ctrl" placeholder="e.g. Mymensingh" />
+                  </div>
+                  <div class="bn-field">
+                    <input type="text" id="edHometownBn" class="input-ctrl" placeholder="যেমন: ময়মনসিংহ" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="editor-grid-2">
+                <div>
+                  <div class="field-header-row">
+                    <label class="field-label en-field" for="edEducationEn">Education (English)</label>
+                    <label class="field-label bn-field" for="edEducationBn">শিক্ষাগত তথ্য (বাংলা)</label>
+                    <label class="toggle-inline-label">
+                      <input type="checkbox" id="edShowEducation" /> Show
+                    </label>
+                  </div>
+                  <div class="en-field">
+                    <input type="text" id="edEducationEn" class="input-ctrl" placeholder="e.g. Honours" />
+                  </div>
+                  <div class="bn-field">
+                    <input type="text" id="edEducationBn" class="input-ctrl" placeholder="যেমন: অনার্স" />
+                  </div>
+                </div>
+
+                <div>
+                  <div class="field-header-row">
+                    <label class="field-label en-field" for="edRelationshipEn">Relationship Status (English)</label>
+                    <label class="field-label bn-field" for="edRelationshipBn">সম্পর্ক / বৈবাহিক অবস্থা (বাংলা)</label>
+                    <label class="toggle-inline-label">
+                      <input type="checkbox" id="edShowRelationship" /> Show
+                    </label>
+                  </div>
+                  <div class="en-field">
+                    <input type="text" id="edRelationshipEn" class="input-ctrl" placeholder="e.g. Single" />
+                  </div>
+                  <div class="bn-field">
+                    <input type="text" id="edRelationshipBn" class="input-ctrl" placeholder="যেমন: সিঙ্গেল" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="editor-grid-2">
+                <div>
+                  <div class="field-header-row">
+                    <label class="field-label en-field" for="edBloodGroupEn">Blood Group (English)</label>
+                    <label class="field-label bn-field" for="edBloodGroupBn">ব্লাড গ্রুপ (বাংলা)</label>
+                    <label class="toggle-inline-label">
+                      <input type="checkbox" id="edShowBloodGroup" /> Show
+                    </label>
+                  </div>
+                  <div class="en-field">
+                    <input type="text" id="edBloodGroupEn" class="input-ctrl" placeholder="e.g. O+" />
+                  </div>
+                  <div class="bn-field">
+                    <input type="text" id="edBloodGroupBn" class="input-ctrl" placeholder="যেমন: ও পজিটিভ (O+)" />
+                  </div>
+                </div>
+
+                <div>
+                  <div class="field-header-row">
+                    <label class="field-label en-field" for="edHeightEn">Height (English)</label>
+                    <label class="field-label bn-field" for="edHeightBn">হাইট (বাংলা)</label>
+                    <label class="toggle-inline-label">
+                      <input type="checkbox" id="edShowHeight" /> Show
+                    </label>
+                  </div>
+                  <div class="en-field">
+                    <input type="text" id="edHeightEn" class="input-ctrl" placeholder="e.g. 5 ft 4 in" />
+                  </div>
+                  <div class="bn-field">
+                    <input type="text" id="edHeightBn" class="input-ctrl" placeholder="যেমন: ৫ ফুট ৪ ইঞ্চি" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="editor-grid-3">
+                <div>
+                  <div class="field-header-row">
+                    <label class="field-label" for="edDob">Date of Birth</label>
+                    <label class="toggle-inline-label">
+                      <input type="checkbox" id="edShowDob" /> Show
+                    </label>
+                  </div>
+                  <input type="text" id="edDob" class="input-ctrl" placeholder="e.g. 16 Feb 2006" />
+                </div>
+                <div>
+                  <div class="field-header-row">
+                    <label class="field-label" for="edPhone">Phone Number</label>
+                    <label class="toggle-inline-label">
+                      <input type="checkbox" id="edShowPhone" /> Show
+                    </label>
+                  </div>
+                  <input type="text" id="edPhone" class="input-ctrl" placeholder="+880..." />
+                </div>
+                <div>
+                  <div class="field-header-row">
+                    <label class="field-label" for="edEmail">Email</label>
+                    <label class="toggle-inline-label">
+                      <input type="checkbox" id="edShowEmail" /> Show
+                    </label>
+                  </div>
+                  <input type="email" id="edEmail" class="input-ctrl" placeholder="name@example.com" />
+                </div>
+              </div>
+
+              <div>
+                <div class="field-header-row">
+                  <label class="field-label en-field" for="edExtraEn">More Personal Details (English)</label>
+                  <label class="field-label bn-field" for="edExtraBn">অতিরিক্ত ব্যক্তিগত তথ্য (বাংলা)</label>
+                  <label class="toggle-inline-label">
+                    <input type="checkbox" id="edShowExtraInfo" /> Show
+                  </label>
+                </div>
+                <div class="en-field">
+                  <textarea id="edExtraEn" class="textarea-ctrl" placeholder="Extra info in English..."></textarea>
+                </div>
+                <div class="bn-field">
+                  <textarea id="edExtraBn" class="textarea-ctrl" placeholder="বাংলায় অতিরিক্ত তথ্য..."></textarea>
+                </div>
+              </div>
+
+              <div class="group-label"><span class="group-dot"></span><span class="en-field">Profile Images</span><span class="bn-field">প্রোফাইল ছবি</span></div>
+
+              <div class="editor-grid-2">
+                <div>
+                  <label class="field-label" for="edAvatarUrl">Avatar Image Link (URL)</label>
+                  <input type="url" class="input-ctrl" id="edAvatarUrl" placeholder="https://example.com/avatar.jpg" />
+                  <img class="mini-preview" id="edAvatarPreview" style="display:none;" alt="Avatar Preview" />
+                </div>
+                <div>
+                  <label class="field-label" for="edCoverUrl">Cover Image Link (URL)</label>
+                  <input type="url" class="input-ctrl" id="edCoverUrl" placeholder="https://example.com/cover.jpg" />
+                  <img class="mini-preview" id="edCoverPreview" style="display:none;" alt="Cover Preview" />
+                </div>
+              </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Posts -->
+          <div class="admin-section" id="atab-posts">
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-heading en-field">Posts (English Setup)</h2>
+                <h2 class="card-heading bn-field">পোস্টসমূহ (বাংলা সেটআপ)</h2>
+                <p class="card-sub en-field">Photo posts for your timeline. The button link is optional — leave it blank for no button.</p>
+                <p class="card-sub bn-field">টাইমলাইনের ছবির পোস্ট। বাটন লিংক ঐচ্ছিক — বাটন না চাইলে খালি রাখুন।</p>
+              </div>
+              <div class="add-top-bar">
+                <div class="add-top-text">
+                  <span class="en-field">Posts</span><span class="bn-field">পোস্ট</span>
+                  <small class="en-field">Tap the pencil on a post to edit it. Pressing Done saves it.</small>
+                  <small class="bn-field">এডিট করতে পোস্টের পেন্সিল আইকনে ট্যাপ করুন। ডান চাপলেই সেভ হয়ে যাবে।</small>
+                </div>
+                <div class="toolbar-actions">
+                  <button type="button" class="btn-primary" id="addPostItemTopBtn">+ <span class="en-field">Add Post</span><span class="bn-field">পোস্ট যোগ করুন</span></button>
+                </div>
+              </div>
+              <div id="edPostsList"></div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Dramas -->
+          <div class="admin-section" id="atab-dramas" data-drama-category="upcoming">
+            <!-- Upcoming / Released as two separate options side by
+                 side at the top; only the selected list is shown.
+                 Static — it scrolls away, never floats. -->
+            <div class="add-top-bar drama-toolbar">
+              <div class="add-top-text">
+                <span class="en-field">Dramas</span><span class="bn-field">নাটক</span>
+                <small class="en-field">Choose Upcoming or Released, then add or edit from that list. Tap the pencil on a drama to edit it — pressing Done saves it.</small>
+                <small class="bn-field">আপকামিং বা রিলিজ বেছে নিয়ে সেই তালিকা থেকে যোগ বা এডিট করুন। এডিট করতে নাটকের পেন্সিল আইকনে ট্যাপ করুন — ডান চাপলেই সেভ হয়ে যাবে।</small>
+              </div>
+              <div class="drama-switcher" role="tablist" aria-label="Drama category">
+                <button type="button" class="drama-category-btn active" data-drama-category-btn="upcoming" role="tab" aria-selected="true"><span class="en-field">Upcoming Dramas</span><span class="bn-field">আপকামিং নাটক</span><span class="drama-category-count" id="dramaCountUpcoming">0</span></button>
+                <button type="button" class="drama-category-btn" data-drama-category-btn="released" role="tab" aria-selected="false"><span class="en-field">Released Dramas</span><span class="bn-field">রিলিজ হওয়া নাটক</span><span class="drama-category-count" id="dramaCountReleased">0</span></button>
+              </div>
+              <button type="button" class="btn-primary" id="addDramaItemBtn">+ <span class="drama-add-upcoming"><span class="en-field">Add Upcoming Drama</span><span class="bn-field">আপকামিং নাটক যোগ করুন</span></span><span class="drama-add-released"><span class="en-field">Add Released Drama</span><span class="bn-field">রিলিজ হওয়া নাটক যোগ করুন</span></span></button>
+            </div>
+
+            <div class="card" data-drama-panel="upcoming">
+              <div class="card-head">
+                <h2 class="card-heading en-field">Upcoming Dramas (English Setup)</h2>
+                <h2 class="card-heading bn-field">আপকামিং নাটক (বাংলা সেটআপ)</h2>
+                <p class="card-sub en-field">Dramas that are coming soon, with their launch dates.</p>
+                <p class="card-sub bn-field">শীঘ্রই আসছে এমন নাটক ও তাদের লঞ্চ ডেট।</p>
+              </div>
+              <div id="edUpcomingList"></div>
+            </div>
+
+            <div class="card" data-drama-panel="released">
+              <div class="card-head">
+                <h2 class="card-heading en-field">Released Dramas (English Setup)</h2>
+                <h2 class="card-heading bn-field">রিলিজ হওয়া নাটক (বাংলা সেটআপ)</h2>
+                <p class="card-sub en-field">Dramas you have worked on, with watch links.</p>
+                <p class="card-sub bn-field">যেসব নাটকে কাজ করেছেন, দেখার লিংকসহ।</p>
+              </div>
+              <div id="edReleasedList"></div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Social Media Links Only -->
+          <div class="admin-section" id="atab-social">
+            <div class="card pencil-card" id="socialCard">
+              <div class="card-summary">
+                <div class="card-summary-head">
+                  <div>
+                    <h2 class="card-heading en-field">Social Media Links</h2>
+                    <h2 class="card-heading bn-field">সোশ্যাল মিডিয়া লিংক</h2>
+                    <p class="card-sub en-field">Tap the pencil to edit your links.</p>
+                    <p class="card-sub bn-field">এডিট করতে পেন্সিল আইকনে ট্যাপ করুন।</p>
+                  </div>
+                  <button type="button" class="pencil-btn" id="socialEditBtn" aria-label="Edit social links / সোশ্যাল লিংক এডিট করুন" aria-expanded="false" title="Edit social links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
+                </div>
+                <div id="socialSummaryContent"></div>
+              </div>
+              <div class="card-editor" id="socialEditor">
+              <div class="card-head">
+                <p class="card-sub en-field">Paste your profile link for each platform. Only links you add will appear on your profile.</p>
+                <p class="card-sub bn-field">প্রতিটি প্ল্যাটফর্মে আপনার প্রোফাইল লিংক বসান। শুধু যুক্ত করা লিংকই প্রোফাইলে দেখাবে।</p>
+              </div>
+              <div id="edSocialList" class="side-by-side-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 5: Password Reset / Change -->
+          <div class="admin-section" id="atab-security">
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-heading">Update Admin Password</h2>
+                <p class="card-sub en-field">Choose a new password for this admin panel (minimum 4 characters).</p>
+                <p class="card-sub bn-field">এই অ্যাডমিন প্যানেলের জন্য নতুন পাসওয়ার্ড দিন (সর্বনিম্ন ৪ অক্ষর)।</p>
+              </div>
+              <div class="editor-grid-2">
+                <div>
+                  <label class="field-label" for="edNewPassword">New Password</label>
+                  <div class="password-wrap">
+                    <input type="password" id="edNewPassword" class="input-ctrl" placeholder="Enter new password (min 4 chars)" autocomplete="new-password" />
+                    <button type="button" class="show-pass-btn" data-show-pass="edNewPassword" aria-label="Show or hide password">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <label class="field-label" for="edConfirmNewPassword">Confirm New Password</label>
+                  <div class="password-wrap">
+                    <input type="password" id="edConfirmNewPassword" class="input-ctrl" placeholder="Re-enter new password" autocomplete="new-password" />
+                    <button type="button" class="show-pass-btn" data-show-pass="edConfirmNewPassword" aria-label="Show or hide password">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="btn-row" style="justify-content: flex-start;">
+                <button type="button" class="btn-primary" id="saveSecurityBtn">Save New Password</button>
+              </div>
+              <div class="status-text" id="securityStatus" role="status"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-heading en-field">Confirmation Password</h2>
+                <h2 class="card-heading bn-field">কনফার্মেশন পাসওয়ার্ড</h2>
+                <p class="card-sub en-field">Set this once, and every Done or removal will ask for it before anything is saved — so a mistaken tap can never publish changes. Minimum 4 characters.</p>
+                <p class="card-sub bn-field">একবার সেট করে নিলে প্রতিবার ডান চাপলে বা কিছু সরালে সেভের আগে এই পাসওয়ার্ড চাইবে — ভুল করে চাপ পড়লেও কিছু সেভ হবে না। সর্বনিম্ন ৪ অক্ষর।</p>
+                <div class="confirm-state not-set" id="confirmPassState" role="status"></div>
+              </div>
+
+              <div id="edCurrentConfirmWrap" style="display: none;">
+                <label class="field-label" for="edCurrentConfirmPassword"><span class="en-field">Current Confirmation Password</span><span class="bn-field">বর্তমান কনফার্মেশন পাসওয়ার্ড</span></label>
+                <div class="password-wrap">
+                  <input type="password" id="edCurrentConfirmPassword" class="input-ctrl" placeholder="Enter current confirmation password" autocomplete="current-password" />
+                  <button type="button" class="show-pass-btn" data-show-pass="edCurrentConfirmPassword" aria-label="Show or hide password">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="editor-grid-2">
+                <div>
+                  <label class="field-label" for="edNewConfirmPassword"><span class="en-field">New Confirmation Password</span><span class="bn-field">নতুন কনফার্মেশন পাসওয়ার্ড</span></label>
+                  <div class="password-wrap">
+                    <input type="password" id="edNewConfirmPassword" class="input-ctrl" placeholder="Enter confirmation password (min 4 chars)" autocomplete="new-password" />
+                    <button type="button" class="show-pass-btn" data-show-pass="edNewConfirmPassword" aria-label="Show or hide password">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <label class="field-label" for="edRepeatConfirmPassword"><span class="en-field">Confirm Confirmation Password</span><span class="bn-field">কনফার্মেশন পাসওয়ার্ড আবার লিখুন</span></label>
+                  <div class="password-wrap">
+                    <input type="password" id="edRepeatConfirmPassword" class="input-ctrl" placeholder="Re-enter confirmation password" autocomplete="new-password" />
+                    <button type="button" class="show-pass-btn" data-show-pass="edRepeatConfirmPassword" aria-label="Show or hide password">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="btn-row" style="justify-content: flex-start;">
+                <button type="button" class="btn-primary" id="saveConfirmPasswordBtn"><span class="en-field">Save Confirmation Password</span><span class="bn-field">কনফার্মেশন পাসওয়ার্ড সেভ করুন</span></button>
+              </div>
+              <div class="status-text" id="confirmSecurityStatus" role="status"></div>
+            </div>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- Single temporary success message, shown once after a save and
+       faded out automatically. -->
+  <div class="save-toast" id="saveToast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg>
+    <span id="saveToastText"></span>
+  </div>
+
+  <!-- Editor page: adding or editing a profile, post, drama or
+       social/share link opens this separate full-screen page. Only
+       Done and Cancel live here — Done saves straight away. -->
+  <div class="editor-page" id="editorPage" role="dialog" aria-modal="true" aria-labelledby="editorPageTitle" hidden>
+    <div class="editor-page-head">
+      <div class="editor-page-head-inner">
+        <button type="button" class="editor-back-btn" id="editorPageBackBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>
+          <span class="en-field">Back</span><span class="bn-field">ফিরে যান</span>
+        </button>
+        <h2 class="editor-page-title" id="editorPageTitle"></h2>
+      </div>
+    </div>
+    <div class="editor-page-scroll" id="editorPageScroll">
+      <div class="editor-page-inner">
+        <div class="editor-page-card">
+          <div id="editorPageFields"></div>
+        </div>
+      </div>
+    </div>
+    <div class="editor-page-foot">
+      <div class="status-text" id="editorPageSaveStatus" role="status"></div>
+      <div class="editor-page-foot-inner">
+        <button type="button" class="btn-secondary btn-cancel" id="editorPageCancelBtn"><span class="en-field">Cancel</span><span class="bn-field">বাতিল</span></button>
+        <button type="button" class="btn-primary" id="editorPageDoneBtn"><span class="en-field">Done — save</span><span class="bn-field">ডান — সেভ করুন</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Remove-drama confirmation: asked from the collapsed card's small
+       trash button, so a drama is never deleted by a stray tap. -->
+  <div class="confirm-modal-backdrop" id="deleteDramaModal">
+    <div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="deleteDramaTitle">
+      <div class="confirm-modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2m3 0-1 13a1.5 1.5 0 0 1-1.5 1.4h-7A1.5 1.5 0 0 1 7 20L6 7"/></svg>
+      </div>
+      <h2 id="deleteDramaTitle"><span class="en-field">Remove this drama?</span><span class="bn-field">এই নাটকটি সরিয়ে ফেলবেন?</span></h2>
+      <p class="confirm-modal-sub" id="deleteDramaName"></p>
+      <p class="confirm-modal-sub en-field">It will be removed and saved right away.</p>
+      <p class="confirm-modal-sub bn-field">সরিয়ে ফেললেই সঙ্গে সঙ্গে সেভ হয়ে যাবে।</p>
+      <div class="confirm-modal-actions">
+        <button type="button" class="btn-secondary" id="cancelDeleteDramaBtn"><span class="en-field">Cancel</span><span class="bn-field">বাতিল</span></button>
+        <button type="button" class="btn-primary" id="confirmDeleteDramaBtn" style="background: linear-gradient(135deg, #dc2626, #f87171); box-shadow: 0 10px 22px rgba(220, 38, 38, 0.32);"><span class="en-field">Remove</span><span class="bn-field">সরিয়ে ফেলুন</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation password popup: shown before every Done/removal
+       save once a confirmation password has been set. -->
+  <div class="confirm-modal-backdrop" id="confirmSaveModal">
+    <div class="confirm-modal" id="confirmSaveDialog" role="dialog" aria-modal="true" aria-labelledby="confirmSaveTitle">
+      <div class="confirm-modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </div>
+      <h2 id="confirmSaveTitle"><span class="en-field">Enter confirmation password to save</span><span class="bn-field">সেভ নিশ্চিত করতে কনফার্মেশন পাসওয়ার্ড দিন</span></h2>
+      <p class="confirm-modal-sub en-field">Nothing will be saved until you enter the correct confirmation password.</p>
+      <p class="confirm-modal-sub bn-field">সঠিক কনফার্মেশন পাসওয়ার্ড না দিলে কিছুই সেভ হবে না।</p>
+
+      <label class="field-label" for="confirmSavePasswordInput"><span class="en-field">Confirmation Password</span><span class="bn-field">কনফার্মেশন পাসওয়ার্ড</span></label>
+      <div class="password-wrap">
+        <input type="password" id="confirmSavePasswordInput" class="input-ctrl" placeholder="Enter confirmation password" autocomplete="current-password" />
+        <button type="button" class="show-pass-btn" data-show-pass="confirmSavePasswordInput" aria-label="Show or hide password">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <div class="error-text" id="confirmSaveError" role="alert"></div>
+
+      <div class="confirm-modal-actions">
+        <button type="button" class="btn-secondary" id="cancelConfirmSaveBtn"><span class="en-field">Cancel</span><span class="bn-field">বাতিল</span></button>
+        <button type="button" class="btn-primary" id="confirmSaveBtn"><span class="en-field">Confirm &amp; Save</span><span class="bn-field">নিশ্চিত করে সেভ করুন</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script>
+    var firebaseConfig = {
+      apiKey: "AIzaSyATVa9EuRSy4NvOUh-YCR929gAawcRndZw",
+      authDomain: "nooralif-d8cb7.firebaseapp.com",
+      projectId: "nooralif-d8cb7",
+      storageBucket: "nooralif-d8cb7.firebasestorage.app",
+      messagingSenderId: "1098033743610",
+      appId: "1:1098033743610:web:a9b724e2c5ba85dae2eb43",
+      measurementId: "G-CDJM4D34B1"
+    };
+
+    var PROFILE_DOC_REF;
+    if (typeof firebase !== "undefined" && firebase.firestore) {
+      firebase.initializeApp(firebaseConfig);
+      var db = firebase.firestore();
+      PROFILE_DOC_REF = db.collection("profileSite").doc("mainProfile");
+    } else {
+      // Firestore SDK could not load (e.g. offline): keep the panel usable
+      // with cached data; reads/writes fail gracefully with status messages.
+      PROFILE_DOC_REF = {
+        get: function () { return Promise.reject(new Error("Firestore unavailable")); },
+        set: function () { return Promise.reject(new Error("Firestore unavailable")); }
+      };
+    }
+
+    // Same document operations as before: getDoc(ref), setDoc(ref, data, { merge: true })
+    function getDoc(ref) { return ref.get(); }
+    function setDoc(ref, data, options) {
+      return options ? ref.set(data, options) : ref.set(data);
+    }
+
+    var ADMIN_PASS_STORAGE = "fb_profile_fs_admin_pass_v2";
+    var CONFIRM_PASS_STORAGE = "fb_profile_fs_confirm_pass_v1";
+    var AUTH_SESSION_KEY = "fb_profile_fs_admin_authed_v2";
+    var CACHE_KEY = "fb_profile_fs_cache_v1";
+    var ADMIN_MODE_KEY = "fb_admin_editor_mode_v1";
+    var THEME_KEY = "fb_profile_theme_mode";
+
+    function lsGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+    function lsSet(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+    function ssGet(key) { try { return sessionStorage.getItem(key); } catch (e) { return null; } }
+    function ssSet(key, value) { try { sessionStorage.setItem(key, value); } catch (e) {} }
+    function ssRemove(key) { try { sessionStorage.removeItem(key); } catch (e) {} }
+    function cloneData(obj) {
+      return typeof structuredClone === "function"
+        ? structuredClone(obj)
+        : JSON.parse(JSON.stringify(obj));
+    }
+
+    var ALL_SOCIAL_PLATFORMS = [
+      { key: "facebook", en: "Facebook", bn: "ফেসবুক", icon: "f", color: "#1877f2", placeholderUrl: "https://facebook.com/username" },
+      { key: "youtube", en: "YouTube", bn: "ইউটিউব", icon: "▶", color: "#ff0000", placeholderUrl: "https://youtube.com/@channel" },
+      { key: "telegram", en: "Telegram", bn: "টেলিগ্রাম", icon: "✈", color: "#229ed9", placeholderUrl: "https://t.me/username" },
+      { key: "instagram", en: "Instagram", bn: "ইনস্টাগ্রাম", icon: "◎", color: "#e1306c", placeholderUrl: "https://instagram.com/username" },
+      { key: "tiktok", en: "TikTok", bn: "টিকটক", icon: "♪", color: "#111827", placeholderUrl: "https://tiktok.com/@username" },
+      { key: "whatsapp", en: "WhatsApp", bn: "হোয়াটসঅ্যাপ", icon: "✆", color: "#25d366", placeholderUrl: "https://wa.me/8801XXXXXXXXX" },
+      { key: "x", en: "X (Twitter)", bn: "এক্স (টুইটার)", icon: "𝕏", color: "#0f172a", placeholderUrl: "https://x.com/username" },
+      { key: "linkedin", en: "LinkedIn", bn: "লিংকডইন", icon: "in", color: "#0a66c2", placeholderUrl: "https://linkedin.com/in/username" },
+      { key: "messenger", en: "Messenger", bn: "মেসেঞ্জার", icon: "💬", color: "#0084ff", placeholderUrl: "https://m.me/username" },
+      { key: "threads", en: "Threads", bn: "থ্রেডস", icon: "@", color: "#1f2937", placeholderUrl: "https://threads.net/@username" },
+      { key: "snapchat", en: "Snapchat", bn: "স্ন্যাপচ্যাট", icon: "👻", color: "#eab308", placeholderUrl: "https://snapchat.com/add/username" },
+      { key: "pinterest", en: "Pinterest", bn: "পিন্টারেস্ট", icon: "P", color: "#e60023", placeholderUrl: "https://pinterest.com/username" }
+    ];
+
+    function formatDateForLang(dateInput, lang) {
+      if (dateInput === undefined) dateInput = new Date();
+      if (lang === undefined) lang = "en";
+      var d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+      var valid = Number.isNaN(d.getTime()) ? new Date() : d;
+      return new Intl.DateTimeFormat(lang === "bn" ? "bn-BD" : "en-US", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(valid);
+    }
+
+    var DEFAULT_PROFILE_DATA = {
+      adminPasswordHash: "",
+      confirmPasswordHash: "",
+      profile: {
+        name: { en: "Profile", bn: "প্রোফাইল" },
+        bio: { en: "", bn: "" },
+        showBio: true,
+        role: { en: "", bn: "" },
+        showRole: true,
+        address: { en: "", bn: "" },
+        showAddress: true,
+        hometown: { en: "", bn: "" },
+        showHometown: true,
+        education: { en: "", bn: "" },
+        showEducation: true,
+        relationship: { en: "", bn: "" },
+        showRelationship: true,
+        bloodGroup: { en: "", bn: "" },
+        showBloodGroup: true,
+        height: { en: "", bn: "" },
+        showHeight: true,
+        email: "",
+        showEmail: true,
+        dob: "",
+        showDob: true,
+        phone: "",
+        showPhone: false,
+        extraInfo: { en: "", bn: "" },
+        showExtraInfo: true,
+        avatarUrl: "",
+        coverUrl: ""
+      },
+      socials: [],
+      upcomingDramas: [],
+      releasedDramas: [],
+      otherWorks: [],
+      posts: [],
+      reactions: {}
+    };
+
+    var profileData = cloneData(DEFAULT_PROFILE_DATA);
+    var editorMode = lsGet(ADMIN_MODE_KEY) === "bn" ? "bn" : "en";
+    var isDarkMode = lsGet(THEME_KEY) === "dark";
+    var remoteHashChecked = false;
+    // Snapshot of an editor's fields taken when it opens, so Cancel can
+    // put the old values back. Keyed by the editor element itself.
+    var editorSnapshots = new WeakMap();
+    var saveToastTimer = null;
+    // The save waiting on the confirmation-password popup, plus what
+    // to undo if that popup is cancelled (e.g. put a removed item back).
+    var pendingSaveAction = null;
+    var pendingSaveAbort = null;
+    var saveInProgress = false;
+
+    function applyThemeUI() {
+      document.body.classList.toggle("dark-mode", isDarkMode);
+      document.getElementById("themeIcon").textContent = isDarkMode ? "☀️" : "🌙";
+      document.getElementById("themeLabel").textContent = isDarkMode ? "Light" : "Dark";
+    }
+
+    // Keep --topbar-h equal to the top bar's real height so a newly added
+    // row scrolls into view clear of it at any width / language.
+    function updateStickyOffset() {
+      var bar = document.querySelector(".top-bar");
+      if (bar && bar.offsetHeight) {
+        document.documentElement.style.setProperty("--topbar-h", bar.offsetHeight + "px");
+      }
+    }
+    window.addEventListener("resize", updateStickyOffset);
+    if (window.ResizeObserver) {
+      var topBarEl = document.querySelector(".top-bar");
+      if (topBarEl) new ResizeObserver(updateStickyOffset).observe(topBarEl);
+    }
+
+    document.getElementById("themeToggleBtn").addEventListener("click", function () {
+      isDarkMode = !isDarkMode;
+      lsSet(THEME_KEY, isDarkMode ? "dark" : "light");
+      applyThemeUI();
+    });
+
+    function applyEditorModeUI() {
+      document.body.classList.toggle("mode-en", editorMode === "en");
+      document.body.classList.toggle("mode-bn", editorMode === "bn");
+      document.getElementById("modeEnBtn").classList.toggle("active", editorMode === "en");
+      document.getElementById("modeBnBtn").classList.toggle("active", editorMode === "bn");
+      // Collapsed post summaries follow the EN / বাংলা mode too.
+      document.querySelectorAll(".sub-editor-card").forEach(function (row) {
+        updateRowSummary(row);
+      });
+      updateProfileSummary();
+      updateSocialSummary();
+      updateConfirmPasswordUI();
+    }
+
+    document.getElementById("modeEnBtn").addEventListener("click", function () {
+      editorMode = "en";
+      lsSet(ADMIN_MODE_KEY, "en");
+      applyEditorModeUI();
+    });
+
+    document.getElementById("modeBnBtn").addEventListener("click", function () {
+      editorMode = "bn";
+      lsSet(ADMIN_MODE_KEY, "bn");
+      applyEditorModeUI();
+    });
+
+    document.querySelectorAll(".admin-tab-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var target = btn.dataset.atab;
+        document.querySelectorAll(".admin-tab-btn").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        document.querySelectorAll(".admin-section").forEach(function (sec) {
+          sec.classList.toggle("active", sec.id === "atab-" + target);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    document.querySelectorAll("[data-show-pass]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var input = document.getElementById(btn.dataset.showPass);
+        if (input) input.type = input.type === "password" ? "text" : "password";
+      });
+    });
+
+    function hashPassword(text) {
+      var h1 = 0x811c9dc5;
+      var h2 = 0x01000193;
+      for (var i = 0; i < text.length; i++) {
+        var ch = text.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= ch;
+        h2 = Math.imul(h2, 0x85ebca6b);
+      }
+      return (h1 >>> 0).toString(16) + "_" + (h2 >>> 0).toString(16) + "_" + text.length;
+    }
+
+    function getActivePasswordHash() {
+      return String(profileData.adminPasswordHash || lsGet(ADMIN_PASS_STORAGE) || "").trim();
+    }
+
+    function isPasswordSetup() {
+      return Boolean(getActivePasswordHash());
+    }
+
+    function getConfirmPasswordHash() {
+      return String(profileData.confirmPasswordHash || lsGet(CONFIRM_PASS_STORAGE) || "").trim();
+    }
+
+    function isConfirmPasswordSetup() {
+      return Boolean(getConfirmPasswordHash());
+    }
+
+    // Password tab: show clearly whether a confirmation password is set,
+    // and only ask for the current one when changing an existing password.
+    function updateConfirmPasswordUI() {
+      var stateEl = document.getElementById("confirmPassState");
+      if (!stateEl) return;
+      var isSet = isConfirmPasswordSetup();
+      stateEl.className = "confirm-state " + (isSet ? "is-set" : "not-set");
+      stateEl.textContent = isSet
+        ? (editorMode === "bn"
+            ? "কনফার্মেশন পাসওয়ার্ড সেট করা আছে — প্রতিবার ডান চাপলে সেভের আগে চাইবে"
+            : "Confirmation password is set — every Done will ask for it before saving")
+        : (editorMode === "bn"
+            ? "কনফার্মেশন পাসওয়ার্ড এখনো সেট করা হয়নি"
+            : "Confirmation password is not set yet");
+      var currentWrap = document.getElementById("edCurrentConfirmWrap");
+      if (currentWrap) currentWrap.style.display = isSet ? "block" : "none";
+    }
+
+    function persistConfirmHashToCache(hash) {
+      try {
+        var cachedRaw = lsGet(CACHE_KEY);
+        if (cachedRaw) {
+          var cached = JSON.parse(cachedRaw);
+          if (cached && cached.payload) {
+            cached.payload.confirmPasswordHash = hash;
+            lsSet(CACHE_KEY, JSON.stringify(cached));
+            return;
+          }
+        }
+      } catch (e) {}
+      lsSet(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: profileData }));
+    }
+
+    function buildInitials(nameStr) {
+      var parts = String(nameStr || "").trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return "••";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function refreshBadges() {
+      var p = profileData.profile || {};
+      var activeName = (p.name && (p.name.en || p.name.bn)) || "Profile";
+      var initials = buildInitials(activeName);
+      document.getElementById("adminBadge").textContent = initials;
+      var loginBadge = document.getElementById("loginBadge");
+      if (loginBadge) loginBadge.textContent = initials;
+    }
+
+    function setupLoginView() {
+      var setup = !isPasswordSetup();
+      document.getElementById("loginTitle").textContent = setup ? "Setup New Password" : "Admin Login";
+      document.getElementById("passwordLabel").textContent = setup ? "New Password" : "Password";
+      document.getElementById("confirmWrap").style.display = setup ? "block" : "none";
+      document.getElementById("loginBtn").innerHTML = setup ? "Save &amp; Login" : "Login";
+      document.getElementById("loginBtn").disabled = false;
+      document.getElementById("passwordInput").value = "";
+      document.getElementById("confirmPasswordInput").value = "";
+      document.getElementById("loginError").textContent = "";
+      document.getElementById("loginStatus").textContent = "";
+      refreshBadges();
+    }
+
+    function setLoginLoading(isLoading, label) {
+      if (label === undefined) label = "Logging in...";
+      var btn = document.getElementById("loginBtn");
+      var statusEl = document.getElementById("loginStatus");
+      btn.disabled = isLoading;
+      if (isLoading) {
+        btn.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>' + label + "</span>";
+        statusEl.textContent = "Please wait...";
+      } else {
+        btn.innerHTML = !isPasswordSetup() ? "Save &amp; Login" : "Login";
+        statusEl.textContent = "";
+      }
+    }
+
+    function normalizePayload(record) {
+      if (!record || typeof record !== "object") return cloneData(DEFAULT_PROFILE_DATA);
+      var dp = DEFAULT_PROFILE_DATA.profile;
+      var rp = record.profile || {};
+      var existingPass = String(record.adminPasswordHash || lsGet(ADMIN_PASS_STORAGE) || "").trim();
+      var existingConfirmPass = String(record.confirmPasswordHash || lsGet(CONFIRM_PASS_STORAGE) || "").trim();
+      var profile = Object.assign({}, cloneData(dp), rp, {
+        name: Object.assign({}, dp.name, rp.name || {}),
+        bio: Object.assign({}, dp.bio, rp.bio || {}),
+        role: Object.assign({}, dp.role, rp.role || {}),
+        address: Object.assign({}, dp.address, rp.address || {}),
+        hometown: Object.assign({}, dp.hometown, rp.hometown || {}),
+        education: Object.assign({}, dp.education, rp.education || {}),
+        relationship: Object.assign({}, dp.relationship, rp.relationship || {}),
+        bloodGroup: Object.assign({}, dp.bloodGroup, rp.bloodGroup || {}),
+        height: Object.assign({}, dp.height, rp.height || {}),
+        extraInfo: Object.assign({}, dp.extraInfo, rp.extraInfo || {})
+      });
+      return {
+        adminPasswordHash: existingPass,
+        confirmPasswordHash: existingConfirmPass,
+        profile: profile,
+        socials: Array.isArray(record.socials) ? record.socials : [],
+        upcomingDramas: Array.isArray(record.upcomingDramas) ? record.upcomingDramas : [],
+        releasedDramas: Array.isArray(record.releasedDramas) ? record.releasedDramas : [],
+        otherWorks: Array.isArray(record.otherWorks) ? record.otherWorks : [],
+        posts: Array.isArray(record.posts) ? record.posts : [],
+        reactions: record.reactions && typeof record.reactions === "object" ? record.reactions : {}
+      };
+    }
+
+    function esc(v) {
+      return String(v || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function updateStats() {
+      var socialCount = 0;
+      document.querySelectorAll(".social-row-item .s-url").forEach(function (input) {
+        if (input.value.trim()) socialCount++;
+      });
+      document.getElementById("statPosts").textContent =
+        document.querySelectorAll(".post-row-item").length;
+      document.getElementById("statUpcoming").textContent =
+        document.querySelectorAll(".upcoming-row-item").length;
+      document.getElementById("statReleased").textContent =
+        document.querySelectorAll(".released-row-item").length;
+      document.getElementById("statSocials").textContent = socialCount;
+      document.getElementById("dramaCountUpcoming").textContent =
+        document.querySelectorAll(".upcoming-row-item").length;
+      document.getElementById("dramaCountReleased").textContent =
+        document.querySelectorAll(".released-row-item").length;
+    }
+
+    function bindImageUrlPreview(urlInput, previewImg, initialUrl) {
+      if (!urlInput || !previewImg) return;
+      if (initialUrl === undefined) initialUrl = "";
+      var cleanInitial = /^data:image\//i.test(initialUrl) ? "" : (initialUrl || "");
+      urlInput.value = cleanInitial;
+
+      function updatePreview() {
+        var val = urlInput.value.trim();
+        if (val && /^https?:\/\//i.test(val)) {
+          previewImg.src = val;
+          previewImg.style.display = "block";
+        } else {
+          previewImg.removeAttribute("src");
+          previewImg.style.display = "none";
+        }
+      }
+
+      previewImg.onerror = function () {
+        previewImg.style.display = "none";
+      };
+
+      if (!urlInput.dataset.previewBound) {
+        urlInput.dataset.previewBound = "1";
+        urlInput.addEventListener("input", updatePreview);
+        urlInput.addEventListener("change", updatePreview);
+      }
+      updatePreview();
+    }
+
+    function detectPlatformKey(item) {
+      if (!item) item = {};
+      if (item.key) return item.key;
+      var combined = ((item.label && item.label.en) || "") + " " +
+        ((item.label && item.label.bn) || "") + " " + (item.url || "");
+      combined = combined.toLowerCase();
+      if (combined.includes("facebook") || combined.includes("fb.com")) return "facebook";
+      if (combined.includes("youtube") || combined.includes("youtu.be")) return "youtube";
+      if (combined.includes("telegram") || combined.includes("t.me")) return "telegram";
+      if (combined.includes("instagram")) return "instagram";
+      if (combined.includes("tiktok")) return "tiktok";
+      if (combined.includes("whatsapp") || combined.includes("wa.me")) return "whatsapp";
+      if (combined.includes("twitter") || combined.includes("x.com")) return "x";
+      if (combined.includes("linkedin")) return "linkedin";
+      if (combined.includes("messenger") || combined.includes("m.me")) return "messenger";
+      if (combined.includes("threads")) return "threads";
+      if (combined.includes("snapchat")) return "snapchat";
+      if (combined.includes("pinterest")) return "pinterest";
+      return "facebook";
+    }
+
+    function renderAllSocialButtons(savedSocials) {
+      if (!savedSocials) savedSocials = [];
+      var listEl = document.getElementById("edSocialList");
+      listEl.innerHTML = "";
+
+      var matchedMap = new Map();
+      savedSocials.forEach(function (item) {
+        var key = detectPlatformKey(item);
+        if (!matchedMap.has(key)) {
+          matchedMap.set(key, item);
+        }
+      });
+
+      ALL_SOCIAL_PLATFORMS.forEach(function (platform) {
+        var saved = matchedMap.get(platform.key) || {};
+        var hasUrl = Boolean(String(saved.url || "").trim());
+        var isEnabled = hasUrl ? (saved.enabled !== false) : false;
+
+        var wrap = document.createElement("div");
+        wrap.className = "sub-editor-card social-row-item";
+        wrap.dataset.key = platform.key;
+        wrap.dataset.defaultEn = platform.en;
+        wrap.dataset.defaultBn = platform.bn;
+        wrap.dataset.defaultIcon = platform.icon;
+        wrap.dataset.defaultColor = platform.color;
+
+        wrap.innerHTML =
+          '<div class="sub-editor-head">' +
+            '<span class="platform-title-wrap">' +
+              '<span class="platform-badge" style="background:' + esc(platform.color) + '">' + esc(platform.icon) + "</span>" +
+              '<span class="en-field">' + esc(platform.en) + "</span>" +
+              '<span class="bn-field">' + esc(platform.bn) + "</span>" +
+            "</span>" +
+            '<div class="sub-head-actions">' +
+              '<label class="toggle-inline-label">' +
+                '<input type="checkbox" class="s-enabled" ' + (isEnabled ? "checked" : "") + " /> Show" +
+              "</label>" +
+            "</div>" +
+          "</div>" +
+          '<input type="url" class="input-ctrl s-url" value="' + esc(saved.url) +
+            '" placeholder="' + esc(platform.placeholderUrl) +
+            '" aria-label="' + esc(platform.en) + ' link" />';
+
+        var urlInput = wrap.querySelector(".s-url");
+        var enabledCheckbox = wrap.querySelector(".s-enabled");
+        urlInput.addEventListener("input", function () {
+          if (urlInput.value.trim() && !wrap.dataset.touchedShow) {
+            enabledCheckbox.checked = true;
+          }
+          updateStats();
+          updateSocialSummary();
+        });
+        enabledCheckbox.addEventListener("change", function () {
+          wrap.dataset.touchedShow = "1";
+          updateSocialSummary();
+        });
+
+        listEl.appendChild(wrap);
+      });
+
+      applyEditorModeUI();
+      updateStats();
+      updateSocialSummary();
+    }
+
+    function addUpcomingRow(item, opts) {
+      if (!item) item = {};
+      var wrap = document.createElement("div");
+      wrap.className = "sub-editor-card upcoming-row-item";
+      var capEn = (item.caption && item.caption.en) || (item.details && item.details.en) || "";
+      var capBn = (item.caption && item.caption.bn) || (item.details && item.details.bn) || "";
+      wrap.innerHTML =
+        rowSummaryMarkup("Edit drama", "নাটক এডিট করুন") +
+        '<div class="item-editor">' +
+        '<div class="editor-grid-2">' +
+          '<div class="en-field">' +
+            '<label class="field-label">Drama Title (English)</label>' +
+            '<input type="text" class="input-ctrl u-title-en" value="' + esc(item.title && item.title.en) + '" placeholder="Drama Title (English)" />' +
+          "</div>" +
+          '<div class="bn-field">' +
+            '<label class="field-label">নাটকের নাম (বাংলা)</label>' +
+            '<input type="text" class="input-ctrl u-title-bn" value="' + esc(item.title && item.title.bn) + '" placeholder="নাটকের নাম (বাংলা)" />' +
+          "</div>" +
+          "<div>" +
+            '<label class="field-label">Launch Date</label>' +
+            '<input type="text" class="input-ctrl u-date" value="' + esc(item.launchDate) + '" placeholder="Launch Date" />' +
+          "</div>" +
+        "</div>" +
+        '<label class="field-label">Thumbnail Image Link (URL)</label>' +
+        '<input type="url" class="input-ctrl u-img-url" placeholder="https://example.com/drama.jpg" />' +
+        '<img class="mini-preview u-preview" style="display:none;" alt="Preview" />' +
+        '<div class="en-field">' +
+          '<label class="field-label">Drama Caption (English)</label>' +
+          '<textarea class="textarea-ctrl u-cap-en" placeholder="Write drama caption in English...">' + esc(capEn) + "</textarea>" +
+        "</div>" +
+        '<div class="bn-field">' +
+          '<label class="field-label">নাটকের ক্যাপশন (বাংলা)</label>' +
+          '<textarea class="textarea-ctrl u-cap-bn" placeholder="বাংলায় নাটকের ক্যাপশন লিখুন...">' + esc(capBn) + "</textarea>" +
+        "</div>" +
+        "</div>";
+      wrap.querySelector(".row-remove-btn").addEventListener("click", function () { askDeleteDrama(wrap); });
+      wrap.querySelector(".row-edit-btn").addEventListener("click", function () { openDramaPage(wrap, false); });
+      var thumbEl = wrap.querySelector(".item-thumb");
+      thumbEl.onerror = function () { thumbEl.style.display = "none"; };
+      [".u-title-en", ".u-title-bn", ".u-date", ".u-img-url", ".u-cap-en", ".u-cap-bn"].forEach(function (sel) {
+        wrap.querySelector(sel).addEventListener("input", function () { updateDramaSummary(wrap); });
+      });
+      bindImageUrlPreview(wrap.querySelector(".u-img-url"), wrap.querySelector(".u-preview"), item.image || "");
+      document.getElementById("edUpcomingList").appendChild(wrap);
+      applyEditorModeUI();
+      updateDramaSummary(wrap);
+      updateStats();
+      if (opts && opts.reveal) {
+        // Brand-new drama: open its own editor page right away.
+        // Cancel there removes it completely.
+        wrap.dataset.isNewItem = "1";
+        openDramaPage(wrap, true);
+      }
+      return wrap;
+    }
+
+    function addReleasedRow(item, opts) {
+      if (!item) item = {};
+      var wrap = document.createElement("div");
+      wrap.className = "sub-editor-card released-row-item";
+      var capEn = (item.caption && item.caption.en) || (item.details && item.details.en) || "";
+      var capBn = (item.caption && item.caption.bn) || (item.details && item.details.bn) || "";
+      wrap.innerHTML =
+        rowSummaryMarkup("Edit drama", "নাটক এডিট করুন") +
+        '<div class="item-editor">' +
+        '<div class="editor-grid-2">' +
+          '<div class="en-field">' +
+            '<label class="field-label">Drama Title (English)</label>' +
+            '<input type="text" class="input-ctrl r-title-en" value="' + esc(item.title && item.title.en) + '" placeholder="Drama Title (English)" />' +
+          "</div>" +
+          '<div class="bn-field">' +
+            '<label class="field-label">নাটকের নাম (বাংলা)</label>' +
+            '<input type="text" class="input-ctrl r-title-bn" value="' + esc(item.title && item.title.bn) + '" placeholder="নাটকের নাম (বাংলা)" />' +
+          "</div>" +
+          "<div>" +
+            '<label class="field-label">Drama Watch Link</label>' +
+            '<input type="url" class="input-ctrl r-url" value="' + esc(item.url) + '" placeholder="Drama Watch Link (https://...)" />' +
+          "</div>" +
+        "</div>" +
+        '<label class="field-label">Thumbnail Image Link (URL)</label>' +
+        '<input type="url" class="input-ctrl r-img-url" placeholder="https://example.com/drama.jpg" />' +
+        '<img class="mini-preview r-preview" style="display:none;" alt="Preview" />' +
+        '<div class="en-field">' +
+          '<label class="field-label">Drama Caption (English)</label>' +
+          '<textarea class="textarea-ctrl r-cap-en" placeholder="Write drama caption in English...">' + esc(capEn) + "</textarea>" +
+        "</div>" +
+        '<div class="bn-field">' +
+          '<label class="field-label">নাটকের ক্যাপশন (বাংলা)</label>' +
+          '<textarea class="textarea-ctrl r-cap-bn" placeholder="বাংলায় নাটকের ক্যাপশন লিখুন...">' + esc(capBn) + "</textarea>" +
+        "</div>" +
+        "</div>";
+      wrap.querySelector(".row-remove-btn").addEventListener("click", function () { askDeleteDrama(wrap); });
+      wrap.querySelector(".row-edit-btn").addEventListener("click", function () { openDramaPage(wrap, false); });
+      var thumbEl = wrap.querySelector(".item-thumb");
+      thumbEl.onerror = function () { thumbEl.style.display = "none"; };
+      [".r-title-en", ".r-title-bn", ".r-url", ".r-img-url", ".r-cap-en", ".r-cap-bn"].forEach(function (sel) {
+        wrap.querySelector(sel).addEventListener("input", function () { updateDramaSummary(wrap); });
+      });
+      bindImageUrlPreview(wrap.querySelector(".r-img-url"), wrap.querySelector(".r-preview"), item.image || "");
+      document.getElementById("edReleasedList").appendChild(wrap);
+      applyEditorModeUI();
+      updateDramaSummary(wrap);
+      updateStats();
+      if (opts && opts.reveal) {
+        // Brand-new drama: open its own editor page right away.
+        // Cancel there removes it completely.
+        wrap.dataset.isNewItem = "1";
+        openDramaPage(wrap, true);
+      }
+      return wrap;
+    }
+
+    // ----- Pencil edit pattern: collapsed summary, pencil opens editor -----
+    var PENCIL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>';
+
+    function rowSummaryMarkup(labelEn, labelBn) {
+      return '<div class="item-summary">' +
+        '<img class="item-thumb" style="display:none;" alt="" />' +
+        '<div class="item-summary-text">' +
+          '<div class="item-summary-title"></div>' +
+          '<div class="item-summary-meta"></div>' +
+          '<div class="item-summary-caption"></div>' +
+        "</div>" +
+        '<div class="summary-actions">' +
+          '<button type="button" class="pencil-btn row-edit-btn" aria-label="' + labelEn + " / " + labelBn + '" aria-expanded="false" title="' + labelEn + '">' + PENCIL_SVG + "</button>" +
+          '<button type="button" class="trash-btn row-remove-btn" aria-label="Remove drama / নাটক সরিয়ে ফেলুন" title="Remove drama">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2m3 0-1 13a1.5 1.5 0 0 1-1.5 1.4h-7A1.5 1.5 0 0 1 7 20L6 7"/></svg>' +
+          "</button>" +
+        "</div>" +
+      "</div>";
+    }
+
+    function pickLang(enVal, bnVal) {
+      enVal = (enVal || "").trim(); bnVal = (bnVal || "").trim();
+      return editorMode === "bn" ? (bnVal || enVal) : (enVal || bnVal);
+    }
+    function fieldVal(wrap, sel) {
+      var el = wrap.querySelector(sel);
+      return el ? el.value.trim() : "";
+    }
+
+    // True when every field of a post/drama editor is blank. Such an
+    // item is filtered out of the saved data, so after a successful
+    // Done its blank card is removed instead of lingering.
+    function isRowEmpty(wrap) {
+      if (!wrap) return true;
+      var root = editorPageState && wrap === editorPageState.wrap
+        ? document.getElementById("editorPageFields") : wrap;
+      var fields = root.querySelectorAll("input, textarea");
+      for (var i = 0; i < fields.length; i++) {
+        if (fields[i].value.trim()) return false;
+      }
+      return true;
+    }
+
+    function updateDramaSummary(wrap) {
+      if (!wrap) return;
+      var upcoming = wrap.classList.contains("upcoming-row-item");
+      var pre = upcoming ? ".u" : ".r";
+      var titleEl = wrap.querySelector(".item-summary-title");
+      var metaEl = wrap.querySelector(".item-summary-meta");
+      var capEl = wrap.querySelector(".item-summary-caption");
+      var thumbEl = wrap.querySelector(".item-thumb");
+      if (!titleEl) return;
+      var title = pickLang(fieldVal(wrap, pre + "-title-en"), fieldVal(wrap, pre + "-title-bn"));
+      titleEl.textContent = title || (editorMode === "bn" ? "(নাম নেই)" : "(No title)");
+      if (metaEl) {
+        if (upcoming) {
+          var date = fieldVal(wrap, ".u-date");
+          if (date) {
+            var isSoon = /coming\s*soon|কামিং\s*সুন/i.test(date);
+            metaEl.innerHTML = '<span class="summary-badge' + (isSoon ? " gold" : "") + '">' +
+              esc(isSoon ? date : ((editorMode === "bn" ? "লঞ্চ ডেট: " : "Launch Date: ") + date)) + "</span>";
+          } else {
+            metaEl.innerHTML = '<span class="summary-badge gold">' +
+              esc(editorMode === "bn" ? "কামিং সুন" : "Coming Soon") + "</span>";
+          }
+        } else {
+          var hasLink = Boolean(fieldVal(wrap, ".r-url"));
+          metaEl.innerHTML = '<span class="summary-badge">' +
+            esc(hasLink
+              ? (editorMode === "bn" ? "▶ ওয়াচ লিংক আছে" : "▶ Watch link added")
+              : (editorMode === "bn" ? "ওয়াচ লিংক নেই" : "No watch link")) + "</span>";
+        }
+      }
+      if (capEl) {
+        capEl.textContent = pickLang(fieldVal(wrap, pre + "-cap-en"), fieldVal(wrap, pre + "-cap-bn"));
+        capEl.style.display = capEl.textContent ? "" : "none";
+      }
+      if (thumbEl) {
+        var imgUrl = fieldVal(wrap, pre + "-img-url");
+        if (imgUrl && /^https?:\/\//i.test(imgUrl)) {
+          if (thumbEl.getAttribute("src") !== imgUrl) thumbEl.src = imgUrl;
+          thumbEl.style.display = "block";
+        } else {
+          thumbEl.removeAttribute("src");
+          thumbEl.style.display = "none";
+        }
+      }
+    }
+
+    function updateRowSummary(wrap) {
+      if (!wrap) return;
+      if (wrap.classList.contains("post-row-item")) updatePostSummary(wrap);
+      else updateDramaSummary(wrap);
+    }
+
+    // ----- Cancel support: snapshot on open, restore on Cancel -----
+    function snapshotEditorFields(root) {
+      if (!root) return;
+      var fields = Array.from(root.querySelectorAll("input, textarea, select"))
+        .map(function (el) {
+          return { el: el, value: el.value, checked: el.checked };
+        });
+      var socialRows = Array.from(root.querySelectorAll(".social-row-item"))
+        .map(function (row) {
+          return { row: row, touchedShow: row.dataset.touchedShow || "" };
+        });
+      editorSnapshots.set(root, { fields: fields, socialRows: socialRows });
+    }
+
+    function restoreEditorSnapshot(root) {
+      if (!root) return false;
+      var snap = editorSnapshots.get(root);
+      if (!snap) return false;
+      snap.fields.forEach(function (item) {
+        if (item.el.type === "checkbox" || item.el.type === "radio") {
+          item.el.checked = item.checked;
+        } else {
+          item.el.value = item.value;
+        }
+      });
+      snap.socialRows.forEach(function (item) {
+        if (item.touchedShow) item.row.dataset.touchedShow = item.touchedShow;
+        else delete item.row.dataset.touchedShow;
+      });
+      // Refresh image previews and summaries from the restored values.
+      // Input events are fired only on image fields, so restoring a
+      // social link can never switch its Show toggle back on by itself.
+      root.querySelectorAll(".u-img-url, .r-img-url, .p-img-url, #edAvatarUrl, #edCoverUrl")
+        .forEach(function (el) {
+          el.dispatchEvent(new Event("input", { bubbles: true }));
+        });
+      if (root.classList && root.classList.contains("sub-editor-card")) {
+        updateRowSummary(root);
+      }
+      updateProfileSummary();
+      updateSocialSummary();
+      updateStats();
+      return true;
+    }
+
+    // ----- One temporary success toast; old status boxes stay empty -----
+    function clearSaveStatuses() {
+      var el = document.getElementById("editorPageSaveStatus");
+      if (el) {
+        el.className = "status-text";
+        el.textContent = "";
+      }
+    }
+
+    function showSuccessToast() {
+      var toast = document.getElementById("saveToast");
+      var text = document.getElementById("saveToastText");
+      if (!toast || !text) return;
+      text.textContent = editorMode === "bn" ? "সফলভাবে সেভ হয়েছে" : "Success";
+      toast.classList.remove("is-error");
+      toast.classList.add("show");
+      if (saveToastTimer) window.clearTimeout(saveToastTimer);
+      saveToastTimer = window.setTimeout(function () {
+        toast.classList.remove("show");
+      }, 2800);
+    }
+
+    // A failed save is announced once, briefly, and the editor stays
+    // open so Done can be pressed again.
+    function showErrorToast(message) {
+      var toast = document.getElementById("saveToast");
+      var text = document.getElementById("saveToastText");
+      if (!toast || !text) return;
+      text.textContent = message;
+      toast.classList.add("is-error");
+      toast.classList.add("show");
+      if (saveToastTimer) window.clearTimeout(saveToastTimer);
+      saveToastTimer = window.setTimeout(function () {
+        toast.classList.remove("show");
+      }, 4500);
+    }
+
+    function hideSuccessToast() {
+      var toast = document.getElementById("saveToast");
+      if (toast) toast.classList.remove("show");
+      if (saveToastTimer) window.clearTimeout(saveToastTimer);
+      saveToastTimer = null;
+    }
+
+    function closeRowEditor(wrap) {
+      if (!wrap) return;
+      // Defensive only: editors open on their own screen now, never
+      // inside the card. Keeps the values in the form.
+      delete wrap.dataset.isNewItem;
+      editorSnapshots.delete(wrap);
+      wrap.classList.remove("is-editing");
+      var btn = wrap.querySelector(".row-edit-btn, .post-edit-btn");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+      updateRowSummary(wrap);
+    }
+
+    // ----- Editor page (profile, post, drama, social add & edit) -----
+    // The item's field block moves into the full-screen page while it
+    // is open and moves back into its collapsed card afterwards.
+    // The page itself has only Done and Cancel — Done saves at once,
+    // Cancel/Back discards and restores the old values (a brand-new
+    // item is removed entirely and nothing is saved).
+    var editorPageState = null;
+    var pendingDeleteWrap = null;
+
+    function closeCardEditor(cardId, btnId) {
+      var card = document.getElementById(cardId);
+      var btn = document.getElementById(btnId);
+      if (card) card.classList.remove("is-editing");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+
+    function openEditorPage(config) {
+      if (!config || !config.editor || editorPageState) return;
+      clearSaveStatuses();
+      // Only one editor is open at a time, and it is this page.
+      document.querySelectorAll(".sub-editor-card.is-editing").forEach(closeRowEditor);
+      closeCardEditor("profileCard", "profileEditBtn");
+      closeCardEditor("socialCard", "socialEditBtn");
+      var snapshotRoot = config.snapshotRoot || config.editor;
+      // Snapshot before editing so Cancel can bring the old values back.
+      snapshotEditorFields(snapshotRoot);
+      editorPageState = {
+        kind: config.kind,
+        wrap: config.wrap || null,
+        editor: config.editor,
+        snapshotRoot: snapshotRoot,
+        homeParent: config.editor.parentNode,
+        homeNext: config.editor.nextSibling,
+        isNew: Boolean(config.isNew),
+        editBtn: config.editBtn || null
+      };
+      document.getElementById("editorPageTitle").textContent = config.title;
+      document.getElementById("editorPageFields").appendChild(config.editor);
+      document.getElementById("editorPage").hidden = false;
+      document.getElementById("editorPageScroll").scrollTop = 0;
+      document.body.style.overflow = "hidden";
+      if (editorPageState.editBtn) {
+        editorPageState.editBtn.setAttribute("aria-expanded", "true");
+      }
+      document.getElementById("editorPageBackBtn").focus();
+    }
+
+    // keep=true runs only after Done has saved successfully: the card
+    // shows the saved values back on the dashboard.
+    function closeEditorPage(keep) {
+      var state = editorPageState;
+      if (!state) return;
+      editorPageState = null;
+      clearSaveStatuses();
+      // Put the field block back exactly where it came from.
+      if (state.homeParent) {
+        if (state.homeNext && state.homeNext.parentNode === state.homeParent) {
+          state.homeParent.insertBefore(state.editor, state.homeNext);
+        } else {
+          state.homeParent.appendChild(state.editor);
+        }
+      }
+      document.getElementById("editorPage").hidden = true;
+      document.body.style.overflow = "";
+      if (state.editBtn) state.editBtn.setAttribute("aria-expanded", "false");
+      if (keep) {
+        if (state.wrap) delete state.wrap.dataset.isNewItem;
+        editorSnapshots.delete(state.snapshotRoot);
+        if (state.wrap) updateRowSummary(state.wrap);
+        updateProfileSummary();
+        updateSocialSummary();
+        updateStats();
+        if (state.wrap) {
+          // Brief highlight so the updated card is easy to spot.
+          state.wrap.classList.add("is-new");
+          window.setTimeout(function () { state.wrap.classList.remove("is-new"); }, 1900);
+        }
+        if (state.editBtn) state.editBtn.focus();
+      } else if (state.isNew && state.wrap) {
+        state.wrap.remove();
+        editorSnapshots.delete(state.snapshotRoot);
+        updateStats();
+      } else {
+        restoreEditorSnapshot(state.snapshotRoot);
+        editorSnapshots.delete(state.snapshotRoot);
+        if (state.wrap) updateRowSummary(state.wrap);
+        updateStats();
+        if (state.editBtn) state.editBtn.focus();
+      }
+    }
+
+    function openDramaPage(wrap, isNew) {
+      if (!wrap) return;
+      var upcoming = wrap.classList.contains("upcoming-row-item");
+      var bn = editorMode === "bn";
+      openEditorPage({
+        kind: "drama",
+        wrap: wrap,
+        isNew: isNew,
+        editor: wrap.querySelector(".item-editor"),
+        snapshotRoot: wrap,
+        editBtn: wrap.querySelector(".row-edit-btn"),
+        title: bn
+          ? (isNew
+              ? (upcoming ? "আপকামিং নাটক যোগ করুন" : "রিলিজ হওয়া নাটক যোগ করুন")
+              : (upcoming ? "আপকামিং নাটক এডিট করুন" : "রিলিজ হওয়া নাটক এডিট করুন"))
+          : (isNew
+              ? (upcoming ? "Add Upcoming Drama" : "Add Released Drama")
+              : (upcoming ? "Edit Upcoming Drama" : "Edit Released Drama"))
+      });
+    }
+
+    function openPostPage(wrap, isNew) {
+      if (!wrap) return;
+      var bn = editorMode === "bn";
+      openEditorPage({
+        kind: "post",
+        wrap: wrap,
+        isNew: isNew,
+        editor: wrap.querySelector(".post-editor"),
+        snapshotRoot: wrap,
+        editBtn: wrap.querySelector(".post-edit-btn"),
+        title: bn
+          ? (isNew ? "পোস্ট যোগ করুন" : "পোস্ট এডিট করুন")
+          : (isNew ? "Add Post" : "Edit Post")
+      });
+    }
+
+    function openProfilePage() {
+      openEditorPage({
+        kind: "profile",
+        editor: document.getElementById("profileEditor"),
+        editBtn: document.getElementById("profileEditBtn"),
+        title: editorMode === "bn" ? "প্রোফাইল এডিট করুন" : "Edit Profile"
+      });
+    }
+
+    function openSocialPage() {
+      openEditorPage({
+        kind: "social",
+        editor: document.getElementById("socialEditor"),
+        editBtn: document.getElementById("socialEditBtn"),
+        title: editorMode === "bn" ? "সোশ্যাল লিংক এডিট করুন" : "Edit Social Links"
+      });
+    }
+
+    document.getElementById("editorPageDoneBtn").addEventListener("click", function () {
+      var state = editorPageState;
+      if (!state) return;
+      // Done saves straight away. The page stays open until the save
+      // succeeds; cancelling the confirmation password or a failed
+      // save leaves the editor exactly as it was.
+      requestSave({
+        statusEl: document.getElementById("editorPageSaveStatus"),
+        triggerBtn: document.getElementById("editorPageDoneBtn"),
+        disableBtns: [
+          document.getElementById("editorPageCancelBtn"),
+          document.getElementById("editorPageBackBtn")
+        ],
+        onSuccess: function () {
+          closeEditorPage(true);
+          // An item saved with every field empty is not published;
+          // its card goes away instead of lingering blank.
+          if (state.wrap && isRowEmpty(state.wrap)) {
+            state.wrap.remove();
+            updateStats();
+          }
+        }
+      });
+    });
+    document.getElementById("editorPageCancelBtn").addEventListener("click", function () {
+      closeEditorPage(false);
+    });
+    // Back leaves the page without keeping changes, same as Cancel.
+    document.getElementById("editorPageBackBtn").addEventListener("click", function () {
+      closeEditorPage(false);
+    });
+
+    // ----- Remove an item (with confirmation), saved right away -----
+    // There is no separate save button, so a confirmed removal is
+    // written to Firestore immediately — through the confirmation
+    // password popup first, when one is set. If that popup is
+    // cancelled or the save fails, the item is put back untouched.
+    function askDeleteItem(wrap, kind, name) {
+      if (!wrap || saveInProgress) return;
+      clearSaveStatuses();
+      pendingDeleteWrap = wrap;
+      var titleEl = document.getElementById("deleteDramaTitle");
+      titleEl.innerHTML = kind === "post"
+        ? '<span class="en-field">Remove this post?</span><span class="bn-field">এই পোস্টটি সরিয়ে ফেলবেন?</span>'
+        : '<span class="en-field">Remove this drama?</span><span class="bn-field">এই নাটকটি সরিয়ে ফেলবেন?</span>';
+      document.getElementById("deleteDramaName").textContent = name || "";
+      document.getElementById("deleteDramaModal").classList.add("open");
+      document.getElementById("cancelDeleteDramaBtn").focus();
+    }
+
+    function askDeleteDrama(wrap) {
+      if (!wrap) return;
+      var titleEl = wrap.querySelector(".item-summary-title");
+      askDeleteItem(wrap, "drama", titleEl ? titleEl.textContent.trim() : "");
+    }
+
+    function askDeletePost(wrap) {
+      if (!wrap) return;
+      var capEl = wrap.querySelector(".post-summary-caption");
+      askDeleteItem(wrap, "post", capEl ? capEl.textContent.trim() : "");
+    }
+
+    function closeDeleteDramaModal() {
+      pendingDeleteWrap = null;
+      document.getElementById("deleteDramaModal").classList.remove("open");
+    }
+
+    document.getElementById("cancelDeleteDramaBtn").addEventListener("click", closeDeleteDramaModal);
+    document.getElementById("confirmDeleteDramaBtn").addEventListener("click", function () {
+      var wrap = pendingDeleteWrap;
+      closeDeleteDramaModal();
+      if (!wrap) return;
+      var parent = wrap.parentNode;
+      var nextSibling = wrap.nextSibling;
+      wrap.remove();
+      updateStats();
+      function restoreRemovedItem() {
+        if (parent && !wrap.parentNode) {
+          parent.insertBefore(wrap, nextSibling);
+        }
+        updateRowSummary(wrap);
+        updateStats();
+      }
+      requestSave({
+        onSuccess: function () { updateStats(); },
+        onAbort: restoreRemovedItem,
+        onFailure: restoreRemovedItem
+      });
+    });
+    document.getElementById("deleteDramaModal").addEventListener("click", function (e) {
+      if (e.target === e.currentTarget) closeDeleteDramaModal();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      // The confirmation-password popup sits above everything; its own
+      // Escape handler deals with it, so nothing underneath may close.
+      if (document.getElementById("confirmSaveModal").classList.contains("open")) return;
+      if (document.getElementById("deleteDramaModal").classList.contains("open")) {
+        closeDeleteDramaModal();
+      } else if (editorPageState && !saveInProgress) {
+        closeEditorPage(false);
+      }
+    });
+
+    function updateProfileSummary() {
+      var box = document.getElementById("profileSummaryContent");
+      if (!box) return;
+      var bn = editorMode === "bn";
+      function v(id) { var e = document.getElementById(id); return e ? e.value.trim() : ""; }
+      function shown(id) { var e = document.getElementById(id); return !e || e.checked; }
+      var name = pickLang(v("edNameEn"), v("edNameBn")) || (bn ? "প্রোফাইল" : "Profile");
+      var role = shown("edShowRole") ? pickLang(v("edRoleEn"), v("edRoleBn")) : "";
+      var bio = shown("edShowBio") ? pickLang(v("edBioEn"), v("edBioBn")) : "";
+      var avatar = v("edAvatarUrl");
+      var cover = v("edCoverUrl");
+      // Only plain http(s) URLs with no quotes/brackets may enter the
+      // summary markup (especially the CSS background-image context).
+      function safeImgUrl(u) { return /^https?:\/\/[^\s'"()<>\\]+$/i.test(u) ? u : ""; }
+      avatar = safeImgUrl(avatar);
+      cover = safeImgUrl(cover);
+      var details = [
+        [bn ? "বর্তমান ঠিকানা" : "Current Address", pickLang(v("edAddressEn"), v("edAddressBn")), "edShowAddress"],
+        [bn ? "নিজ জেলা / বাড়ি" : "Hometown", pickLang(v("edHometownEn"), v("edHometownBn")), "edShowHometown"],
+        [bn ? "শিক্ষা" : "Education", pickLang(v("edEducationEn"), v("edEducationBn")), "edShowEducation"],
+        [bn ? "সম্পর্ক" : "Relationship", pickLang(v("edRelationshipEn"), v("edRelationshipBn")), "edShowRelationship"],
+        [bn ? "ব্লাড গ্রুপ" : "Blood Group", pickLang(v("edBloodGroupEn"), v("edBloodGroupBn")), "edShowBloodGroup"],
+        [bn ? "হাইট" : "Height", pickLang(v("edHeightEn"), v("edHeightBn")), "edShowHeight"],
+        [bn ? "জন্মতারিখ" : "Date of Birth", v("edDob"), "edShowDob"],
+        [bn ? "ফোন" : "Phone", v("edPhone"), "edShowPhone"],
+        [bn ? "ইমেইল" : "Email", v("edEmail"), "edShowEmail"],
+        [bn ? "অতিরিক্ত তথ্য" : "More Details", pickLang(v("edExtraEn"), v("edExtraBn")), "edShowExtraInfo"]
+      ].filter(function (d) { return d[1] && shown(d[2]); });
+
+      var html = "";
+      html += '<div class="profile-cover"' +
+        (cover
+          ? ' style="background-image:url(\'' + esc(cover) + '\')"'
+          : "") + "></div>";
+      html += '<div class="profile-summary-main">';
+      if (avatar) {
+        html += '<img class="profile-summary-avatar" src="' + esc(avatar) + '" alt="' + esc(name) + '" onerror="this.style.display=\'none\'" />';
+      } else {
+        html += '<div class="profile-summary-initials" aria-hidden="true">' + esc(buildInitials(name)) + "</div>";
+      }
+      html += '<div><div class="profile-summary-name">' + esc(name) + "</div>";
+      if (role) html += '<div class="profile-summary-role">' + esc(role) + "</div>";
+      html += "</div></div>";
+      if (bio) html += '<p class="profile-summary-bio">' + esc(bio) + "</p>";
+      if (details.length) {
+        html += '<div class="profile-detail-list">' + details.map(function (d) {
+          return '<div class="profile-detail-row"><span class="profile-detail-key">' +
+            esc(d[0]) + ":</span> " + esc(d[1]) + "</div>";
+        }).join("") + "</div>";
+      } else if (!bio && !role) {
+        html += '<div class="summary-empty">' +
+          esc(bn ? "এখনো কোনো তথ্য দেওয়া হয়নি। পেন্সিলে ট্যাপ করে যোগ করুন।"
+                 : "No details yet. Tap the pencil to add them.") + "</div>";
+      }
+      box.innerHTML = html;
+    }
+
+    function updateSocialSummary() {
+      var box = document.getElementById("socialSummaryContent");
+      if (!box) return;
+      var bn = editorMode === "bn";
+      var chips = [];
+      document.querySelectorAll(".social-row-item").forEach(function (row) {
+        var url = fieldVal(row, ".s-url");
+        var enabledEl = row.querySelector(".s-enabled");
+        if (!url || (enabledEl && !enabledEl.checked)) return;
+        var label = bn ? (row.dataset.defaultBn || row.dataset.defaultEn)
+                       : (row.dataset.defaultEn || row.dataset.defaultBn);
+        chips.push('<span class="social-chip">' +
+          '<span class="platform-badge" style="background:' + esc(row.dataset.defaultColor) + '">' +
+            esc(row.dataset.defaultIcon) + "</span>" +
+          "<span>" + esc(label) + "</span>" +
+          '<span class="social-chip-url">' + esc(url) + "</span></span>");
+      });
+      box.innerHTML = chips.length
+        ? '<div class="social-chip-wrap">' + chips.join("") + "</div>"
+        : '<div class="summary-empty">' +
+            esc(bn ? "এখনো কোনো সোশ্যাল লিংক চালু নেই। পেন্সিলে ট্যাপ করে যোগ করুন।"
+                   : "No social links turned on yet. Tap the pencil to add them.") + "</div>";
+    }
+
+    // ----- Post cards: collapsed by default, pencil opens its screen -----
+    function updatePostSummary(wrap) {
+      if (!wrap) return;
+      var capEnEl = wrap.querySelector(".p-cap-en");
+      var capBnEl = wrap.querySelector(".p-cap-bn");
+      var imgUrlEl = wrap.querySelector(".p-img-url");
+      var captionEl = wrap.querySelector(".post-summary-caption");
+      var dateEl = wrap.querySelector(".post-summary-date");
+      var thumbEl = wrap.querySelector(".post-thumb");
+      if (!captionEl || !dateEl) return;
+      var capEn = capEnEl ? capEnEl.value.trim() : "";
+      var capBn = capBnEl ? capBnEl.value.trim() : "";
+      var caption = editorMode === "bn" ? (capBn || capEn) : (capEn || capBn);
+      captionEl.textContent = caption ||
+        (editorMode === "bn" ? "(ক্যাপশন নেই)" : "(No caption)");
+      dateEl.textContent = formatDateForLang(wrap.dataset.createdAt || new Date(), editorMode);
+      if (thumbEl) {
+        var imgUrl = imgUrlEl ? imgUrlEl.value.trim() : "";
+        if (imgUrl && /^https?:\/\//i.test(imgUrl)) {
+          if (thumbEl.getAttribute("src") !== imgUrl) thumbEl.src = imgUrl;
+          thumbEl.style.display = "block";
+        } else {
+          thumbEl.removeAttribute("src");
+          thumbEl.style.display = "none";
+        }
+      }
+    }
+
+    function addPostRow(item, opts) {
+      if (!item) item = {};
+      var wrap = document.createElement("div");
+      wrap.className = "sub-editor-card post-row-item";
+      var capEn = (item.caption && item.caption.en) || (item.text && item.text.en) || "";
+      var capBn = (item.caption && item.caption.bn) || (item.text && item.text.bn) || "";
+      var linkUrl = item.linkUrl || item.url || "";
+      var createdAtIso = item.createdAt || new Date().toISOString();
+
+      wrap.innerHTML =
+        '<div class="post-summary">' +
+          '<img class="post-thumb" style="display:none;" alt="" />' +
+          '<div class="post-summary-text">' +
+            '<div class="post-summary-caption"></div>' +
+            '<div class="post-summary-date"></div>' +
+          "</div>" +
+          '<div class="summary-actions">' +
+            '<button type="button" class="post-edit-btn" aria-label="Edit post / পোস্ট এডিট করুন" aria-expanded="false" title="Edit post">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>' +
+            "</button>" +
+            '<button type="button" class="trash-btn remove-row-btn" aria-label="Remove post / পোস্ট সরিয়ে ফেলুন" title="Remove post">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2m3 0-1 13a1.5 1.5 0 0 1-1.5 1.4h-7A1.5 1.5 0 0 1 7 20L6 7"/></svg>' +
+            "</button>" +
+          "</div>" +
+        "</div>" +
+        '<div class="post-editor">' +
+        '<label class="field-label">Photo Link (URL)</label>' +
+        '<input type="url" class="input-ctrl p-img-url" placeholder="Photo Link (https://example.com/photo.jpg)" />' +
+        '<img class="mini-preview p-preview" style="display:none;" alt="Preview" />' +
+        '<div class="en-field">' +
+          '<label class="field-label">Caption (English)</label>' +
+          '<textarea class="textarea-ctrl p-cap-en" placeholder="Write caption in English...">' + esc(capEn) + "</textarea>" +
+        "</div>" +
+        '<div class="bn-field">' +
+          '<label class="field-label">ক্যাপশন (বাংলা)</label>' +
+          '<textarea class="textarea-ctrl p-cap-bn" placeholder="বাংলায় ক্যাপশন লিখুন...">' + esc(capBn) + "</textarea>" +
+        "</div>" +
+        '<div class="editor-grid-2">' +
+          "<div>" +
+            '<label class="field-label">Button Link (Optional)</label>' +
+            '<input type="url" class="input-ctrl p-link-url" value="' + esc(linkUrl) + '" placeholder="Button Link (Optional - blank = no button)" />' +
+          "</div>" +
+          '<div class="en-field">' +
+            '<label class="field-label">Button Text (English)</label>' +
+            '<input type="text" class="input-ctrl p-btn-en" value="' + esc((item.linkLabel && item.linkLabel.en) || (item.buttonText && item.buttonText.en)) + '" placeholder="Button Text (English)" />' +
+          "</div>" +
+          '<div class="bn-field">' +
+            '<label class="field-label">বাটনের লেখা (বাংলা)</label>' +
+            '<input type="text" class="input-ctrl p-btn-bn" value="' + esc((item.linkLabel && item.linkLabel.bn) || (item.buttonText && item.buttonText.bn)) + '" placeholder="বাটনের লেখা (বাংলা)" />' +
+          "</div>" +
+        "</div>" +
+        "</div>";
+
+      wrap.dataset.id = item.id || ("post_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6));
+      wrap.dataset.createdAt = createdAtIso;
+      wrap.querySelector(".remove-row-btn").addEventListener("click", function () {
+        // Same rule as drama removal: confirm first, then the removal
+        // is saved immediately (confirmation password included).
+        askDeletePost(wrap);
+      });
+      wrap.querySelector(".post-edit-btn").addEventListener("click", function () {
+        openPostPage(wrap, false);
+      });
+      var thumbEl = wrap.querySelector(".post-thumb");
+      thumbEl.onerror = function () { thumbEl.style.display = "none"; };
+      [".p-cap-en", ".p-cap-bn", ".p-img-url"].forEach(function (sel) {
+        wrap.querySelector(sel).addEventListener("input", function () {
+          updatePostSummary(wrap);
+        });
+      });
+      bindImageUrlPreview(wrap.querySelector(".p-img-url"), wrap.querySelector(".p-preview"), item.image || "");
+      document.getElementById("edPostsList").appendChild(wrap);
+      applyEditorModeUI();
+      updatePostSummary(wrap);
+      updateStats();
+      // A brand-new post opens its own screen right away so it can be
+      // written immediately; existing posts stay collapsed behind the
+      // pencil. Cancel on that screen removes the new post entirely.
+      if (opts && opts.reveal) {
+        wrap.dataset.isNewItem = "1";
+        openPostPage(wrap, true);
+      }
+      return wrap;
+    }
+
+    function populateEditor(data) {
+      var p = data.profile || {};
+      refreshBadges();
+      document.getElementById("edNewPassword").value = "";
+      document.getElementById("edConfirmNewPassword").value = "";
+      document.getElementById("securityStatus").textContent = "";
+      document.getElementById("edCurrentConfirmPassword").value = "";
+      document.getElementById("edNewConfirmPassword").value = "";
+      document.getElementById("edRepeatConfirmPassword").value = "";
+      document.getElementById("confirmSecurityStatus").textContent = "";
+      updateConfirmPasswordUI();
+
+      document.getElementById("edNameEn").value = (p.name && p.name.en) || "";
+      document.getElementById("edNameBn").value = (p.name && p.name.bn) || "";
+      document.getElementById("edBioEn").value = (p.bio && p.bio.en) || "";
+      document.getElementById("edBioBn").value = (p.bio && p.bio.bn) || "";
+      document.getElementById("edShowBio").checked = p.showBio !== false;
+
+      document.getElementById("edRoleEn").value = (p.role && p.role.en) || "";
+      document.getElementById("edRoleBn").value = (p.role && p.role.bn) || "";
+      document.getElementById("edShowRole").checked = p.showRole !== false;
+
+      document.getElementById("edAddressEn").value = (p.address && p.address.en) || "";
+      document.getElementById("edAddressBn").value = (p.address && p.address.bn) || "";
+      document.getElementById("edShowAddress").checked = p.showAddress !== false;
+
+      document.getElementById("edHometownEn").value = (p.hometown && p.hometown.en) || "";
+      document.getElementById("edHometownBn").value = (p.hometown && p.hometown.bn) || "";
+      document.getElementById("edShowHometown").checked = p.showHometown !== false;
+
+      document.getElementById("edEducationEn").value = (p.education && p.education.en) || "";
+      document.getElementById("edEducationBn").value = (p.education && p.education.bn) || "";
+      document.getElementById("edShowEducation").checked = p.showEducation !== false;
+
+      document.getElementById("edRelationshipEn").value = (p.relationship && p.relationship.en) || "";
+      document.getElementById("edRelationshipBn").value = (p.relationship && p.relationship.bn) || "";
+      document.getElementById("edShowRelationship").checked = p.showRelationship !== false;
+
+      document.getElementById("edBloodGroupEn").value = (p.bloodGroup && p.bloodGroup.en) || "";
+      document.getElementById("edBloodGroupBn").value = (p.bloodGroup && p.bloodGroup.bn) || "";
+      document.getElementById("edShowBloodGroup").checked = p.showBloodGroup !== false;
+
+      document.getElementById("edHeightEn").value = (p.height && p.height.en) || "";
+      document.getElementById("edHeightBn").value = (p.height && p.height.bn) || "";
+      document.getElementById("edShowHeight").checked = p.showHeight !== false;
+
+      document.getElementById("edDob").value = p.dob || "";
+      document.getElementById("edShowDob").checked = p.showDob !== false;
+
+      document.getElementById("edPhone").value = p.phone || "";
+      document.getElementById("edShowPhone").checked = Boolean(p.showPhone);
+
+      document.getElementById("edEmail").value = p.email || "";
+      document.getElementById("edShowEmail").checked = p.showEmail !== false;
+
+      document.getElementById("edExtraEn").value = (p.extraInfo && p.extraInfo.en) || "";
+      document.getElementById("edExtraBn").value = (p.extraInfo && p.extraInfo.bn) || "";
+      document.getElementById("edShowExtraInfo").checked = p.showExtraInfo !== false;
+
+      bindImageUrlPreview(
+        document.getElementById("edAvatarUrl"),
+        document.getElementById("edAvatarPreview"),
+        p.avatarUrl || ""
+      );
+
+      bindImageUrlPreview(
+        document.getElementById("edCoverUrl"),
+        document.getElementById("edCoverPreview"),
+        p.coverUrl || ""
+      );
+
+      ["edUpcomingList", "edReleasedList", "edPostsList"].forEach(function (id) {
+        document.getElementById(id).innerHTML = "";
+      });
+
+      renderAllSocialButtons(data.socials || []);
+      (data.upcomingDramas || []).forEach(function (item) { addUpcomingRow(item); });
+      (data.releasedDramas || []).forEach(function (item) { addReleasedRow(item); });
+      (data.posts || []).forEach(function (item) { addPostRow(item); });
+      applyEditorModeUI();
+      updateStats();
+      updateProfileSummary();
+      updateSocialSummary();
+      closeCardEditor("profileCard", "profileEditBtn");
+      closeCardEditor("socialCard", "socialEditBtn");
+    }
+
+    // Upcoming / Released switcher: only the selected category's
+    // list is shown. Both lists remain in the DOM, so saving still
+    // collects the hidden category too.
+    var activeDramaCategory = "upcoming";
+    function setDramaCategory(category) {
+      activeDramaCategory = category === "released" ? "released" : "upcoming";
+      document.getElementById("atab-dramas").dataset.dramaCategory = activeDramaCategory;
+      document.querySelectorAll("[data-drama-category-btn]").forEach(function (btn) {
+        var isActive = btn.dataset.dramaCategoryBtn === activeDramaCategory;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+    }
+    document.querySelectorAll("[data-drama-category-btn]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setDramaCategory(btn.dataset.dramaCategoryBtn);
+      });
+    });
+    setDramaCategory("upcoming");
+
+    // One Add button: it adds to whichever category is selected.
+    function handleAddDrama() {
+      clearSaveStatuses();
+      if (activeDramaCategory === "released") {
+        addReleasedRow({}, { reveal: true });
+      } else {
+        addUpcomingRow({}, { reveal: true });
+      }
+    }
+    function handleAddPost() {
+      clearSaveStatuses();
+      var now = new Date();
+      addPostRow({
+        id: "post_" + Date.now(),
+        createdAt: now.toISOString(),
+        date: formatDateForLang(now, editorMode)
+      }, { reveal: true });
+    }
+    document.getElementById("addDramaItemBtn").addEventListener("click", handleAddDrama);
+    document.getElementById("addPostItemTopBtn").addEventListener("click", handleAddPost);
+
+    function loadCachedDataIntoState() {
+      var cachedRaw = lsGet(CACHE_KEY);
+      if (cachedRaw) {
+        try {
+          var cached = JSON.parse(cachedRaw);
+          if (cached.payload) {
+            profileData = normalizePayload(cached.payload);
+            return true;
+          }
+        } catch (e) {}
+      }
+      return false;
+    }
+
+    function syncFromFirestore(force) {
+      if (remoteHashChecked && !force) return Promise.resolve();
+      loadCachedDataIntoState();
+      return getDoc(PROFILE_DOC_REF).then(function (snap) {
+        if (snap.exists) {
+          profileData = normalizePayload(snap.data());
+          if (profileData.adminPasswordHash) {
+            lsSet(ADMIN_PASS_STORAGE, profileData.adminPasswordHash);
+          }
+          if (profileData.confirmPasswordHash) {
+            lsSet(CONFIRM_PASS_STORAGE, profileData.confirmPasswordHash);
+          }
+          lsSet(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: profileData }));
+        }
+        remoteHashChecked = true;
+      }).catch(function (err) {
+        console.warn("Firestore sync unavailable:", err && err.message);
+      });
+    }
+
+    function openPanelAfterAuth() {
+      var timeoutFallback = new Promise(function (resolve) { setTimeout(resolve, 4000); });
+      return Promise.race([syncFromFirestore(false), timeoutFallback]).then(function () {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("editorApp").style.display = "block";
+        populateEditor(profileData);
+      });
+    }
+
+    function handleLogin() {
+      var errEl = document.getElementById("loginError");
+      var pass = document.getElementById("passwordInput").value;
+      errEl.textContent = "";
+
+      if (!pass || pass.length < 4) {
+        errEl.textContent = "Password must be at least 4 characters.";
+        return;
+      }
+
+      setLoginLoading(true, "Verifying...");
+      Promise.race([
+        syncFromFirestore(true),
+        new Promise(function (resolve) { setTimeout(resolve, 3500); })
+      ]).then(function () {
+        var storedHash = getActivePasswordHash();
+        if (!storedHash) {
+          var confirmPass = document.getElementById("confirmPasswordInput").value;
+          if (pass !== confirmPass) {
+            errEl.textContent = "Passwords do not match.";
+            return null;
+          }
+          var newHash = hashPassword(pass);
+          profileData.adminPasswordHash = newHash;
+          lsSet(ADMIN_PASS_STORAGE, newHash);
+          return setDoc(PROFILE_DOC_REF, { adminPasswordHash: newHash }, { merge: true });
+        }
+        if (hashPassword(pass) !== storedHash) {
+          errEl.textContent = "Incorrect password.";
+          return null;
+        }
+        return null;
+      }).then(function () {
+        if (errEl.textContent) return null;
+        ssSet(AUTH_SESSION_KEY, "true");
+        return openPanelAfterAuth();
+      }).catch(function (err) {
+        console.error(err);
+        errEl.textContent = "Could not verify password with Firestore. Check connection or rules.";
+      }).then(function () {
+        setLoginLoading(false);
+      });
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", handleLogin);
+    ["passwordInput", "confirmPasswordInput"].forEach(function (id) {
+      document.getElementById(id).addEventListener("keydown", function (e) {
+        if (e.key === "Enter") handleLogin();
+      });
+    });
+
+    document.getElementById("saveSecurityBtn").addEventListener("click", function () {
+      var statusEl = document.getElementById("securityStatus");
+      var newPass = document.getElementById("edNewPassword").value;
+      var confirmPass = document.getElementById("edConfirmNewPassword").value;
+      statusEl.className = "status-text";
+      statusEl.textContent = "";
+
+      if (!newPass || newPass.length < 4) {
+        statusEl.className = "error-text";
+        statusEl.textContent = "Password must be at least 4 characters.";
+        return;
+      }
+      if (newPass !== confirmPass) {
+        statusEl.className = "error-text";
+        statusEl.textContent = "Passwords do not match.";
+        return;
+      }
+
+      var newHash = hashPassword(newPass);
+      profileData.adminPasswordHash = newHash;
+      lsSet(ADMIN_PASS_STORAGE, newHash);
+
+      setDoc(PROFILE_DOC_REF, { adminPasswordHash: newHash }, { merge: true }).then(function () {
+        document.getElementById("edNewPassword").value = "";
+        document.getElementById("edConfirmNewPassword").value = "";
+        statusEl.className = "status-text";
+        statusEl.textContent = "";
+        showSuccessToast();
+      }).catch(function (err) {
+        console.error(err);
+        statusEl.className = "error-text";
+        statusEl.textContent = "Saved locally, but Firestore sync failed.";
+      });
+    });
+
+    document.getElementById("saveConfirmPasswordBtn").addEventListener("click", function () {
+      var statusEl = document.getElementById("confirmSecurityStatus");
+      var currentPass = document.getElementById("edCurrentConfirmPassword").value;
+      var newPass = document.getElementById("edNewConfirmPassword").value;
+      var repeatPass = document.getElementById("edRepeatConfirmPassword").value;
+      var bn = editorMode === "bn";
+      statusEl.className = "status-text";
+      statusEl.textContent = "";
+
+      // Changing an existing confirmation password needs the current one.
+      if (isConfirmPasswordSetup() && hashPassword(currentPass) !== getConfirmPasswordHash()) {
+        statusEl.className = "error-text";
+        statusEl.textContent = bn
+          ? "বর্তমান কনফার্মেশন পাসওয়ার্ড ভুল।"
+          : "Current confirmation password is incorrect.";
+        return;
+      }
+      if (!newPass || newPass.length < 4) {
+        statusEl.className = "error-text";
+        statusEl.textContent = bn
+          ? "কনফার্মেশন পাসওয়ার্ড সর্বনিম্ন ৪ অক্ষরের হতে হবে।"
+          : "Confirmation password must be at least 4 characters.";
+        return;
+      }
+      if (newPass !== repeatPass) {
+        statusEl.className = "error-text";
+        statusEl.textContent = bn
+          ? "দুটি কনফার্মেশন পাসওয়ার্ড মিলছে না।"
+          : "Confirmation passwords do not match.";
+        return;
+      }
+
+      var newHash = hashPassword(newPass);
+      profileData.confirmPasswordHash = newHash;
+      lsSet(CONFIRM_PASS_STORAGE, newHash);
+      persistConfirmHashToCache(newHash);
+      updateConfirmPasswordUI();
+
+      setDoc(PROFILE_DOC_REF, { confirmPasswordHash: newHash }, { merge: true }).then(function () {
+        document.getElementById("edCurrentConfirmPassword").value = "";
+        document.getElementById("edNewConfirmPassword").value = "";
+        document.getElementById("edRepeatConfirmPassword").value = "";
+        statusEl.className = "status-text";
+        statusEl.textContent = "";
+        showSuccessToast();
+        updateConfirmPasswordUI();
+      }).catch(function (err) {
+        console.error(err);
+        statusEl.className = "error-text";
+        statusEl.textContent = bn
+          ? "এই ডিভাইসে সেভ হয়েছে, কিন্তু ডেটাবেসে সিঙ্ক হয়নি।"
+          : "Saved on this device, but Firestore sync failed.";
+      });
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", function () {
+      cancelConfirmSave();
+      ssRemove(AUTH_SESSION_KEY);
+      document.getElementById("editorApp").style.display = "none";
+      document.getElementById("loginBox").style.display = "block";
+      setupLoginView();
+    });
+
+    // ----- Done saves: there is no separate save button anywhere -----
+    // Pressing Done on any editor screen (profile, post, drama, social)
+    // — or confirming a removal — writes the whole document to
+    // Firestore right away. If a confirmation password is set, its
+    // popup comes first and nothing saves until it is entered
+    // correctly. The editor closes only after a successful save; on
+    // failure or a cancelled popup it stays open with the typed
+    // values intact, so Done can simply be pressed again.
+    function collectNextData() {
+      var nowIso = new Date().toISOString();
+      var nextData = {
+        adminPasswordHash: getActivePasswordHash(),
+        confirmPasswordHash: getConfirmPasswordHash(),
+        profile: {
+          name: { en: document.getElementById("edNameEn").value.trim(), bn: document.getElementById("edNameBn").value.trim() },
+          bio: { en: document.getElementById("edBioEn").value.trim(), bn: document.getElementById("edBioBn").value.trim() },
+          showBio: document.getElementById("edShowBio").checked,
+          role: { en: document.getElementById("edRoleEn").value.trim(), bn: document.getElementById("edRoleBn").value.trim() },
+          showRole: document.getElementById("edShowRole").checked,
+          address: { en: document.getElementById("edAddressEn").value.trim(), bn: document.getElementById("edAddressBn").value.trim() },
+          showAddress: document.getElementById("edShowAddress").checked,
+          hometown: { en: document.getElementById("edHometownEn").value.trim(), bn: document.getElementById("edHometownBn").value.trim() },
+          showHometown: document.getElementById("edShowHometown").checked,
+          education: { en: document.getElementById("edEducationEn").value.trim(), bn: document.getElementById("edEducationBn").value.trim() },
+          showEducation: document.getElementById("edShowEducation").checked,
+          relationship: { en: document.getElementById("edRelationshipEn").value.trim(), bn: document.getElementById("edRelationshipBn").value.trim() },
+          showRelationship: document.getElementById("edShowRelationship").checked,
+          bloodGroup: { en: document.getElementById("edBloodGroupEn").value.trim(), bn: document.getElementById("edBloodGroupBn").value.trim() },
+          showBloodGroup: document.getElementById("edShowBloodGroup").checked,
+          height: { en: document.getElementById("edHeightEn").value.trim(), bn: document.getElementById("edHeightBn").value.trim() },
+          showHeight: document.getElementById("edShowHeight").checked,
+          dob: document.getElementById("edDob").value.trim(),
+          showDob: document.getElementById("edShowDob").checked,
+          phone: document.getElementById("edPhone").value.trim(),
+          showPhone: document.getElementById("edShowPhone").checked,
+          email: document.getElementById("edEmail").value.trim(),
+          showEmail: document.getElementById("edShowEmail").checked,
+          extraInfo: { en: document.getElementById("edExtraEn").value.trim(), bn: document.getElementById("edExtraBn").value.trim() },
+          showExtraInfo: document.getElementById("edShowExtraInfo").checked,
+          avatarUrl: document.getElementById("edAvatarUrl").value.trim(),
+          coverUrl: document.getElementById("edCoverUrl").value.trim()
+        },
+        socials: Array.from(document.querySelectorAll(".social-row-item")).map(function (el) {
+          return {
+            key: el.dataset.key,
+            label: { en: el.dataset.defaultEn, bn: el.dataset.defaultBn },
+            icon: el.dataset.defaultIcon,
+            url: el.querySelector(".s-url").value.trim(),
+            color: el.dataset.defaultColor,
+            enabled: el.querySelector(".s-enabled").checked
+          };
+        }).filter(function (x) { return x.url; }),
+        upcomingDramas: Array.from(document.querySelectorAll(".upcoming-row-item")).map(function (el, idx) {
+          var root = editorPageState && el === editorPageState.wrap ? document.getElementById("editorPageFields") : el;
+          return {
+            id: "up_item_" + idx,
+            title: { en: root.querySelector(".u-title-en").value.trim(), bn: root.querySelector(".u-title-bn").value.trim() },
+            launchDate: root.querySelector(".u-date").value.trim(),
+            image: root.querySelector(".u-img-url").value.trim(),
+            caption: { en: root.querySelector(".u-cap-en").value.trim(), bn: root.querySelector(".u-cap-bn").value.trim() }
+          };
+        }).filter(function (x) { return x.title.en || x.title.bn || x.image || x.caption.en || x.caption.bn; }),
+        releasedDramas: Array.from(document.querySelectorAll(".released-row-item")).map(function (el, idx) {
+          var root = editorPageState && el === editorPageState.wrap ? document.getElementById("editorPageFields") : el;
+          return {
+            id: "rel_item_" + idx,
+            title: { en: root.querySelector(".r-title-en").value.trim(), bn: root.querySelector(".r-title-bn").value.trim() },
+            url: root.querySelector(".r-url").value.trim(),
+            image: root.querySelector(".r-img-url").value.trim(),
+            caption: { en: root.querySelector(".r-cap-en").value.trim(), bn: root.querySelector(".r-cap-bn").value.trim() }
+          };
+        }).filter(function (x) { return x.title.en || x.title.bn || x.url || x.image || x.caption.en || x.caption.bn; }),
+        otherWorks: Array.isArray(profileData.otherWorks) ? profileData.otherWorks : [],
+        posts: Array.from(document.querySelectorAll(".post-row-item")).map(function (el, idx) {
+          var createdAt = el.dataset.createdAt || nowIso;
+          var root = editorPageState && el === editorPageState.wrap ? document.getElementById("editorPageFields") : el;
+          return {
+            id: el.dataset.id || ("post_item_" + idx),
+            createdAt: createdAt,
+            date: formatDateForLang(createdAt, "en"),
+            image: root.querySelector(".p-img-url").value.trim(),
+            caption: { en: root.querySelector(".p-cap-en").value.trim(), bn: root.querySelector(".p-cap-bn").value.trim() },
+            linkUrl: root.querySelector(".p-link-url").value.trim(),
+            linkLabel: { en: root.querySelector(".p-btn-en").value.trim(), bn: root.querySelector(".p-btn-bn").value.trim() }
+          };
+        }).filter(function (x) { return x.caption.en || x.caption.bn || x.image || x.linkUrl; }),
+        reactions: profileData.reactions || {}
+      };
+      return nextData;
+    }
+
+    function performSave(opts) {
+      if (!opts) opts = {};
+      if (saveInProgress) return Promise.resolve(false);
+      saveInProgress = true;
+      var statusEl = opts.statusEl || null;
+      var triggerBtn = opts.triggerBtn || null;
+      var disableBtns = (opts.disableBtns || []).filter(Boolean);
+      var originalLabel = triggerBtn ? triggerBtn.innerHTML : "";
+      function setSaveStatus(cls, text) {
+        clearSaveStatuses();
+        if (statusEl) {
+          statusEl.className = cls;
+          statusEl.textContent = text;
+        }
+      }
+      hideSuccessToast();
+      setSaveStatus(
+        "status-text",
+        editorMode === "bn" ? "সেভ হচ্ছে..." : "Saving..."
+      );
+      if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.innerHTML =
+          '<span class="spinner" aria-hidden="true"></span><span>' +
+          (editorMode === "bn" ? "সেভ হচ্ছে..." : "Saving...") + "</span>";
+      }
+      disableBtns.forEach(function (btn) { btn.disabled = true; });
+
+      var nextData = collectNextData();
+      var saveTimeout = new Promise(function (resolve, reject) {
+        setTimeout(function () { reject(new Error("Save timeout")); }, 8000);
+      });
+
+      return Promise.race([setDoc(PROFILE_DOC_REF, nextData), saveTimeout]).then(function () {
+        profileData = nextData;
+        lsSet(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: profileData }));
+        refreshBadges();
+        updateStats();
+        clearSaveStatuses();
+        showSuccessToast();
+        if (opts.onSuccess) opts.onSuccess();
+        return true;
+      }).catch(function (err) {
+        console.error(err);
+        var message = editorMode === "bn"
+          ? "সেভ হয়নি। ইন্টারনেট বা Firestore পরীক্ষা করে আবার ডান চাপুন।"
+          : "Could not save. Check your connection or Firestore, then press Done again.";
+        setSaveStatus("error-text", message);
+        showErrorToast(message);
+        if (opts.onFailure) opts.onFailure();
+        return false;
+      }).then(function (saved) {
+        saveInProgress = false;
+        if (triggerBtn) {
+          triggerBtn.disabled = false;
+          triggerBtn.innerHTML = originalLabel;
+        }
+        disableBtns.forEach(function (btn) { btn.disabled = false; });
+        return saved;
+      });
+    }
+
+    // Every Done / confirmed removal goes through here first.
+    function requestSave(opts) {
+      if (!opts) opts = {};
+      if (saveInProgress) return;
+      // A new attempt clears any old error. Cancelling the
+      // confirmation popup then saves nothing and leaves the editor
+      // (or a removed item, restored via onAbort) exactly as it was.
+      clearSaveStatuses();
+      if (isConfirmPasswordSetup()) {
+        pendingSaveAction = function () { return performSave(opts); };
+        pendingSaveAbort = opts.onAbort || null;
+        openConfirmSaveModal();
+      } else {
+        performSave(opts);
+      }
+    }
+
+    function openConfirmSaveModal() {
+      var modal = document.getElementById("confirmSaveModal");
+      if (modal.classList.contains("open")) return;
+      document.getElementById("confirmSavePasswordInput").value = "";
+      document.getElementById("confirmSavePasswordInput").type = "password";
+      document.getElementById("confirmSaveError").textContent = "";
+      modal.classList.add("open");
+      setTimeout(function () {
+        document.getElementById("confirmSavePasswordInput").focus();
+      }, 60);
+    }
+
+    function closeConfirmSaveModal() {
+      document.getElementById("confirmSaveModal").classList.remove("open");
+      document.getElementById("confirmSavePasswordInput").value = "";
+      document.getElementById("confirmSaveError").textContent = "";
+    }
+
+    // Cancelling the popup: nothing is saved, the pending Done is
+    // dropped, and a removed item (if any) is put back.
+    function cancelConfirmSave() {
+      var wasOpen = document.getElementById("confirmSaveModal").classList.contains("open");
+      closeConfirmSaveModal();
+      var abort = pendingSaveAbort;
+      pendingSaveAction = null;
+      pendingSaveAbort = null;
+      if (wasOpen && abort) abort();
+    }
+
+    function submitConfirmSave() {
+      var input = document.getElementById("confirmSavePasswordInput");
+      if (hashPassword(input.value) === getConfirmPasswordHash()) {
+        var action = pendingSaveAction;
+        pendingSaveAction = null;
+        pendingSaveAbort = null;
+        closeConfirmSaveModal();
+        if (action) action();
+        return;
+      }
+      var errEl = document.getElementById("confirmSaveError");
+      errEl.textContent = editorMode === "bn"
+        ? "ভুল কনফার্মেশন পাসওয়ার্ড। কিছুই সেভ হয়নি — আবার চেষ্টা করুন।"
+        : "Wrong confirmation password. Nothing was saved — please try again.";
+      var dialog = document.getElementById("confirmSaveDialog");
+      dialog.classList.remove("is-shaking");
+      void dialog.offsetWidth;
+      dialog.classList.add("is-shaking");
+      input.select();
+      input.focus();
+    }
+
+    document.getElementById("confirmSaveBtn").addEventListener("click", submitConfirmSave);
+    document.getElementById("cancelConfirmSaveBtn").addEventListener("click", cancelConfirmSave);
+    document.getElementById("confirmSaveModal").addEventListener("click", function (e) {
+      if (e.target === e.currentTarget) cancelConfirmSave();
+    });
+    document.getElementById("confirmSavePasswordInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        submitConfirmSave();
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" &&
+          document.getElementById("confirmSaveModal").classList.contains("open")) {
+        cancelConfirmSave();
+      }
+    });
+
+    document.getElementById("profileEditBtn").addEventListener("click", openProfilePage);
+    document.getElementById("socialEditBtn").addEventListener("click", openSocialPage);
+    document.querySelectorAll("#profileEditor input, #profileEditor textarea").forEach(function (el) {
+      el.addEventListener("input", updateProfileSummary);
+      el.addEventListener("change", updateProfileSummary);
+    });
+
+    function init() {
+      applyThemeUI();
+      applyEditorModeUI();
+      if (ssGet(AUTH_SESSION_KEY) === "true") {
+        setLoginLoading(true, "Loading...");
+        openPanelAfterAuth().then(function () {
+          setLoginLoading(false);
+        });
+        return;
+      }
+      Promise.race([
+        syncFromFirestore(true),
+        new Promise(function (resolve) { setTimeout(resolve, 3500); })
+      ]).then(function () {
+        setupLoginView();
+      });
+    }
+
+    init();
+  </script>
+</body>
+  </html>
