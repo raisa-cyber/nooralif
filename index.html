@@ -2,1379 +2,1644 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:," />
   <title>Profile</title>
   <meta name="description" content="Personal profile, dramas, release dates, social links, and posts." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --fb-blue: #1877f2;
-      --fb-blue-hover: #166fe5;
-      --fb-blue-soft: #e7f3ff;
-      --fb-bg: #f0f2f5;
-      --fb-card: #ffffff;
-      --fb-subcard: #f7f8fa;
-      --fb-text: #050505;
-      --fb-muted: #65676b;
-      --fb-border: #dadde1;
-      --fb-hover: #f2f2f2;
-      --fb-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-      --fb-nav-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
-      --love-red: #e11d48;
-      --love-soft: #ffe4e6;
-      --love-border: #fda4af;
-      --soon-bg: #fef3c7;
-      --soon-text: #b45309;
-      --soon-border: #fcd34d;
+    :root{
+      color-scheme:light;
+      --bg:#e9edf7; --bg-2:#dde6fb;
+      --card:#ffffff; --card-2:#f5f7fd; --glass:rgba(255,255,255,.78);
+      --text:#0d1530; --muted:#5b6785; --faint:#8a94b3;
+      --border:rgba(20,35,90,.10); --border-strong:rgba(20,35,90,.16);
+      --brand:#2456e6; --brand-2:#6d3df5; --brand-3:#00a8d8;
+      --gold:#e8a90c; --gold-soft:#fdf3d7; --gold-text:#96690a; --gold-border:#f2d488;
+      --love:#e11d48; --love-soft:#ffe7ee; --love-border:#f9a8c0;
+      --soon-bg:#fef3c7; --soon-text:#b45309; --soon-border:#fcd34d;
+      --shadow-sm:0 2px 10px rgba(18,30,80,.06);
+      --shadow:0 14px 38px -14px rgba(18,30,80,.22);
+      --shadow-lg:0 30px 70px -24px rgba(18,30,80,.35);
+      --grad:linear-gradient(120deg,#122a7a 0%,#2456e6 38%,#6d3df5 72%,#00a8d8 110%);
+      --grad-soft:linear-gradient(120deg,rgba(36,86,230,.12),rgba(109,61,245,.12),rgba(0,168,216,.12));
+      --radius:24px;
     }
+    body.dark-mode{
+      color-scheme:dark;
+      --bg:#070b1a; --bg-2:#0c1330;
+      --card:#121a33; --card-2:#182241; --glass:rgba(13,19,42,.78);
+      --text:#eef1ff; --muted:#a7b1d4; --faint:#7783ab;
+      --border:rgba(160,180,255,.13); --border-strong:rgba(160,180,255,.22);
+      --brand:#5b8cff; --brand-2:#9a72ff; --brand-3:#38c6f0;
+      --gold:#f5c542; --gold-soft:rgba(245,197,66,.14); --gold-text:#f5c542; --gold-border:rgba(245,197,66,.4);
+      --love:#fb7185; --love-soft:rgba(244,63,94,.16); --love-border:rgba(251,113,133,.45);
+      --soon-bg:rgba(245,158,11,.16); --soon-text:#fbbf24; --soon-border:rgba(251,191,36,.4);
+      --shadow-sm:0 2px 10px rgba(0,0,0,.35);
+      --shadow:0 16px 40px -14px rgba(0,0,0,.6);
+      --shadow-lg:0 32px 72px -24px rgba(0,0,0,.75);
+      --grad-soft:linear-gradient(120deg,rgba(91,140,255,.16),rgba(154,114,255,.16),rgba(56,198,240,.16));
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      min-height:100vh;
+      background:
+        radial-gradient(900px 480px at 85% -120px,rgba(109,61,245,.20),transparent 60%),
+        radial-gradient(820px 460px at -10% 6%,rgba(0,168,216,.16),transparent 60%),
+        linear-gradient(180deg,var(--bg-2),var(--bg) 420px);
+      color:var(--text);
+      font-family:"Inter","Hind Siliguri",system-ui,Arial,sans-serif;
+      line-height:1.55;
+      transition:background-color .25s ease,color .25s ease;
+      padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    }
+    h1,h2,.nav-title,.stat-num{font-family:"Sora","Hind Siliguri","Inter",sans-serif}
+    button{font-family:inherit;min-height:40px}
+    button:focus-visible,a:focus-visible{outline:3px solid var(--brand-3);outline-offset:2px;border-radius:10px}
+    ::selection{background:var(--brand);color:#fff}
 
-    body.dark-mode {
-      --fb-blue: #2d88ff;
-      --fb-blue-hover: #4599ff;
-      --fb-blue-soft: rgba(45, 136, 255, 0.18);
-      --fb-bg: #18191a;
-      --fb-card: #242526;
-      --fb-subcard: #2c2d2e;
-      --fb-text: #e4e6eb;
-      --fb-muted: #b0b3b8;
-      --fb-border: #3e4042;
-      --fb-hover: #3a3b3c;
-      --fb-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-      --fb-nav-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-      --love-red: #fb7185;
-      --love-soft: rgba(244, 63, 94, 0.18);
-      --love-border: rgba(251, 113, 133, 0.45);
-      --soon-bg: rgba(245, 158, 11, 0.18);
-      --soon-text: #fbbf24;
-      --soon-border: rgba(251, 191, 36, 0.4);
+    /* ---------- Navbar ---------- */
+    .navbar{
+      position:sticky;top:0;z-index:50;
+      background:var(--glass);
+      -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+      border-bottom:1px solid var(--border);
     }
+    .nav-inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .nav-left{display:flex;align-items:center;gap:12px;min-width:0}
+    .na-logo{
+      width:44px;height:44px;border-radius:14px;flex-shrink:0;
+      background:var(--grad);color:#fff;display:grid;place-items:center;
+      font-family:"Sora",sans-serif;font-size:.95rem;font-weight:800;letter-spacing:.5px;
+      box-shadow:0 8px 20px -6px rgba(36,86,230,.65),inset 0 1px 0 rgba(255,255,255,.35);
+      user-select:none;
+    }
+    .nav-title{font-weight:700;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .nav-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+    .theme-toggle-btn,.download-btn{
+      border:1px solid var(--border-strong);background:var(--card);color:var(--text);
+      border-radius:999px;padding:7px 14px;font-size:.84rem;font-weight:700;cursor:pointer;
+      display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+      box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease;
+    }
+    .download-btn{padding:7px 12px}
+    .theme-toggle-btn:hover,.download-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+    .theme-toggle-btn svg,.download-btn svg{width:17px;height:17px;flex-shrink:0}
+    .lang-box{display:inline-flex;background:var(--card-2);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
+    .lang-btn{border:none;background:transparent;color:var(--muted);padding:6px 14px;border-radius:999px;font-size:.83rem;font-weight:700;cursor:pointer;min-height:36px;transition:background .18s ease,color .18s ease}
+    .lang-btn.active{background:var(--grad);color:#fff;box-shadow:0 6px 14px -6px rgba(36,86,230,.7)}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    /* ---------- Hero ---------- */
+    .page{max-width:1080px;margin:0 auto;padding:22px 20px 64px}
+    .hero{
+      background:var(--card);border:1px solid var(--border);border-radius:30px;
+      box-shadow:var(--shadow-lg);overflow:hidden;
+    }
+    .cover-photo{
+      position:relative;height:330px;cursor:pointer;overflow:hidden;
+      background:
+        radial-gradient(560px 300px at 82% 8%,rgba(255,196,64,.55),transparent 58%),
+        radial-gradient(700px 380px at 12% 110%,rgba(0,200,255,.65),transparent 60%),
+        linear-gradient(125deg,#0b1e5e 0%,#2456e6 42%,#6d3df5 78%,#9333ea 100%);
+      background-size:cover;background-position:center;
+    }
+    .cover-photo::before{
+      content:"";position:absolute;inset:0;
+      background:linear-gradient(180deg,transparent 46%,rgba(5,10,35,.55));
+      pointer-events:none;
+    }
+    .cover-photo::after{
+      content:"";position:absolute;inset:auto 0 0;height:120px;
+      background:linear-gradient(180deg,transparent,rgba(5,10,35,.42));pointer-events:none;
+    }
+    .profile-info-bar{position:relative;padding:0 36px;display:flex;align-items:flex-end;gap:26px;flex-wrap:wrap}
+    .avatar-ring{
+      margin-top:-84px;padding:5px;border-radius:50%;flex-shrink:0;position:relative;z-index:2;
+      background:conic-gradient(from 210deg,#f5c542,#2456e6,#6d3df5,#00a8d8,#f5c542);
+      box-shadow:0 20px 42px -14px rgba(18,30,80,.55);
+    }
+    .avatar-frame{
+      width:168px;height:168px;border-radius:50%;overflow:hidden;cursor:pointer;
+      border:5px solid var(--card);background:var(--grad);
+      display:grid;place-items:center;color:#fff;
+      font-family:"Sora","Hind Siliguri",sans-serif;font-size:3rem;font-weight:800;
+    }
+    .avatar-frame img{width:100%;height:100%;object-fit:cover;display:block}
+    .headline-box{padding:18px 0 6px;max-width:620px;flex:1 1 300px}
+    .headline-box h1{
+      font-size:2.45rem;font-weight:800;line-height:1.14;letter-spacing:-.02em;
+      display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    }
+    .verified-badge{display:inline-flex;width:30px;height:30px;flex-shrink:0;filter:drop-shadow(0 3px 8px rgba(232,169,12,.5))}
+    .verified-badge-sm{display:inline-flex;width:17px;height:17px;margin-left:5px;vertical-align:-2px}
+    .role-chip{
+      display:none;margin-top:12px;padding:6px 14px;border-radius:999px;
+      background:var(--grad-soft);border:1px solid var(--border-strong);
+      color:var(--brand);font-size:.85rem;font-weight:700;
+    }
+    body.dark-mode .role-chip{color:var(--brand-3)}
+    .role-chip.show{display:inline-flex}
+    .headline-bio{color:var(--muted);font-size:1rem;margin-top:10px;white-space:pre-line;max-width:56ch}
+    .stats-bar{
+      margin:24px 36px 0;padding:20px 8px 26px;
+      border-top:1px solid var(--border);
+      display:grid;grid-template-columns:repeat(5,1fr);gap:12px;
+    }
+    .stat{text-align:center;padding:10px 6px;border-radius:18px;transition:background .18s ease}
+    .stat:hover{background:var(--card-2)}
+    .stat-num{font-size:1.65rem;font-weight:800;line-height:1.1;
+      background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .stat-label{color:var(--muted);font-size:.83rem;font-weight:600;margin-top:3px}
+    .stat-love .stat-num{
+      background:none;color:var(--love);-webkit-text-fill-color:var(--love);
+      display:flex;align-items:center;justify-content:center;gap:7px;
+    }
+    .stat-love .stat-num svg{width:23px;height:23px;flex-shrink:0;color:var(--love)}
 
-    body {
-      background: var(--fb-bg);
-      color: var(--fb-text);
-      font-family: "Inter", "Hind Siliguri", Arial, sans-serif;
-      line-height: 1.5;
-      transition: background-color 0.2s ease, color 0.2s ease;
+    /* ---------- Search ---------- */
+    .search-wrap{margin-top:20px}
+    .search-bar{
+      display:flex;align-items:center;gap:12px;
+      background:var(--card);border:1.5px solid var(--border-strong);border-radius:999px;
+      padding:6px 8px 6px 22px;box-shadow:var(--shadow-sm);
+      transition:border-color .2s ease,box-shadow .2s ease;
     }
+    .search-bar:focus-within{
+      border-color:var(--brand);
+      box-shadow:0 0 0 4px rgba(36,86,230,.16),var(--shadow);
+    }
+    body.dark-mode .search-bar:focus-within{box-shadow:0 0 0 4px rgba(91,140,255,.24),var(--shadow)}
+    .search-icon{width:22px;height:22px;flex-shrink:0;color:var(--faint);transition:color .2s ease}
+    .search-bar:focus-within .search-icon{color:var(--brand)}
+    #searchInput{
+      flex:1;min-width:0;border:none;background:transparent;color:var(--text);
+      font-family:inherit;font-size:1rem;font-weight:600;padding:10px 0;min-height:44px;outline:none;
+    }
+    #searchInput::placeholder{color:var(--faint);font-weight:500}
+    #searchInput::-webkit-search-cancel-button,#searchInput::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+    .search-clear{
+      display:none;width:40px;height:40px;min-height:40px;flex-shrink:0;border:none;cursor:pointer;
+      border-radius:50%;background:var(--card-2);color:var(--muted);place-items:center;
+      transition:background .18s ease,color .18s ease,transform .18s ease;
+    }
+    .search-clear.show{display:grid}
+    .search-clear:hover{background:var(--love-soft);color:var(--love)}
+    .search-clear:active{transform:scale(.92)}
+    .search-clear svg{width:17px;height:17px}
 
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--fb-card);
-      height: 56px;
-      padding: 0 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: var(--fb-nav-shadow);
+    .search-results{animation:rise .35s ease both}
+    .search-results[hidden]{display:none}
+    .search-results-head{margin:2px 4px 18px}
+    .search-results-head h2{font-size:1.35rem;font-weight:800;letter-spacing:-.01em}
+    .search-results-meta{color:var(--muted);font-size:.93rem;margin-top:3px;word-break:break-word}
+    .search-group{margin-bottom:26px}
+    .search-group-heading{
+      font-size:1.05rem;font-weight:800;display:flex;align-items:center;gap:10px;margin:0 4px 14px;
     }
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .search-group-heading::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--border-strong),transparent)}
+    .search-count-chip{
+      background:var(--grad);color:#fff;font-size:.76rem;font-weight:800;
+      min-width:26px;height:26px;padding:0 8px;border-radius:999px;display:inline-grid;place-items:center;
     }
-    .na-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #0f172a 0%, #1877f2 60%, #38bdf8 100%);
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      font-size: 0.92rem;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      box-shadow: 0 3px 10px rgba(24, 119, 242, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      user-select: none;
+    .search-kind-row{padding:16px 22px 0}
+    .search-kind-chip{
+      display:inline-flex;padding:4px 12px;border-radius:999px;font-size:.75rem;font-weight:800;
+      background:var(--grad-soft);border:1px solid var(--border-strong);color:var(--brand);
     }
-    .nav-title {
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--fb-text);
+    body.dark-mode .search-kind-chip{color:var(--brand-3)}
+    .search-results .feed-item{scroll-margin-top:88px}
+    .search-other-card{
+      background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+      box-shadow:var(--shadow);padding:20px 22px;margin-bottom:20px;scroll-margin-top:88px;
     }
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .search-other-card .search-kind-row{padding:0 0 14px}
+    .search-profile-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .search-profile-info{flex:1 1 220px;min-width:0}
+    .search-profile-name{font-weight:800;font-size:1.05rem;display:inline-flex;align-items:center}
+    .search-profile-sub{color:var(--muted);font-size:.92rem;margin-top:2px;white-space:pre-line;word-break:break-word}
+    .search-view-btn{
+      border:none;background:var(--grad);color:#fff;font-size:.9rem;font-weight:800;cursor:pointer;
+      padding:10px 20px;border-radius:999px;min-height:42px;
+      box-shadow:0 10px 20px -10px rgba(36,86,230,.8);transition:transform .18s ease,filter .18s ease;
     }
-    .theme-toggle-btn {
-      border: 1px solid var(--fb-border);
-      background: var(--fb-bg);
-      color: var(--fb-text);
-      border-radius: 18px;
-      padding: 5px 11px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
+    .search-view-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    .search-empty{
+      background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+      box-shadow:var(--shadow);padding:44px 24px;text-align:center;
     }
-    .theme-toggle-btn:hover {
-      background: var(--fb-hover);
+    .search-empty-icon{
+      width:64px;height:64px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;
+      background:var(--grad-soft);border:1px solid var(--border-strong);color:var(--brand);
     }
-    .lang-box {
-      display: inline-flex;
-      background: var(--fb-bg);
-      border-radius: 20px;
-      padding: 3px;
-      gap: 2px;
-    }
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--fb-muted);
-      padding: 5px 11px;
-      border-radius: 16px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .lang-btn.active {
-      background: var(--fb-blue);
-      color: #fff;
-    }
+    .search-empty-icon svg{width:28px;height:28px}
+    .search-empty h3{font-size:1.12rem;font-weight:800;margin-bottom:6px}
+    .search-empty p{color:var(--muted);font-size:.94rem;word-break:break-word}
+    mark.search-mark{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 2px;box-shadow:inset 0 -2px 0 var(--gold-border)}
 
-    .header-wrap {
-      background: var(--fb-card);
-      box-shadow: var(--fb-shadow);
+    /* ---------- Tabs ---------- */
+    .tab-bar{
+      margin-top:14px;padding:6px;display:flex;gap:6px;
+      background:var(--glass);border:1px solid var(--border);border-radius:999px;
+      -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+      box-shadow:var(--shadow-sm);
     }
-    .header-inner {
-      max-width: 940px;
-      margin: 0 auto;
+    .tab-item{
+      flex:1;min-width:0;border:none;background:transparent;color:var(--muted);
+      font-weight:700;font-size:.94rem;padding:11px 10px;cursor:pointer;
+      border-radius:999px;white-space:nowrap;transition:background .2s ease,color .2s ease,box-shadow .2s ease;
+      display:inline-flex;align-items:center;justify-content:center;gap:7px;
     }
-    .cover-photo {
-      height: 290px;
-      background: linear-gradient(135deg, #1877f2 0%, #3b82f6 55%, #60a5fa 100%);
-      background-size: cover;
-      background-position: center;
-      border-bottom-left-radius: 8px;
-      border-bottom-right-radius: 8px;
-      cursor: pointer;
+    .tab-item:hover{color:var(--text);background:var(--card-2)}
+    .tab-item.active{background:var(--grad);color:#fff;box-shadow:0 10px 22px -10px rgba(36,86,230,.8)}
+    .tab-label{min-width:0;overflow:hidden;text-overflow:ellipsis}
+    .tab-count{
+      flex-shrink:0;min-width:24px;height:22px;padding:0 7px;border-radius:999px;
+      display:inline-grid;place-items:center;
+      background:var(--grad-soft);border:1px solid var(--border-strong);color:var(--brand);
+      font-size:.76rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;
     }
-    .profile-info-bar {
-      padding: 0 24px 16px;
-      display: flex;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-    .avatar-frame {
-      width: 156px;
-      height: 156px;
-      border-radius: 50%;
-      border: 4px solid var(--fb-card);
-      background: var(--fb-hover);
-      overflow: hidden;
-      margin-top: -64px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-    .avatar-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .headline-box { padding-top: 8px; max-width: 560px; }
-    .headline-box h1 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-    .verified-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      flex-shrink: 0;
-    }
-    .verified-badge-sm {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 16px;
-      height: 16px;
-      margin-left: 4px;
-      vertical-align: middle;
-    }
-    .headline-bio { color: var(--fb-muted); font-size: 0.94rem; margin-top: 4px; white-space: pre-line; }
+    body.dark-mode .tab-count{color:var(--brand-3)}
+    .tab-item.active .tab-count{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.35);color:#fff}
 
-    .tab-bar {
-      border-top: 1px solid var(--fb-border);
-      padding: 0 24px;
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
+    /* ---------- Body / cards ---------- */
+    .page-body{margin-top:22px}
+    .section-view{display:none}
+    .section-view.active{display:block;animation:rise .35s ease both}
+    @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .two-col{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
+    .sidebar{position:sticky;top:86px}
+    .card{
+      background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+      box-shadow:var(--shadow);padding:24px;margin-bottom:20px;
     }
-    .tab-bar::-webkit-scrollbar { display: none; }
-    .tab-item {
-      border: none;
-      background: transparent;
-      color: var(--fb-muted);
-      font-weight: 600;
-      font-size: 0.92rem;
-      padding: 14px 16px;
-      cursor: pointer;
-      border-bottom: 3px solid transparent;
-      white-space: nowrap;
+    .card-heading{font-size:1.18rem;font-weight:700;letter-spacing:-.01em;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+    .card-heading::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--border-strong),transparent)}
+    .detail-line{
+      display:grid;grid-template-columns:128px 1fr;gap:12px;
+      font-size:.93rem;padding:9px 0;border-bottom:1px dashed var(--border);white-space:pre-line;word-break:break-word;
     }
-    .tab-item:hover { background: var(--fb-hover); border-radius: 6px 6px 0 0; }
-    .tab-item.active {
-      color: var(--fb-blue);
-      border-bottom-color: var(--fb-blue);
-    }
+    .detail-line:last-child{border-bottom:none}
+    .detail-key{color:var(--faint);font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;padding-top:2px}
+    .empty-note{text-align:center;padding:28px 18px;color:var(--muted);font-size:.93rem}
 
-    .page-body {
-      max-width: 940px;
-      margin: 16px auto 56px;
-      padding: 0 16px;
+    .social-wrap{display:flex;flex-wrap:wrap;gap:10px}
+    a.social-btn{
+      text-decoration:none;color:#fff;font-weight:700;font-size:.9rem;
+      padding:11px 18px;border-radius:999px;display:inline-flex;align-items:center;gap:9px;
+      background:var(--grad);box-shadow:0 10px 20px -10px rgba(18,30,80,.55);
+      transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;min-height:44px;
     }
-    .section-view { display: none; }
-    .section-view.active { display: block; }
+    a.social-btn:hover{transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 16px 26px -12px rgba(18,30,80,.6)}
+    .social-logo-svg{width:19px;height:19px;flex-shrink:0;display:inline-block}
 
-    .two-col {
-      display: grid;
-      grid-template-columns: 335px 1fr;
-      gap: 16px;
-      align-items: start;
+    /* ---------- Feed ---------- */
+    .feed-item{
+      background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+      box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden;
+      transition:transform .22s ease,box-shadow .22s ease;
     }
+    .feed-item:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+    .feed-top{padding:18px 22px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .feed-user{display:flex;align-items:flex-start;gap:13px;min-width:0;flex:1 1 auto}
+    .feed-avatar{
+      width:48px;height:48px;border-radius:50%;flex-shrink:0;overflow:hidden;
+      background:var(--grad);color:#fff;display:grid;place-items:center;
+      font-family:"Sora","Hind Siliguri",sans-serif;font-weight:800;font-size:1rem;
+      box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--gold-border);
+    }
+    .feed-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .feed-user>div:last-child{min-width:0}
+    .feed-user-name{font-weight:700;font-size:.98rem;display:inline-flex;align-items:center}
+    .feed-sub{font-size:.84rem;color:var(--muted);margin-top:1px;word-break:break-word}
+    .feed-sub.drama-title{color:var(--brand);font-weight:700;font-size:.92rem}
+    .drama-meta-badges{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:8px}
+    .coming-soon-badge{
+      background:var(--soon-bg);color:var(--soon-text);border:1px solid var(--soon-border);
+      font-size:.75rem;font-weight:800;padding:4px 11px;border-radius:999px;display:inline-flex;line-height:1.35;
+    }
+    .date-tag{
+      background:var(--grad-soft);color:var(--brand);border:1px solid var(--border-strong);
+      font-size:.77rem;font-weight:800;padding:4px 11px;border-radius:999px;display:inline-flex;line-height:1.35;max-width:100%;
+    }
+    body.dark-mode .date-tag{color:var(--brand-3)}
+    .feed-text{padding:13px 22px 16px;font-size:.96rem;white-space:pre-line;color:var(--text)}
+    .feed-image-wrap{padding:0 14px}
+    .feed-image{
+      width:100%;max-height:480px;object-fit:cover;display:block;cursor:zoom-in;
+      border-radius:18px;background:var(--card-2);
+    }
+    .feed-actions{
+      padding:14px 22px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    }
+    .love-btn{
+      border:1px solid var(--border-strong);background:var(--card-2);color:var(--text);
+      border-radius:999px;padding:8px 17px;font-size:.9rem;font-weight:800;cursor:pointer;
+      display:inline-flex;align-items:center;gap:8px;transition:transform .16s ease,background .16s ease,border-color .16s ease,color .16s ease;
+    }
+    .love-btn svg{width:18px;height:18px}
+    .love-btn:hover{transform:translateY(-1px);border-color:var(--love-border);color:var(--love)}
+    .love-btn:active{transform:scale(.96)}
+    .love-btn.loved{background:var(--love-soft);border-color:var(--love-border);color:var(--love)}
+    .love-count{font-variant-numeric:tabular-nums;opacity:.85}
+    .feed-footer{
+      padding:14px 22px;border-top:1px solid var(--border);background:var(--card-2);
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    }
+    .drama-label{font-size:.94rem;font-weight:700}
+    a.link-btn{
+      text-decoration:none;background:var(--grad);color:#fff;font-size:.9rem;font-weight:800;
+      padding:10px 20px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;min-height:42px;
+      box-shadow:0 10px 20px -10px rgba(36,86,230,.8);
+      transition:transform .18s ease,filter .18s ease;
+    }
+    a.link-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
 
-    .drama-switcher {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
+    /* ---------- Drama switcher ---------- */
+    .drama-switcher{
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:20px;
+      background:var(--card-2);border:1px solid var(--border);border-radius:999px;padding:5px;
     }
-    .drama-mode-btn {
-      border: 1px solid var(--fb-border);
-      background: var(--fb-subcard);
-      color: var(--fb-text);
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    .drama-mode-btn{
+      border:none;background:transparent;color:var(--muted);border-radius:999px;
+      padding:11px 14px;font-size:.92rem;font-weight:800;cursor:pointer;text-align:center;
+      transition:background .2s ease,color .2s ease,box-shadow .2s ease;
     }
-    .drama-mode-btn:hover {
-      background: var(--fb-hover);
-    }
-    .drama-mode-btn.active {
-      background: var(--fb-blue);
-      border-color: var(--fb-blue);
-      color: #ffffff;
-    }
+    .drama-mode-btn:hover{color:var(--text)}
+    .drama-mode-btn.active{background:var(--grad);color:#fff;box-shadow:0 10px 20px -10px rgba(36,86,230,.8)}
+    #view-dramas .card{padding:24px}
+    #activeDramaContainer .feed-item{box-shadow:var(--shadow-sm)}
+    #activeDramaContainer .feed-item:last-child{margin-bottom:0}
 
-    @media (max-width: 820px) {
-      .two-col { grid-template-columns: 1fr; }
-      .cover-photo { height: 195px; }
-      .avatar-frame { width: 120px; height: 120px; margin-top: -50px; }
-      .headline-box h1 { font-size: 1.45rem; }
-      .theme-toggle-text { display: none; }
-    }
+    .site-footer{text-align:center;color:var(--faint);font-size:.85rem;padding:8px 16px 4px}
 
-    .card {
-      background: var(--fb-card);
-      border-radius: 8px;
-      box-shadow: var(--fb-shadow);
-      padding: 16px;
-      margin-bottom: 16px;
+    /* ---------- Lightbox ---------- */
+    .lightbox-backdrop{
+      position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;
+      background:rgba(4,8,26,.9);
+      -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
     }
-    .card-heading {
-      font-size: 1.12rem;
-      font-weight: 700;
-      margin-bottom: 12px;
+    .lightbox-backdrop.open{display:flex;animation:fade .22s ease both}
+    @keyframes fade{from{opacity:0}to{opacity:1}}
+    .lightbox-box{position:relative;max-width:94vw;max-height:92vh;display:flex;flex-direction:column;align-items:center;gap:14px}
+    .lightbox-box img{
+      max-width:100%;max-height:82vh;border-radius:20px;object-fit:contain;background:#0b1026;
+      box-shadow:0 40px 90px -20px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.16);
     }
-    .detail-line {
-      font-size: 0.92rem;
-      margin-bottom: 8px;
-      white-space: pre-line;
+    .lightbox-close{
+      border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;
+      font-size:.92rem;font-weight:800;padding:9px 22px;border-radius:999px;cursor:pointer;
+      transition:background .18s ease;
     }
-    .detail-key { color: var(--fb-muted); font-weight: 600; }
+    .lightbox-close:hover{background:rgba(255,255,255,.26)}
 
-    .social-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+    @media (max-width:880px){
+      .two-col{grid-template-columns:1fr}
+      .sidebar{position:static}
     }
-    a.social-btn {
-      text-decoration: none;
-      background: var(--fb-blue);
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.88rem;
-      padding: 9px 15px;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+    @media (max-width:640px){
+      .page{padding:14px 14px 52px}
+      .nav-inner{padding:9px 14px}
+      .theme-toggle-text,.download-text{display:none}
+      .cover-photo{height:215px}
+      .profile-info-bar{padding:0 20px;flex-direction:column;align-items:center;text-align:center;gap:4px}
+      .avatar-ring{margin-top:-62px}
+      .avatar-frame{width:128px;height:128px;font-size:2.3rem}
+      .headline-box{padding-top:10px;flex:none}
+      .headline-box h1{font-size:1.8rem;justify-content:center}
+      .headline-bio{margin-left:auto;margin-right:auto}
+      .stats-bar{margin:18px 16px 0;padding:16px 2px 20px;gap:4px;grid-template-columns:repeat(6,1fr)}
+      .stat{grid-column:span 2;padding:8px 4px}
+      .stat:nth-child(4),.stat:nth-child(5){grid-column:span 3}
+      .stat-num{font-size:1.3rem}
+      .stat-love .stat-num svg{width:19px;height:19px}
+      .stat-label{font-size:.74rem}
+      .search-bar{padding-left:17px}
+      .search-kind-row{padding:14px 18px 0}
+      .search-other-card{padding:18px}
+      .tab-bar{flex-wrap:wrap;border-radius:22px}
+      .tab-item{flex:1 1 42%;font-size:.9rem;padding:11px 8px;gap:6px}
+      .tab-count{min-width:22px;height:21px;padding:0 6px;font-size:.73rem}
+      .card{padding:20px}
+      .detail-line{grid-template-columns:108px 1fr}
+      .feed-top{padding:16px 18px 0}
+      .feed-text{padding:12px 18px 14px}
+      .feed-actions{padding:13px 18px 16px}
+      .feed-footer{padding:13px 18px}
     }
-    a.social-btn:hover {
-      background: var(--fb-blue-hover);
-      transform: translateY(-1px);
-    }
-    .social-logo-svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      display: inline-block;
-    }
-
-    .feed-item {
-      background: var(--fb-card);
-      border-radius: 8px;
-      box-shadow: var(--fb-shadow);
-      margin-bottom: 16px;
-      overflow: hidden;
-    }
-    .feed-top {
-      padding: 12px 16px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .feed-user {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      min-width: 0;
-      flex: 1 1 auto;
-    }
-    .feed-user img {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: var(--fb-hover);
-      flex-shrink: 0;
-    }
-    .feed-user > div:last-child {
-      min-width: 0;
-    }
-    .feed-user-name { font-weight: 600; font-size: 0.94rem; display: inline-flex; align-items: center; }
-    .feed-sub { font-size: 0.8rem; color: var(--fb-muted); margin-top: 1px; word-break: break-word; }
-
-    .drama-meta-badges {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-top: 6px;
-    }
-    .coming-soon-badge {
-      background: var(--soon-bg);
-      color: var(--soon-text);
-      border: 1px solid var(--soon-border);
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 12px;
-      display: inline-flex;
-      align-items: center;
-      line-height: 1.3;
-    }
-    .date-tag {
-      background: var(--fb-blue-soft);
-      color: var(--fb-blue);
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 12px;
-      display: inline-flex;
-      align-items: center;
-      line-height: 1.3;
-      max-width: 100%;
-    }
-
-    .feed-text {
-      padding: 0 16px 12px;
-      font-size: 0.94rem;
-      white-space: pre-line;
-    }
-    .feed-image {
-      width: 100%;
-      max-height: 450px;
-      object-fit: cover;
-      display: block;
-      background: var(--fb-hover);
-      cursor: zoom-in;
-    }
-    .feed-actions {
-      padding: 8px 16px;
-      border-top: 1px solid var(--fb-border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .love-btn {
-      border: 1px solid var(--fb-border);
-      background: var(--fb-card);
-      color: var(--fb-text);
-      border-radius: 6px;
-      padding: 6px 12px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .love-btn:hover { background: var(--fb-hover); }
-    .love-btn.loved {
-      background: var(--love-soft);
-      border-color: var(--love-border);
-      color: var(--love-red);
-    }
-    .feed-footer {
-      padding: 10px 16px;
-      border-top: 1px solid var(--fb-border);
-      background: var(--fb-subcard);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .drama-label { font-size: 0.88rem; font-weight: 600; }
-    a.link-btn {
-      text-decoration: none;
-      background: var(--fb-blue);
-      color: #fff;
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    a.link-btn:hover { background: var(--fb-blue-hover); }
-
-    .empty-note {
-      text-align: center;
-      padding: 20px;
-      color: var(--fb-muted);
-      font-size: 0.9rem;
-    }
-
-    .lightbox-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.88);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-    .lightbox-backdrop.open { display: flex; }
-    .lightbox-box {
-      position: relative;
-      max-width: 92vw;
-      max-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-    .lightbox-box img {
-      max-width: 100%;
-      max-height: 82vh;
-      border-radius: 8px;
-      object-fit: contain;
-      background: #111;
-    }
-    .lightbox-close {
-      border: none;
-      background: rgba(255, 255, 255, 0.18);
-      color: #fff;
-      font-size: 0.9rem;
-      font-weight: 700;
-      padding: 7px 14px;
-      border-radius: 6px;
-      cursor: pointer;
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+      .feed-item:hover,a.social-btn:hover,a.link-btn:hover{transform:none}
     }
   </style>
 </head>
 <body>
   <header class="navbar">
-    <div class="nav-left">
-      <div class="na-logo" id="navLogoBadge" aria-label="Profile Logo">••</div>
-      <span class="nav-title" id="navBrandText">Profile</span>
-    </div>
-    <div class="nav-right">
-      <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark mode">
-        <span id="themeIcon">🌙</span>
-        <span class="theme-toggle-text" id="themeLabel">Dark</span>
-      </button>
-      <div class="lang-box" role="group" aria-label="Language">
-        <button type="button" class="lang-btn active" id="langEnBtn">EN</button>
-        <button type="button" class="lang-btn" id="langBnBtn">বাংলা</button>
+    <div class="nav-inner">
+      <div class="nav-left">
+        <div class="na-logo" id="navLogoBadge" aria-label="Profile Logo">••</div>
+        <span class="nav-title" id="navBrandText">Profile</span>
+      </div>
+      <div class="nav-right">
+        <button type="button" class="download-btn" id="downloadBtn" aria-label="Download this page as a single HTML file">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+          <span class="download-text" id="downloadLabel">HTML</span>
+        </button>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark mode">
+          <span id="themeIcon"></span>
+          <span class="theme-toggle-text" id="themeLabel">Dark</span>
+        </button>
+        <div class="lang-box" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" id="langEnBtn">EN</button>
+          <button type="button" class="lang-btn" id="langBnBtn">বাংলা</button>
+        </div>
       </div>
     </div>
   </header>
 
-  <div class="header-wrap">
-    <div class="header-inner">
-      <div class="cover-photo" id="coverPhoto"></div>
+  <div class="page">
+    <section class="hero">
+      <div class="cover-photo" id="coverPhoto" role="img" aria-label="Cover photo"></div>
       <div class="profile-info-bar">
-        <div class="avatar-frame" id="avatarFrame">
-          <img src="" alt="Avatar" id="avatarPhoto" />
+        <div class="avatar-ring">
+          <div class="avatar-frame" id="avatarFrame">
+            <span id="avatarInitials">••</span>
+            <img alt="Avatar" id="avatarPhoto" style="display:none" />
+          </div>
         </div>
         <div class="headline-box">
           <h1 id="displayName">
             <span id="displayNameText">Loading...</span>
             <span class="verified-badge" id="verifiedBadge" title="Verified" aria-label="Verified">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" fill="#eab308" />
-                <path fill="#ffffff" d="M10.2 15.6l-3.1-3.1 1.4-1.4 1.7 1.7 4.7-4.7 1.4 1.4-6.1 6.1z" />
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
+                <path fill="#eab308" d="M12 1.7l2.5 2 3.2-.4 1 3.1 3 1.3-1.2 3 1.2 3-3 1.3-1 3.1-3.2-.4-2.5 2-2.5-2-3.2.4-1-3.1-3-1.3 1.2-3-1.2-3 3-1.3 1-3.1 3.2.4z"/>
+                <path fill="#ffffff" d="M10.2 15.6l-3.1-3.1 1.4-1.4 1.7 1.7 4.7-4.7 1.4 1.4-6.1 6.1z"/>
               </svg>
             </span>
           </h1>
+          <span class="role-chip" id="displayRole"></span>
           <p class="headline-bio" id="displayBio"></p>
         </div>
       </div>
+      <div class="stats-bar" id="statsBar">
+        <div class="stat"><div class="stat-num" id="statPosts">0</div><div class="stat-label" id="statPostsLabel">Total Posts</div></div>
+        <div class="stat"><div class="stat-num" id="statUpcoming">0</div><div class="stat-label" id="statUpcomingLabel">Upcoming</div></div>
+        <div class="stat"><div class="stat-num" id="statReleased">0</div><div class="stat-label" id="statReleasedLabel">Dramas</div></div>
+        <div class="stat"><div class="stat-num" id="statSocials">0</div><div class="stat-label" id="statSocialsLabel">Social Links</div></div>
+        <div class="stat stat-love"><div class="stat-num"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg><span id="statLoves">0</span></div><div class="stat-label" id="statLovesLabel">Total Loves</div></div>
+      </div>
+    </section>
 
-      <nav class="tab-bar" role="tablist">
-        <button type="button" class="tab-item active" data-tab="posts" id="tabPosts">Posts</button>
-        <button type="button" class="tab-item" data-tab="about" id="tabAbout">About</button>
-        <button type="button" class="tab-item" data-tab="dramas" id="tabDramas">Dramas</button>
-        <button type="button" class="tab-item" data-tab="social" id="tabSocial">Social Media</button>
-      </nav>
+    <div class="search-wrap" role="search">
+      <div class="search-bar">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/></svg>
+        <input type="search" id="searchInput" placeholder="Search dramas, posts..." aria-label="Search dramas, posts..." autocomplete="off" enterkeyhint="search" />
+        <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </div>
     </div>
+
+    <nav class="tab-bar" role="tablist" aria-label="Profile sections">
+      <button type="button" class="tab-item active" data-tab="posts" id="tabPosts" role="tab" aria-selected="true"><span class="tab-label" id="tabPostsLabel">Posts</span><span class="tab-count" id="tabPostsCount">0</span></button>
+      <button type="button" class="tab-item" data-tab="about" id="tabAbout" role="tab" aria-selected="false"><span class="tab-label" id="tabAboutLabel">About</span></button>
+      <button type="button" class="tab-item" data-tab="dramas" id="tabDramas" role="tab" aria-selected="false"><span class="tab-label" id="tabDramasLabel">Dramas</span><span class="tab-count" id="tabDramasCount">0</span></button>
+      <button type="button" class="tab-item" data-tab="social" id="tabSocial" role="tab" aria-selected="false"><span class="tab-label" id="tabSocialLabel">Social Media</span><span class="tab-count" id="tabSocialCount">0</span></button>
+    </nav>
+
+    <main class="page-body">
+      <section class="search-results" id="searchResults" hidden aria-live="polite">
+        <div class="search-results-head">
+          <h2 id="searchResultsHeading">Search results</h2>
+          <p class="search-results-meta" id="searchResultsMeta"></p>
+        </div>
+        <div id="searchResultsBody"></div>
+      </section>
+
+      <div class="section-view active" id="view-posts">
+        <div class="two-col">
+          <aside class="sidebar">
+            <div class="card">
+              <h2 class="card-heading" id="sideIntroHeading">Intro</h2>
+              <div id="sideIntroContent"></div>
+            </div>
+            <div class="card">
+              <h2 class="card-heading" id="sideSocialHeading">Social Media</h2>
+              <div class="social-wrap" id="sideSocialContent"></div>
+            </div>
+          </aside>
+          <section>
+            <div id="timelineFeed"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="section-view" id="view-about">
+        <div class="card">
+          <h2 class="card-heading" id="aboutTabHeading">Personal Details</h2>
+          <div id="aboutTabContent"></div>
+        </div>
+      </div>
+
+      <div class="section-view" id="view-dramas">
+        <div class="card">
+          <div class="drama-switcher" role="group" aria-label="Drama Category">
+            <button type="button" class="drama-mode-btn active" id="btnUpcomingMode" data-drama-mode="upcoming">Upcoming Dramas</button>
+            <button type="button" class="drama-mode-btn" id="btnReleasedMode" data-drama-mode="released">Dramas Worked On</button>
+          </div>
+          <h2 class="card-heading" id="activeDramaHeading">Upcoming Dramas &amp; Launch Dates</h2>
+          <div id="activeDramaContainer"></div>
+        </div>
+      </div>
+
+      <div class="section-view" id="view-social">
+        <div class="card">
+          <h2 class="card-heading" id="socialTabHeading">Social Media Links</h2>
+          <div class="social-wrap" id="fullSocialContent"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="siteFooter"></footer>
   </div>
 
-  <main class="page-body">
-    <div class="section-view active" id="view-posts">
-      <div class="two-col">
-        <aside>
-          <div class="card">
-            <h2 class="card-heading" id="sideIntroHeading">Intro</h2>
-            <div id="sideIntroContent"></div>
-          </div>
-          <div class="card">
-            <h2 class="card-heading" id="sideSocialHeading">Social Media</h2>
-            <div class="social-wrap" id="sideSocialContent"></div>
-          </div>
-        </aside>
-        <section>
-          <div id="timelineFeed"></div>
-        </section>
-      </div>
-    </div>
-
-    <div class="section-view" id="view-about">
-      <div class="card">
-        <h2 class="card-heading" id="aboutTabHeading">Personal Details</h2>
-        <div id="aboutTabContent"></div>
-      </div>
-    </div>
-
-    <div class="section-view" id="view-dramas">
-      <div class="card">
-        <div class="drama-switcher" role="group" aria-label="Drama Category">
-          <button type="button" class="drama-mode-btn active" id="btnUpcomingMode" data-drama-mode="upcoming">Upcoming Dramas</button>
-          <button type="button" class="drama-mode-btn" id="btnReleasedMode" data-drama-mode="released">Dramas Worked On</button>
-        </div>
-        <h2 class="card-heading" id="activeDramaHeading">Upcoming Dramas & Launch Dates</h2>
-        <div id="activeDramaContainer"></div>
-      </div>
-    </div>
-
-    <div class="section-view" id="view-social">
-      <div class="card">
-        <h2 class="card-heading" id="socialTabHeading">Social Media Links</h2>
-        <div class="social-wrap" id="fullSocialContent"></div>
-      </div>
-    </div>
-  </main>
-
-  <div class="lightbox-backdrop" id="imageLightbox">
+  <div class="lightbox-backdrop" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
     <div class="lightbox-box">
-      <img src="" alt="Full View" id="lightboxImg" />
+      <img alt="Full View" id="lightboxImg" />
       <button type="button" class="lightbox-close" id="closeLightboxBtn">Close ✕</button>
     </div>
   </div>
 
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script>
-    window.addEventListener("error", function () {
-      var nameEl = document.getElementById("displayNameText");
-      if (nameEl && nameEl.textContent === "Loading...") {
-        nameEl.textContent = "Profile";
-      }
-    });
-    window.addEventListener("unhandledrejection", function () {
-      var nameEl = document.getElementById("displayNameText");
-      if (nameEl && nameEl.textContent === "Loading...") {
-        nameEl.textContent = "Profile";
-      }
-    });
-  </script>
+    (function () {
+      "use strict";
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getFirestore, doc, getDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyATVa9EuRSy4NvOUh-YCR929gAawcRndZw",
-      authDomain: "nooralif-d8cb7.firebaseapp.com",
-      projectId: "nooralif-d8cb7",
-      storageBucket: "nooralif-d8cb7.firebasestorage.app",
-      messagingSenderId: "1098033743610",
-      appId: "1:1098033743610:web:a9b724e2c5ba85dae2eb43",
-      measurementId: "G-CDJM4D34B1"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const PROFILE_DOC_REF = doc(db, "profileSite", "mainProfile");
-
-    const CACHE_KEY = "fb_profile_fs_cache_v1";
-    const LANG_KEY = "fb_profile_selected_lang";
-    const THEME_KEY = "fb_profile_theme_mode";
-    const LOVED_ITEMS_KEY = "fb_profile_user_loved_items_v1";
-
-    function cloneObj(obj) {
-      return JSON.parse(JSON.stringify(obj));
-    }
-
-    function withTimeout(promise, ms = 2500) {
-      return Promise.race([
-        promise,
-        new Promise((resolve) => setTimeout(() => resolve(null), ms))
-      ]);
-    }
-
-    const SOCIAL_LOGOS = {
-      facebook: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>`,
-      youtube: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>`,
-      telegram: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.66c.18-.8-.58-1.46-1.33-1.17L2.88 10.35c-.82.32-.78 1.5.06 1.76l4.48 1.4 1.73 5.56c.24.78 1.24.98 1.76.35l2.48-3.03 4.68 3.45c.65.48 1.58.13 1.75-.66l2.13-13.15zM8.33 13.06l9.66-6.09-7.77 7.2-.31 3.34-1.58-4.45z"/></svg>`,
-      instagram: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>`,
-      tiktok: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z"/></svg>`,
-      whatsapp: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.02c-.24.68-1.4 1.3-1.92 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.63-2.96-1.28-4.89-4.26-5.04-4.46-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.6-.37.8-.37.2 0 .4.01.58.01.19 0 .44-.07.69.52.25.6.85 2.08.92 2.23.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.08.99.3.15.5.22.58.35.08.12.08.72-.16 1.4z"/></svg>`,
-      x: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
-      linkedin: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>`,
-      messenger: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.2 5.42 3.15 7.16.16.15.26.35.27.57l.05 1.78c.02.56.6.93 1.11.7l1.98-.87c.17-.08.36-.1.55-.05.97.27 2.01.41 2.89.41 5.64 0 10-4.13 10-9.7S17.64 2 12 2zm1.01 13.06-2.55-2.72-4.97 2.72 5.47-5.8 2.61 2.72 4.91-2.72-5.46 5.8z"/></svg>`,
-      threads: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.762 2.119-1.207 3.583-1.286a13.2 13.2 0 0 1 2.607.123v-1.21c0-.94-.326-1.653-.97-2.118-.578-.418-1.367-.622-2.345-.607-1.148.017-2.046.329-2.671.926l-1.39-1.45c1.003-.96 2.345-1.458 3.99-1.482 1.564-.022 2.838.374 3.788 1.178.983.833 1.503 2.042 1.546 3.595l.014.48c1.193.588 2.084 1.425 2.65 2.495.752 1.425.925 3.854-.84 5.95-1.766 2.096-4.187 3.166-7.206 3.186h-.014zm.03-11.205c-1.883.099-3.058.854-3.004 1.923.035.69.43 1.24 1.11 1.55.568.258 1.326.373 2.132.328 1.07-.06 1.87-.455 2.445-1.208.377-.493.643-1.14.796-1.93a11.34 11.34 0 0 0-3.524-.663z"/></svg>`,
-      snapchat: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.03.19.06.337.06.404 0 .938-.223 1.216-.361.26-.13.503-.206.727-.206.447 0 .823.27.943.673.133.448-.055.948-.47 1.244-.36.256-.97.547-1.662.785-.245.084-.41.298-.427.555-.023.337.053.724.228 1.15.498 1.211 1.564 2.427 3.168 3.128.316.138.526.442.536.786.01.345-.182.66-.489.804-.847.397-1.894.687-2.942.816-.17.021-.312.142-.356.308-.083.31-.21.747-.42 1.064-.247.372-.637.547-1.192.547-.456 0-.968-.114-1.522-.237-.665-.148-1.418-.315-2.226-.315-.825 0-1.564.172-2.215.324-.568.133-1.06.248-1.503.248-.605 0-1.012-.202-1.246-.617-.182-.323-.292-.72-.365-1.005-.042-.163-.182-.282-.35-.303-1.049-.13-2.096-.42-2.943-.817-.307-.144-.499-.459-.489-.803.01-.344.22-.648.536-.786 1.604-.701 2.67-1.917 3.168-3.128.175-.426.251-.813.228-1.15-.017-.257-.182-.471-.427-.555-.692-.238-1.302-.529-1.662-.785-.415-.296-.603-.796-.47-1.244.12-.403.496-.673.943-.673.224 0 .467.076.727.206.278.138.812.361 1.216.361.147 0 .262-.03.337-.06-.008-.165-.018-.33-.03-.51l-.003-.06c-.104-1.628-.23-3.654.299-4.847C7.859 1.069 11.216.793 12.206.793z"/></svg>`,
-      pinterest: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.017 2C6.486 2 2 6.486 2 12.017c0 4.243 2.637 7.868 6.36 9.327-.088-.792-.167-2.008.035-2.873.182-.782 1.174-4.977 1.174-4.977s-.3-.6-.3-1.487c0-1.393.808-2.433 1.813-2.433.855 0 1.268.642 1.268 1.411 0 .86-.548 2.146-.831 3.338-.236.999.5 1.814 1.484 1.814 1.781 0 3.151-1.878 3.151-4.587 0-2.398-1.723-4.075-4.184-4.075-2.85 0-4.522 2.138-4.522 4.347 0 .861.331 1.784.745 2.286.082.099.094.186.069.287-.076.316-.246.999-.279 1.139-.044.183-.145.222-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.965-.527-2.291-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.531 0 10.017-4.486 10.017-10.017C22.034 6.486 17.548 2 12.017 2z"/></svg>`,
-      link: `<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.982 2.982 0 0 0 0-4.24 2.982 2.982 0 0 0-4.24 0l-3.53 3.53a2.982 2.982 0 0 0 0 4.24l.46.46zm2.82-2.82c-.41-.39-.41-1.03 0-1.42.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.43l-.47.47a2.982 2.982 0 0 0 0 4.24 2.982 2.982 0 0 0 4.24 0l3.53-3.53a2.982 2.982 0 0 0 0-4.24l-.46-.46z"/></svg>`
-    };
-
-    function detectSocialLogoKey(item = {}) {
-      if (item.key && SOCIAL_LOGOS[item.key]) return item.key;
-      const combined = `${item.label?.en || ""} ${item.label?.bn || ""} ${item.url || ""}`.toLowerCase();
-      if (combined.includes("facebook") || combined.includes("fb.com")) return "facebook";
-      if (combined.includes("youtube") || combined.includes("youtu.be")) return "youtube";
-      if (combined.includes("telegram") || combined.includes("t.me")) return "telegram";
-      if (combined.includes("instagram")) return "instagram";
-      if (combined.includes("tiktok")) return "tiktok";
-      if (combined.includes("whatsapp") || combined.includes("wa.me")) return "whatsapp";
-      if (combined.includes("twitter") || combined.includes("x.com")) return "x";
-      if (combined.includes("linkedin")) return "linkedin";
-      if (combined.includes("messenger") || combined.includes("m.me")) return "messenger";
-      if (combined.includes("threads")) return "threads";
-      if (combined.includes("snapchat")) return "snapchat";
-      if (combined.includes("pinterest")) return "pinterest";
-      return "";
-    }
-
-    const VERIFIED_BADGE_SVG = `
-      <span class="verified-badge-sm" title="Verified" aria-label="Verified">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-          <circle cx="12" cy="12" r="10" fill="#eab308" />
-          <path fill="#ffffff" d="M10.2 15.6l-3.1-3.1 1.4-1.4 1.7 1.7 4.7-4.7 1.4 1.4-6.1 6.1z" />
-        </svg>
-      </span>
-    `;
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function sanitizeUrl(url) {
-      const trimmed = String(url ?? "").trim();
-      if (!trimmed) return "";
-      if (/^(https?:\/\/|data:image\/(png|jpe?g|gif|webp);base64,)/i.test(trimmed)) {
-        return trimmed;
-      }
-      return "";
-    }
-
-    function formatPostDate(dateInput = new Date(), lang = "en") {
-      const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
-      const validDate = Number.isNaN(d.getTime()) ? new Date() : d;
-      const locale = lang === "bn" ? "bn-BD" : "en-US";
-      return new Intl.DateTimeFormat(locale, {
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-      }).format(validDate);
-    }
-
-    function resolvePostDate(post, lang) {
-      if (post && post.createdAt) {
-        return formatPostDate(post.createdAt, lang);
-      }
-      if (post && post.date && post.date !== "Today") {
-        return post.date;
-      }
-      return formatPostDate(new Date(), lang);
-    }
-
-    const DEFAULT_PROFILE_DATA = {
-      profile: {
-        name: { en: "Profile", bn: "প্রোফাইল" },
-        bio: { en: "", bn: "" },
-        showBio: true,
-        role: { en: "", bn: "" },
-        showRole: true,
-        address: { en: "", bn: "" },
-        showAddress: true,
-        hometown: { en: "", bn: "" },
-        showHometown: true,
-        education: { en: "", bn: "" },
-        showEducation: true,
-        relationship: { en: "", bn: "" },
-        showRelationship: true,
-        bloodGroup: { en: "", bn: "" },
-        showBloodGroup: true,
-        height: { en: "", bn: "" },
-        showHeight: true,
-        email: "",
-        showEmail: true,
-        dob: "",
-        showDob: true,
-        phone: "",
-        showPhone: false,
-        extraInfo: { en: "", bn: "" },
-        showExtraInfo: true,
-        avatarUrl: "",
-        coverUrl: ""
-      },
-      socials: [],
-      upcomingDramas: [],
-      releasedDramas: [],
-      otherWorks: [],
-      posts: [],
-      reactions: {}
-    };
-
-    const LABELS = {
-      en: {
-        brand: "Profile",
-        defaultName: "Profile",
-        loadingText: "Loading...",
-        tabPosts: "Posts",
-        tabAbout: "About",
-        tabDramas: "Dramas",
-        tabSocial: "Social Media",
-        btnUpcoming: "Upcoming Dramas",
-        btnReleased: "Dramas Worked On",
-        intro: "Intro",
-        aboutTitle: "Personal Details",
-        socialTitle: "Social Media",
-        upcomingTitle: "Upcoming Dramas & Launch Dates",
-        releasedTitle: "Dramas Worked On",
-        darkMode: "Dark",
-        lightMode: "Light",
-        bioKey: "Bio",
-        roleKey: "Work / Role",
-        addressKey: "Current Address",
-        hometownKey: "Hometown",
-        educationKey: "Education",
-        relationshipKey: "Relationship",
-        bloodGroupKey: "Blood Group",
-        heightKey: "Height",
-        emailKey: "Email",
-        dobKey: "Date of Birth",
-        phoneKey: "Phone",
-        extraKey: "More Details",
-        launchPrefix: "Launch Date",
-        comingSoonBadge: "Coming Soon",
-        watchBtn: "Watch Drama",
-        openBtn: "Open Link",
-        loveLabel: "Love",
-        linkText: "Link",
-        emptyPosts: "No posts available.",
-        emptyDramas: "No dramas added yet.",
-        emptySocial: "No social links added yet.",
-        emptyDetails: "No details set yet."
-      },
-      bn: {
-        brand: "প্রোফাইল",
-        defaultName: "প্রোফাইল",
-        loadingText: "লোড হচ্ছে...",
-        tabPosts: "পোস্ট",
-        tabAbout: "পরিচিতি",
-        tabDramas: "নাটক",
-        tabSocial: "সোশ্যাল মিডিয়া",
-        btnUpcoming: "লঞ্চ হবে",
-        btnReleased: "কাজ হয়ে গেছে",
-        intro: "পরিচিতি",
-        aboutTitle: "ব্যক্তিগত তথ্য",
-        socialTitle: "সোশ্যাল মিডিয়া",
-        upcomingTitle: "আপকামিং নাটক ও লঞ্চ ডেট",
-        releasedTitle: "যেসব নাটকে কাজ করেছি",
-        darkMode: "ডার্ক",
-        lightMode: "লাইট",
-        bioKey: "বায়ো",
-        roleKey: "পেশা / কাজ",
-        addressKey: "বর্তমান ঠিকানা",
-        hometownKey: "নিজ জেলা / বাড়ি",
-        educationKey: "শিক্ষা",
-        relationshipKey: "সম্পর্ক",
-        bloodGroupKey: "ব্লাড গ্রুপ",
-        heightKey: "হাইট",
-        emailKey: "ইমেইল",
-        dobKey: "জন্মতারিখ",
-        phoneKey: "ফোন নম্বর",
-        extraKey: "অতিরিক্ত তথ্য",
-        launchPrefix: "লঞ্চ ডেট",
-        comingSoonBadge: "কামিং সুন",
-        watchBtn: "নাটকটি দেখুন",
-        openBtn: "লিংক খুলুন",
-        loveLabel: "লাভ",
-        linkText: "লিংক",
-        emptyPosts: "কোনো পোস্ট যুক্ত করা হয়নি।",
-        emptyDramas: "কোনো নাটকের তথ্য যুক্ত করা হয়নি।",
-        emptySocial: "কোনো সোশ্যাল লিংক যুক্ত করা হয়নি।",
-        emptyDetails: "কোনো তথ্য সেট করা হয়নি।"
-      }
-    };
-
-    let currentLang = localStorage.getItem(LANG_KEY) === "bn" ? "bn" : "en";
-    let isDarkMode = localStorage.getItem(THEME_KEY) === "dark";
-    let activeDramaMode = "upcoming";
-    let profileData = cloneObj(DEFAULT_PROFILE_DATA);
-    let lovedIds = new Set(JSON.parse(localStorage.getItem(LOVED_ITEMS_KEY) || "[]"));
-    let pendingLoveIds = new Set();
-
-    function applyThemeUI() {
-      const t = LABELS[currentLang];
-      document.body.classList.toggle("dark-mode", isDarkMode);
-      document.getElementById("themeIcon").textContent = isDarkMode ? "☀️" : "🌙";
-      document.getElementById("themeLabel").textContent = isDarkMode ? t.lightMode : t.darkMode;
-    }
-
-    document.getElementById("themeToggleBtn").addEventListener("click", () => {
-      isDarkMode = !isDarkMode;
-      localStorage.setItem(THEME_KEY, isDarkMode ? "dark" : "light");
-      applyThemeUI();
-    });
-
-    function openLightbox(src) {
-      const safeSrc = sanitizeUrl(src);
-      if (!safeSrc) return;
-      document.getElementById("lightboxImg").src = safeSrc;
-      document.getElementById("imageLightbox").classList.add("open");
-    }
-
-    document.getElementById("closeLightboxBtn").addEventListener("click", () => {
-      document.getElementById("imageLightbox").classList.remove("open");
-    });
-
-    document.getElementById("imageLightbox").addEventListener("click", (e) => {
-      if (e.target.id === "imageLightbox") {
-        e.currentTarget.classList.remove("open");
-      }
-    });
-
-    function normalizePayload(record) {
-      if (!record || typeof record !== "object") return cloneObj(DEFAULT_PROFILE_DATA);
-      const dp = DEFAULT_PROFILE_DATA.profile;
-      const rp = record.profile || {};
-      return {
-        profile: {
-          ...cloneObj(dp),
-          ...rp,
-          name: { ...dp.name, ...(rp.name || {}) },
-          bio: { ...dp.bio, ...(rp.bio || {}) },
-          role: { ...dp.role, ...(rp.role || {}) },
-          address: { ...dp.address, ...(rp.address || {}) },
-          hometown: { ...dp.hometown, ...(rp.hometown || {}) },
-          education: { ...dp.education, ...(rp.education || {}) },
-          relationship: { ...dp.relationship, ...(rp.relationship || {}) },
-          bloodGroup: { ...dp.bloodGroup, ...(rp.bloodGroup || {}) },
-          height: { ...dp.height, ...(rp.height || {}) },
-          extraInfo: { ...dp.extraInfo, ...(rp.extraInfo || {}) }
-        },
-        socials: Array.isArray(record.socials) ? record.socials : [],
-        upcomingDramas: Array.isArray(record.upcomingDramas) ? record.upcomingDramas : [],
-        releasedDramas: Array.isArray(record.releasedDramas) ? record.releasedDramas : [],
-        otherWorks: Array.isArray(record.otherWorks) ? record.otherWorks : [],
-        posts: Array.isArray(record.posts) ? record.posts : [],
-        reactions: record.reactions && typeof record.reactions === "object" ? record.reactions : {}
+      var firebaseConfig = {
+        apiKey: "AIzaSyATVa9EuRSy4NvOUh-YCR929gAawcRndZw",
+        authDomain: "nooralif-d8cb7.firebaseapp.com",
+        projectId: "nooralif-d8cb7",
+        storageBucket: "nooralif-d8cb7.firebasestorage.app",
+        messagingSenderId: "1098033743610",
+        appId: "1:1098033743610:web:a9b724e2c5ba85dae2eb43",
+        measurementId: "G-CDJM4D34B1"
       };
-    }
 
-    function resolveText(field, lang) {
-      if (!field) return "";
-      if (typeof field === "string") return field;
-      if (lang === "bn") return field.bn || field.en || "";
-      return field.en || field.bn || "";
-    }
+      var PROFILE_DOC_REF = null;
+      try {
+        if (window.firebase && firebase.initializeApp && firebase.firestore) {
+          var app = firebase.initializeApp(firebaseConfig);
+          var db = firebase.firestore(app);
+          PROFILE_DOC_REF = db.collection("profileSite").doc("mainProfile");
+        }
+      } catch (err) { console.error(err); }
 
-    function resolveLaunchDate(item, lang) {
-      if (!item || typeof item !== "object") return "";
-      let raw = "";
-      if (item.launchDate && typeof item.launchDate === "object") {
-        raw = resolveText(item.launchDate, lang);
-      } else {
-        raw = String(item.launchDate ?? item.releaseDate ?? item.date ?? "");
+      var CACHE_KEY = "fb_profile_fs_cache_v1";
+      var LANG_KEY = "fb_profile_selected_lang";
+      var THEME_KEY = "fb_profile_theme_mode";
+      var LOVED_ITEMS_KEY = "fb_profile_user_loved_items_v1";
+
+      function cloneObj(obj) { return JSON.parse(JSON.stringify(obj)); }
+      function withTimeout(promise, ms) {
+        ms = ms || 2500;
+        return Promise.race([promise, new Promise(function (resolve) { setTimeout(function () { resolve(null); }, ms); })]);
       }
-      const cleaned = raw.trim();
-      if (!cleaned) return "";
-      if (/^(coming\s*soon|কামিং\s*সুন|শীঘ্রই\s*আসছে|tba|n\/a|none|null)$/i.test(cleaned)) {
+      function storageGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+      function storageSet(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+
+      var SOCIAL_LOGOS = {
+        facebook: '<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>',
+        youtube: '<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>',
+        telegram: '<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.66c.18-.8-.58-1.46-1.33-1.17L2.88 10.35c-.82.32-.78 1.5.06 1.76l4.48 1.4 1.73 5.56c.24.78 1.24.98 1.76.35l2.48-3.03 4.68 3.45c.65.48 1.58.13 1.75-.66l2.13-13.15zM8.33 13.06l9.66-6.09-7.77 7.2-.31 3.34-1.58-4.45z"/></svg>',
+        instagram: '<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>',
+        tiktok: '<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z"/></svg>',
+        whatsapp: '<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.02c-.24.68-1.4 1.3-1.92 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.63-2.96-1.28-4.89-4.26-5.04-4.46-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.6-.37.8-.37.2 0 .4.01.58.01.19 0 .44-.07.69.52.25.6.85 2.08.92 2.23.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.08.99.3.15.5.22.58.35.08.12.08.72-.16 1.4z"/></svg>',
+        x: '<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+        linkedin: '<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>',
+        messenger: '<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.2 5.42 3.15 7.16.16.15.26.35.27.57l.05 1.78c.02.56.6.93 1.11.7l1.98-.87c.17-.08.36-.1.55-.05.97.27 2.01.41 2.89.41 5.64 0 10-4.13 10-9.7S17.64 2 12 2zm1.01 13.06-2.55-2.72-4.97 2.72 5.47-5.8 2.61 2.72 4.91-2.72-5.46 5.8z"/></svg>',
+        threads: '<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.762 2.119-1.207 3.583-1.286a13.2 13.2 0 0 1 2.607.123v-1.21c0-.94-.326-1.653-.97-2.118-.578-.418-1.367-.622-2.345-.607-1.148.017-2.046.329-2.671.926l-1.39-1.45c1.003-.96 2.345-1.458 3.99-1.482 1.564-.022 2.838.374 3.788 1.178.983.833 1.503 2.042 1.546 3.595l.014.48c1.193.588 2.084 1.425 2.65 2.495.752 1.425.925 3.854-.84 5.95-1.766 2.096-4.187 3.166-7.206 3.186h-.014zm.03-11.205c-1.883.099-3.058.854-3.004 1.923.035.69.43 1.24 1.11 1.55.568.258 1.326.373 2.132.328 1.07-.06 1.87-.455 2.445-1.208.377-.493.643-1.14.796-1.93a11.34 11.34 0 0 0-3.524-.663z"/></svg>',
+        snapchat: '<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.03.19.06.337.06.404 0 .938-.223 1.216-.361.26-.13.503-.206.727-.206.447 0 .823.27.943.673.133.448-.055.948-.47 1.244-.36.256-.97.547-1.662.785-.245.084-.41.298-.427.555-.023.337.053.724.228 1.15.498 1.211 1.564 2.427 3.168 3.128.316.138.526.442.536.786.01.345-.182.66-.489.804-.847.397-1.894.687-2.942.816-.17.021-.312.142-.356.308-.083.31-.21.747-.42 1.064-.247.372-.637.547-1.192.547-.456 0-.968-.114-1.522-.237-.665-.148-1.418-.315-2.226-.315-.825 0-1.564.172-2.215.324-.568.133-1.06.248-1.503.248-.605 0-1.012-.202-1.246-.617-.182-.323-.292-.72-.365-1.005-.042-.163-.182-.282-.35-.303-1.049-.13-2.096-.42-2.943-.817-.307-.144-.499-.459-.489-.803.01-.344.22-.648.536-.786 1.604-.701 2.67-1.917 3.168-3.128.175-.426.251-.813.228-1.15-.017-.257-.182-.471-.427-.555-.692-.238-1.302-.529-1.662-.785-.415-.296-.603-.796-.47-1.244.12-.403.496-.673.943-.673.224 0 .467.076.727.206.278.138.812.361 1.216.361.147 0 .262-.03.337-.06-.008-.165-.018-.33-.03-.51l-.003-.06c-.104-1.628-.23-3.654.299-4.847C7.859 1.069 11.216.793 12.206.793z"/></svg>',
+        pinterest: '<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.017 2C6.486 2 2 6.486 2 12.017c0 4.243 2.637 7.868 6.36 9.327-.088-.792-.167-2.008.035-2.873.182-.782 1.174-4.977 1.174-4.977s-.3-.6-.3-1.487c0-1.393.808-2.433 1.813-2.433.855 0 1.268.642 1.268 1.411 0 .86-.548 2.146-.831 3.338-.236.999.5 1.814 1.484 1.814 1.781 0 3.151-1.878 3.151-4.587 0-2.398-1.723-4.075-4.184-4.075-2.85 0-4.522 2.138-4.522 4.347 0 .861.331 1.784.745 2.286.082.099.094.186.069.287-.076.316-.246.999-.279 1.139-.044.183-.145.222-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.965-.527-2.291-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.531 0 10.017-4.486 10.017-10.017C22.034 6.486 17.548 2 12.017 2z"/></svg>',
+        link: '<svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.982 2.982 0 0 0 0-4.24 2.982 2.982 0 0 0-4.24 0l-3.53 3.53a2.982 2.982 0 0 0 0 4.24l.46.46zm2.82-2.82c-.41-.39-.41-1.03 0-1.42.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.43l-.47.47a2.982 2.982 0 0 0 0 4.24 2.982 2.982 0 0 0 4.24 0l3.53-3.53a2.982 2.982 0 0 0 0-4.24l-.46-.46z"/></svg>'
+      };
+      var SOCIAL_COLORS = {
+        facebook:"linear-gradient(120deg,#1877f2,#0d5bd6)", youtube:"linear-gradient(120deg,#ff3b30,#c40000)",
+        telegram:"linear-gradient(120deg,#37aee2,#1e96c8)", instagram:"linear-gradient(120deg,#f58529,#dd2a7b 55%,#8134af)",
+        tiktok:"linear-gradient(120deg,#161823,#3a3f5c)", whatsapp:"linear-gradient(120deg,#25d366,#128c4a)",
+        x:"linear-gradient(120deg,#2b2f36,#000)", linkedin:"linear-gradient(120deg,#0a66c2,#084d92)",
+        messenger:"linear-gradient(120deg,#00b2ff,#006aff 55%,#a033ff)", threads:"linear-gradient(120deg,#2b2f36,#000)",
+        snapchat:"linear-gradient(120deg,#e8c400,#c9a400)", pinterest:"linear-gradient(120deg,#e60023,#b0001b)"
+      };
+
+      function detectSocialLogoKey(item) {
+        item = item || {};
+        if (item.key && SOCIAL_LOGOS[item.key]) return item.key;
+        var combined = (((item.label && item.label.en) || "") + " " + ((item.label && item.label.bn) || "") + " " + (item.url || "")).toLowerCase();
+        if (combined.indexOf("facebook") > -1 || combined.indexOf("fb.com") > -1) return "facebook";
+        if (combined.indexOf("youtube") > -1 || combined.indexOf("youtu.be") > -1) return "youtube";
+        if (combined.indexOf("telegram") > -1 || combined.indexOf("t.me") > -1) return "telegram";
+        if (combined.indexOf("instagram") > -1) return "instagram";
+        if (combined.indexOf("tiktok") > -1) return "tiktok";
+        if (combined.indexOf("whatsapp") > -1 || combined.indexOf("wa.me") > -1) return "whatsapp";
+        if (combined.indexOf("twitter") > -1 || combined.indexOf("x.com") > -1) return "x";
+        if (combined.indexOf("linkedin") > -1) return "linkedin";
+        if (combined.indexOf("messenger") > -1 || combined.indexOf("m.me") > -1) return "messenger";
+        if (combined.indexOf("threads") > -1) return "threads";
+        if (combined.indexOf("snapchat") > -1) return "snapchat";
+        if (combined.indexOf("pinterest") > -1) return "pinterest";
         return "";
       }
-      return cleaned;
-    }
 
-    function resolveComingSoonBadge(item, upcoming, lang) {
-      const t = LABELS[lang];
-      if (!upcoming) return "";
-      if (item && item.showComingSoonBadge === false) return "";
-      if (item && item.comingSoonBadge && typeof item.comingSoonBadge === "object") {
-        const custom = resolveText(item.comingSoonBadge, lang).trim();
-        if (custom) return custom;
+      var VERIFIED_BADGE_SVG =
+        '<span class="verified-badge-sm" title="Verified" aria-label="Verified">' +
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">' +
+        '<path fill="#eab308" d="M12 1.7l2.5 2 3.2-.4 1 3.1 3 1.3-1.2 3 1.2 3-3 1.3-1 3.1-3.2-.4-2.5 2-2.5-2-3.2.4-1-3.1-3-1.3 1.2-3-1.2-3 3-1.3 1-3.1 3.2.4z"/>' +
+        '<path fill="#ffffff" d="M10.2 15.6l-3.1-3.1 1.4-1.4 1.7 1.7 4.7-4.7 1.4 1.4-6.1 6.1z"/></svg></span>';
+
+      var HEART_FILLED = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.3 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21z" transform="scale(.92) translate(1 0)"/></svg>';
+      var HEART_OUTLINE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg>';
+      var MOON_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+      var SUN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>';
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
       }
-      if (item && typeof item.comingSoonBadge === "string" && item.comingSoonBadge.trim()) {
-        return item.comingSoonBadge.trim();
+      function sanitizeUrl(url) {
+        var trimmed = String(url == null ? "" : url).trim();
+        if (!trimmed) return "";
+        if (/^(https?:\/\/|data:image\/(png|jpe?g|gif|webp);base64,)/i.test(trimmed)) return trimmed;
+        return "";
       }
-      return t.comingSoonBadge;
-    }
+      function formatPostDate(dateInput, lang) {
+        var d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+        var validDate = isNaN(d.getTime()) ? new Date() : d;
+        var locale = lang === "bn" ? "bn-BD" : "en-US";
+        return new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" }).format(validDate);
+      }
+      function resolvePostDate(post, lang) {
+        if (post && post.createdAt) return formatPostDate(post.createdAt, lang);
+        if (post && post.date && post.date !== "Today") return post.date;
+        return formatPostDate(new Date(), lang);
+      }
 
-    function shouldShowLaunchDate(item, upcoming, launchValue) {
-      if (!launchValue) return false;
-      if (item && (item.showLaunchDate === false || item.showDate === false)) return false;
-      return true;
-    }
+      var DEFAULT_PROFILE_DATA = {
+        profile: {
+          name: { en: "Profile", bn: "প্রোফাইল" },
+          bio: { en: "", bn: "" }, showBio: true,
+          role: { en: "", bn: "" }, showRole: true,
+          address: { en: "", bn: "" }, showAddress: true,
+          hometown: { en: "", bn: "" }, showHometown: true,
+          education: { en: "", bn: "" }, showEducation: true,
+          relationship: { en: "", bn: "" }, showRelationship: true,
+          bloodGroup: { en: "", bn: "" }, showBloodGroup: true,
+          height: { en: "", bn: "" }, showHeight: true,
+          email: "", showEmail: true,
+          dob: "", showDob: true,
+          phone: "", showPhone: false,
+          extraInfo: { en: "", bn: "" }, showExtraInfo: true,
+          avatarUrl: "", coverUrl: ""
+        },
+        socials: [], upcomingDramas: [], releasedDramas: [], otherWorks: [], posts: [], reactions: {}
+      };
 
-    function applyLanguageUI() {
-      const t = LABELS[currentLang];
-      document.documentElement.lang = currentLang;
-      document.getElementById("langEnBtn").classList.toggle("active", currentLang === "en");
-      document.getElementById("langBnBtn").classList.toggle("active", currentLang === "bn");
+      var LABELS = {
+        en: {
+          brand: "Profile", defaultName: "Profile", loadingText: "Loading...",
+          tabPosts: "Posts", tabAbout: "About", tabDramas: "Dramas", tabSocial: "Social Media",
+          btnUpcoming: "Upcoming Dramas", btnReleased: "Dramas Worked On",
+          intro: "Intro", aboutTitle: "Personal Details", socialTitle: "Social Media",
+          upcomingTitle: "Upcoming Dramas & Launch Dates", releasedTitle: "Dramas Worked On",
+          darkMode: "Dark", lightMode: "Light",
+          bioKey: "Bio", roleKey: "Work / Role", addressKey: "Current Address",
+          hometownKey: "Hometown", educationKey: "Education", relationshipKey: "Relationship",
+          bloodGroupKey: "Blood Group", heightKey: "Height", emailKey: "Email",
+          dobKey: "Date of Birth", phoneKey: "Phone", extraKey: "More Details",
+          launchPrefix: "Launch Date", comingSoonBadge: "Coming Soon",
+          watchBtn: "Watch Drama", openBtn: "Open Link", loveLabel: "Love", linkText: "Link",
+          emptyPosts: "No posts available.", emptyDramas: "No dramas added yet.",
+          emptySocial: "No social links added yet.", emptyDetails: "No details set yet.",
+          statPosts: "Total Posts", statUpcoming: "Upcoming", statReleased: "Dramas", statSocials: "Social Links", statLoves: "Total Loves",
+          downloadLabel: "HTML", closeLabel: "Close ✕",
+          searchPlaceholder: "Search dramas, posts...", searchClear: "Clear search",
+          searchResults: "Search results",
+          searchFound: "{count} result(s) found for \u201c{query}\u201d",
+          searchNoResults: "Nothing found",
+          searchNoResultsHint: "No drama or post matches \u201c{query}\u201d. Try a different title or keyword.",
+          searchGroupDramas: "Dramas", searchGroupPosts: "Posts", searchGroupOther: "More matches",
+          searchUpcoming: "Upcoming Drama", searchReleased: "Released Drama", searchOtherWork: "Other Work",
+          searchPost: "Post", searchProfile: "Profile", searchSocial: "Social Media",
+          searchViewProfile: "View profile"
+        },
+        bn: {
+          brand: "প্রোফাইল", defaultName: "প্রোফাইল", loadingText: "লোড হচ্ছে...",
+          tabPosts: "পোস্ট", tabAbout: "পরিচিতি", tabDramas: "নাটক", tabSocial: "সোশ্যাল মিডিয়া",
+          btnUpcoming: "লঞ্চ হবে", btnReleased: "কাজ হয়ে গেছে",
+          intro: "পরিচিতি", aboutTitle: "ব্যক্তিগত তথ্য", socialTitle: "সোশ্যাল মিডিয়া",
+          upcomingTitle: "আপকামিং নাটক ও লঞ্চ ডেট", releasedTitle: "যেসব নাটকে কাজ করেছি",
+          darkMode: "ডার্ক", lightMode: "লাইট",
+          bioKey: "বায়ো", roleKey: "পেশা / কাজ", addressKey: "বর্তমান ঠিকানা",
+          hometownKey: "নিজ জেলা / বাড়ি", educationKey: "শিক্ষা", relationshipKey: "সম্পর্ক",
+          bloodGroupKey: "ব্লাড গ্রুপ", heightKey: "হাইট", emailKey: "ইমেইল",
+          dobKey: "জন্মতারিখ", phoneKey: "ফোন নম্বর", extraKey: "অতিরিক্ত তথ্য",
+          launchPrefix: "লঞ্চ ডেট", comingSoonBadge: "কামিং সুন",
+          watchBtn: "নাটকটি দেখুন", openBtn: "লিংক খুলুন", loveLabel: "লাভ", linkText: "লিংক",
+          emptyPosts: "কোনো পোস্ট যুক্ত করা হয়নি।", emptyDramas: "কোনো নাটকের তথ্য যুক্ত করা হয়নি।",
+          emptySocial: "কোনো সোশ্যাল লিংক যুক্ত করা হয়নি।", emptyDetails: "কোনো তথ্য সেট করা হয়নি।",
+          statPosts: "মোট পোস্ট", statUpcoming: "আপকামিং", statReleased: "নাটক", statSocials: "সোশ্যাল লিংক", statLoves: "মোট লাভ",
+          downloadLabel: "HTML", closeLabel: "বন্ধ করুন ✕",
+          searchPlaceholder: "নাটক, পোস্ট খুঁজুন...", searchClear: "সার্চ মুছুন",
+          searchResults: "সার্চের ফলাফল",
+          searchFound: "\u201c{query}\u201d লিখে {count}টি ফলাফল পাওয়া গেছে",
+          searchNoResults: "কিছু পাওয়া যায়নি",
+          searchNoResultsHint: "\u201c{query}\u201d নামে কোনো নাটক বা পোস্ট মেলেনি। অন্য টাইটেল বা শব্দ লিখে আবার চেষ্টা করুন।",
+          searchGroupDramas: "নাটক", searchGroupPosts: "পোস্ট", searchGroupOther: "অন্যান্য মিল",
+          searchUpcoming: "আপকামিং নাটক", searchReleased: "রিলিজ হওয়া নাটক", searchOtherWork: "অন্যান্য কাজ",
+          searchPost: "পোস্ট", searchProfile: "প্রোফাইল", searchSocial: "সোশ্যাল মিডিয়া",
+          searchViewProfile: "প্রোফাইল দেখুন"
+        }
+      };
 
-      document.getElementById("navBrandText").textContent = t.brand;
-      document.getElementById("tabPosts").textContent = t.tabPosts;
-      document.getElementById("tabAbout").textContent = t.tabAbout;
-      document.getElementById("tabDramas").textContent = t.tabDramas;
-      document.getElementById("tabSocial").textContent = t.tabSocial;
+      var currentLang = storageGet(LANG_KEY) === "bn" ? "bn" : "en";
+      var storedTheme = storageGet(THEME_KEY);
+      var isDarkMode = storedTheme ? storedTheme === "dark"
+        : !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      var activeDramaMode = "upcoming";
+      var profileData = cloneObj(DEFAULT_PROFILE_DATA);
+      var lovedIds;
+      try { lovedIds = new Set(JSON.parse(storageGet(LOVED_ITEMS_KEY) || "[]")); }
+      catch (e) { lovedIds = new Set(); }
+      var pendingLoveIds = new Set();
+      var searchQuery = "";
+      var activeTab = "posts";
 
-      document.getElementById("btnUpcomingMode").textContent = t.btnUpcoming;
-      document.getElementById("btnReleasedMode").textContent = t.btnReleased;
-      document.getElementById("btnUpcomingMode").classList.toggle("active", activeDramaMode === "upcoming");
-      document.getElementById("btnReleasedMode").classList.toggle("active", activeDramaMode === "released");
+      function $(id) { return document.getElementById(id); }
 
-      document.getElementById("sideIntroHeading").textContent = t.intro;
-      document.getElementById("aboutTabHeading").textContent = t.aboutTitle;
-      document.getElementById("sideSocialHeading").textContent = t.socialTitle;
-      document.getElementById("socialTabHeading").textContent = t.socialTitle;
-      applyThemeUI();
-    }
+      function applyThemeUI() {
+        var t = LABELS[currentLang];
+        document.body.classList.toggle("dark-mode", isDarkMode);
+        $("themeIcon").innerHTML = isDarkMode ? SUN_ICON : MOON_ICON;
+        $("themeLabel").textContent = isDarkMode ? t.lightMode : t.darkMode;
+      }
+      $("themeToggleBtn").addEventListener("click", function () {
+        isDarkMode = !isDarkMode;
+        storageSet(THEME_KEY, isDarkMode ? "dark" : "light");
+        applyThemeUI();
+      });
 
-    document.querySelectorAll(".tab-item").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll(".tab-item").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        document.querySelectorAll(".section-view").forEach(v => {
-          v.classList.toggle("active", v.id === `view-${target}`);
+      $("downloadBtn").addEventListener("click", function () {
+        var html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = "index.html";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      });
+
+      function openLightbox(src) {
+        var safeSrc = sanitizeUrl(src);
+        if (!safeSrc) return;
+        $("lightboxImg").src = safeSrc;
+        $("imageLightbox").classList.add("open");
+        $("closeLightboxBtn").focus();
+      }
+      function closeLightbox() { $("imageLightbox").classList.remove("open"); }
+      $("closeLightboxBtn").addEventListener("click", closeLightbox);
+      $("imageLightbox").addEventListener("click", function (e) {
+        if (e.target.id === "imageLightbox") closeLightbox();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeLightbox();
+      });
+
+      function mergeField(def, val) {
+        var out = {}, k;
+        for (k in def) out[k] = def[k];
+        if (val && typeof val === "object") for (k in val) out[k] = val[k];
+        return out;
+      }
+      function normalizePayload(record) {
+        if (!record || typeof record !== "object") return cloneObj(DEFAULT_PROFILE_DATA);
+        var dp = DEFAULT_PROFILE_DATA.profile;
+        var rp = record.profile || {};
+        var profile = {}, k;
+        for (k in dp) profile[k] = cloneObj(dp[k]);
+        for (k in rp) profile[k] = rp[k];
+        ["name","bio","role","address","hometown","education","relationship","bloodGroup","height","extraInfo"]
+          .forEach(function (f) { profile[f] = mergeField(dp[f], rp[f]); });
+        return {
+          profile: profile,
+          socials: Array.isArray(record.socials) ? record.socials : [],
+          upcomingDramas: Array.isArray(record.upcomingDramas) ? record.upcomingDramas : [],
+          releasedDramas: Array.isArray(record.releasedDramas) ? record.releasedDramas : [],
+          otherWorks: Array.isArray(record.otherWorks) ? record.otherWorks : [],
+          posts: Array.isArray(record.posts) ? record.posts : [],
+          reactions: record.reactions && typeof record.reactions === "object" ? record.reactions : {}
+        };
+      }
+      function resolveText(field, lang) {
+        if (!field) return "";
+        if (typeof field === "string") return field;
+        if (lang === "bn") return field.bn || field.en || "";
+        return field.en || field.bn || "";
+      }
+      function resolveLaunchDate(item, lang) {
+        if (!item || typeof item !== "object") return "";
+        var raw = "";
+        if (item.launchDate && typeof item.launchDate === "object") raw = resolveText(item.launchDate, lang);
+        else raw = String(item.launchDate != null ? item.launchDate : (item.releaseDate != null ? item.releaseDate : (item.date != null ? item.date : "")));
+        var cleaned = raw.trim();
+        if (!cleaned) return "";
+        if (/^(coming\s*soon|কামিং\s*সুন|শীঘ্রই\s*আসছে|tba|n\/a|none|null)$/i.test(cleaned)) return "";
+        return cleaned;
+      }
+      function resolveComingSoonBadge(item, upcoming, lang) {
+        var t = LABELS[lang];
+        if (!upcoming) return "";
+        if (item && item.showComingSoonBadge === false) return "";
+        if (item && item.comingSoonBadge && typeof item.comingSoonBadge === "object") {
+          var custom = resolveText(item.comingSoonBadge, lang).trim();
+          if (custom) return custom;
+        }
+        if (item && typeof item.comingSoonBadge === "string" && item.comingSoonBadge.trim()) return item.comingSoonBadge.trim();
+        return t.comingSoonBadge;
+      }
+      function shouldShowLaunchDate(item, upcoming, launchValue) {
+        if (!launchValue) return false;
+        if (item && (item.showLaunchDate === false || item.showDate === false)) return false;
+        return true;
+      }
+
+      function applyLanguageUI() {
+        var t = LABELS[currentLang];
+        document.documentElement.lang = currentLang;
+        $("langEnBtn").classList.toggle("active", currentLang === "en");
+        $("langBnBtn").classList.toggle("active", currentLang === "bn");
+        $("navBrandText").textContent = t.brand;
+        $("tabPostsLabel").textContent = t.tabPosts;
+        $("tabAboutLabel").textContent = t.tabAbout;
+        $("tabDramasLabel").textContent = t.tabDramas;
+        $("tabSocialLabel").textContent = t.tabSocial;
+        $("btnUpcomingMode").textContent = t.btnUpcoming;
+        $("btnReleasedMode").textContent = t.btnReleased;
+        $("btnUpcomingMode").classList.toggle("active", activeDramaMode === "upcoming");
+        $("btnReleasedMode").classList.toggle("active", activeDramaMode === "released");
+        $("sideIntroHeading").textContent = t.intro;
+        $("aboutTabHeading").textContent = t.aboutTitle;
+        $("sideSocialHeading").textContent = t.socialTitle;
+        $("socialTabHeading").textContent = t.socialTitle;
+        $("statPostsLabel").textContent = t.statPosts;
+        $("statUpcomingLabel").textContent = t.statUpcoming;
+        $("statReleasedLabel").textContent = t.statReleased;
+        $("statSocialsLabel").textContent = t.statSocials;
+        $("statLovesLabel").textContent = t.statLoves;
+        $("downloadLabel").textContent = t.downloadLabel;
+        $("closeLightboxBtn").textContent = t.closeLabel;
+        $("searchInput").placeholder = t.searchPlaceholder;
+        $("searchInput").setAttribute("aria-label", t.searchPlaceholder);
+        $("searchClearBtn").setAttribute("aria-label", t.searchClear);
+        applyThemeUI();
+      }
+
+      document.querySelectorAll(".tab-item").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.dataset.tab;
+          activeTab = target;
+          if (searchQuery) clearSearch(false);
+          document.querySelectorAll(".tab-item").forEach(function (b) {
+            b.classList.remove("active"); b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("active"); btn.setAttribute("aria-selected", "true");
+          document.querySelectorAll(".section-view").forEach(function (v) {
+            v.classList.toggle("active", v.id === "view-" + target);
+          });
         });
       });
-    });
-
-    document.querySelectorAll(".drama-mode-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        activeDramaMode = btn.dataset.dramaMode === "released" ? "released" : "upcoming";
-        renderProfile(profileData);
-      });
-    });
-
-    async function applyAtomicLoveToggle(itemId) {
-      if (pendingLoveIds.has(itemId)) return;
-      pendingLoveIds.add(itemId);
-
-      const wasLoved = lovedIds.has(itemId);
-      const delta = wasLoved ? -1 : 1;
-      if (!profileData.reactions) profileData.reactions = {};
-      const currentCount = Math.max(0, Number(profileData.reactions[itemId] || 0));
-
-      if (wasLoved) {
-        lovedIds.delete(itemId);
-        profileData.reactions[itemId] = Math.max(0, currentCount - 1);
-      } else {
-        lovedIds.add(itemId);
-        profileData.reactions[itemId] = currentCount + 1;
-      }
-
-      localStorage.setItem(LOVED_ITEMS_KEY, JSON.stringify(Array.from(lovedIds)));
-      localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: profileData }));
-      renderProfile(profileData);
-
-      try {
-        await withTimeout(updateDoc(PROFILE_DOC_REF, {
-          [`reactions.${itemId}`]: increment(delta)
-        }), 2500);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        pendingLoveIds.delete(itemId);
-      }
-    }
-
-    function createLoveControl(itemId, actionLinkUrl = "", actionLinkLabel = "") {
-      const t = LABELS[currentLang];
-      const count = Math.max(0, Number(profileData.reactions?.[itemId] || 0));
-      const isLoved = lovedIds.has(itemId);
-
-      const wrap = document.createElement("div");
-      wrap.className = "feed-actions";
-
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `love-btn ${isLoved ? "loved" : ""}`;
-      btn.innerHTML = `<span>${isLoved ? "❤️" : "🤍"}</span><span>${escapeHtml(t.loveLabel)}</span><span>(${count})</span>`;
-      btn.addEventListener("click", () => applyAtomicLoveToggle(itemId));
-
-      wrap.appendChild(btn);
-
-      const cleanUrl = sanitizeUrl(actionLinkUrl);
-      if (cleanUrl) {
-        const linkEl = document.createElement("a");
-        linkEl.href = cleanUrl;
-        linkEl.target = "_blank";
-        linkEl.rel = "noopener noreferrer";
-        linkEl.className = "link-btn";
-        linkEl.textContent = actionLinkLabel || t.openBtn;
-        wrap.appendChild(linkEl);
-      }
-
-      return wrap;
-    }
-
-    function renderSocialButtons(container, socials) {
-      const t = LABELS[currentLang];
-      container.innerHTML = "";
-      const items = (socials || []).filter(s => s && s.enabled !== false && sanitizeUrl(s.url));
-      if (!items.length) {
-        container.innerHTML = `<div class="empty-note">${escapeHtml(t.emptySocial)}</div>`;
-        return;
-      }
-      items.forEach(s => {
-        const a = document.createElement("a");
-        a.href = sanitizeUrl(s.url);
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.className = "social-btn";
-        if (s.color && /^#[0-9a-fA-F]{3,8}$/.test(s.color)) {
-          a.style.background = s.color;
-        }
-        const labelText = resolveText(s.label, currentLang) || t.linkText;
-        const logoKey = detectSocialLogoKey(s);
-
-        if (logoKey && SOCIAL_LOGOS[logoKey]) {
-          a.innerHTML = `${SOCIAL_LOGOS[logoKey]}<span>${escapeHtml(labelText)}</span>`;
-        } else if (s.icon) {
-          a.innerHTML = `<span>${escapeHtml(s.icon)}</span><span>${escapeHtml(labelText)}</span>`;
-        } else {
-          a.innerHTML = `${SOCIAL_LOGOS.link}<span>${escapeHtml(labelText)}</span>`;
-        }
-        container.appendChild(a);
-      });
-    }
-
-    function buildDramaCard(item, index, ownerName, avatarUrl, upcoming) {
-      const t = LABELS[currentLang];
-      const title = resolveText(item.title, currentLang);
-      const caption = resolveText(item.caption, currentLang) || resolveText(item.details, currentLang);
-      const rawLaunch = resolveLaunchDate(item, currentLang);
-      const launch = shouldShowLaunchDate(item, upcoming, rawLaunch) ? rawLaunch : "";
-      const comingSoonText = resolveComingSoonBadge(item, upcoming, currentLang);
-      const dramaLink = sanitizeUrl(item.url);
-      const safeImg = sanitizeUrl(item.image);
-      const itemId = item.id || `${upcoming ? "up" : "rel"}_${index}_${title}`;
-
-      const hasBadges = Boolean(comingSoonText || launch);
-
-      const card = document.createElement("article");
-      card.className = "feed-item";
-
-      card.innerHTML = `
-        <div class="feed-top">
-          <div class="feed-user">
-            ${avatarUrl ? `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(ownerName)}" />` : ""}
-            <div>
-              <div class="feed-user-name">${escapeHtml(ownerName)}${VERIFIED_BADGE_SVG}</div>
-              ${title ? `<div class="feed-sub">${escapeHtml(title)}</div>` : ""}
-              ${hasBadges ? `
-                <div class="drama-meta-badges">
-                  ${comingSoonText ? `<span class="coming-soon-badge">${escapeHtml(comingSoonText)}</span>` : ""}
-                  ${launch ? `<span class="date-tag">${escapeHtml(t.launchPrefix)}: ${escapeHtml(launch)}</span>` : ""}
-                </div>
-              ` : ""}
-            </div>
-          </div>
-        </div>
-        ${caption ? `<div class="feed-text">${escapeHtml(caption)}</div>` : ""}
-        ${safeImg ? `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(title)}" class="feed-image" />` : ""}
-        <div class="feed-footer">
-          <span class="drama-label">${escapeHtml(title)}</span>
-          ${dramaLink
-            ? `<a href="${escapeHtml(dramaLink)}" target="_blank" rel="noopener noreferrer" class="link-btn">${escapeHtml(t.watchBtn)}</a>`
-            : ""}
-        </div>
-      `;
-
-      const imgEl = card.querySelector(".feed-image");
-      if (imgEl && safeImg) {
-        imgEl.addEventListener("click", () => openLightbox(safeImg));
-      }
-
-      card.insertBefore(createLoveControl(itemId), card.querySelector(".feed-footer"));
-      return card;
-    }
-
-    function buildPostCard(post, index, ownerName, avatarUrl) {
-      const t = LABELS[currentLang];
-      const caption = resolveText(post.caption, currentLang) || resolveText(post.text, currentLang);
-      const dateStr = resolvePostDate(post, currentLang);
-      const postLinkUrl = sanitizeUrl(post.linkUrl || post.url);
-      const postLinkLabel = resolveText(post.linkLabel, currentLang) || resolveText(post.buttonText, currentLang) || t.openBtn;
-      const safeImg = sanitizeUrl(post.image);
-      const itemId = post.id || `post_${index}_${dateStr}`;
-
-      const card = document.createElement("article");
-      card.className = "feed-item";
-      card.innerHTML = `
-        <div class="feed-top">
-          <div class="feed-user">
-            ${avatarUrl ? `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(ownerName)}" />` : ""}
-            <div>
-              <div class="feed-user-name">${escapeHtml(ownerName)}${VERIFIED_BADGE_SVG}</div>
-              <div class="feed-sub">${escapeHtml(dateStr)}</div>
-            </div>
-          </div>
-        </div>
-        ${caption ? `<div class="feed-text">${escapeHtml(caption)}</div>` : ""}
-        ${safeImg ? `<img src="${escapeHtml(safeImg)}" alt="Post" class="feed-image" />` : ""}
-      `;
-
-      const imgEl = card.querySelector(".feed-image");
-      if (imgEl && safeImg) {
-        imgEl.addEventListener("click", () => openLightbox(safeImg));
-      }
-
-      card.appendChild(createLoveControl(itemId, postLinkUrl, postLinkLabel));
-      return card;
-    }
-
-    function isFieldEnabled(p, flagName) {
-      return p[flagName] !== false;
-    }
-
-    function buildDetailsMarkup(p, bioStr, includeExtended) {
-      const t = LABELS[currentLang];
-      const roleStr = resolveText(p.role, currentLang);
-      const addressStr = resolveText(p.address, currentLang);
-      const hometownStr = resolveText(p.hometown, currentLang);
-      const educationStr = resolveText(p.education, currentLang);
-      const relationshipStr = resolveText(p.relationship, currentLang);
-      const bloodGroupStr = resolveText(p.bloodGroup, currentLang);
-      const heightStr = resolveText(p.height, currentLang);
-      const extraStr = resolveText(p.extraInfo, currentLang);
-
-      const lines = [];
-      if (isFieldEnabled(p, "showBio") && bioStr) {
-        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.bioKey)}:</span> ${escapeHtml(bioStr)}</div>`);
-      }
-      if (isFieldEnabled(p, "showRole") && roleStr) {
-        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.roleKey)}:</span> ${escapeHtml(roleStr)}</div>`);
-      }
-      if (isFieldEnabled(p, "showAddress") && addressStr) {
-        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.addressKey)}:</span> ${escapeHtml(addressStr)}</div>`);
-      }
-      if (includeExtended && isFieldEnabled(p, "showHometown") && hometownStr) {
-        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.hometownKey)}:</span> ${escapeHtml(hometownStr)}</div>`);
-      }
-      if (includeExtended && isFieldEnabled(p, "showEducation") && educationStr) {
-        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.educationKey)}:</span> ${escapeHtml(educationStr)}</div>`);
-      }
-      if (includeExtended && isFieldEnabled(p, "showRelationship") && relationshipStr) {
-        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.relationshipKey)}:</span> ${escapeHtml(relationshipStr)}</div>`);
-      }
-      if (includeExtended && isFieldEnabled(p, "showBloodGroup") && bloodGroupStr) {
-        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.bloodGroupKey)}:</span> ${escapeHtml(bloodGroupStr)}</div>`);
-      }
-      if (includeExtended && isFieldEnabled(p, "showHeight") && heightStr) {
-        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.heightKey)}:</span> ${escapeHtml(heightStr)}</div>`);
-      }
-      if (isFieldEnabled(p, "showDob") && p.dob) {
-        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.dobKey)}:</span> ${escapeHtml(p.dob)}</div>`);
-      }
-      if (p.showPhone && p.phone) {
-        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.phoneKey)}:</span> ${escapeHtml(p.phone)}</div>`);
-      }
-      if (includeExtended && isFieldEnabled(p, "showEmail") && p.email) {
-        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.emailKey)}:</span> ${escapeHtml(p.email)}</div>`);
-      }
-      if (includeExtended && isFieldEnabled(p, "showExtraInfo") && extraStr) {
-        lines.push(`<div class="detail-line"><span class="detail-key">${escapeHtml(t.extraKey)}:</span> ${escapeHtml(extraStr)}</div>`);
-      }
-
-      return lines.join("");
-    }
-
-    function buildInitialsBadge(nameStr) {
-      const parts = String(nameStr || "").trim().split(/\s+/).filter(Boolean);
-      if (!parts.length) return "••";
-      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-      return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-    }
-
-    function renderProfile(data) {
-      applyLanguageUI();
-      if (!data) return;
-
-      const t = LABELS[currentLang];
-      const p = data.profile || {};
-      const nameStr = resolveText(p.name, currentLang) || t.defaultName;
-      const bioStr = resolveText(p.bio, currentLang);
-      const avatarSrc = sanitizeUrl(p.avatarUrl);
-      const coverSrc = sanitizeUrl(p.coverUrl);
-
-      document.getElementById("navLogoBadge").textContent = buildInitialsBadge(nameStr);
-
-      const coverEl = document.getElementById("coverPhoto");
-      if (coverSrc) {
-        coverEl.style.backgroundImage = `url('${coverSrc.replace(/'/g, "%27")}')`;
-        coverEl.onclick = () => openLightbox(coverSrc);
-      } else {
-        coverEl.style.backgroundImage = "";
-        coverEl.onclick = null;
-      }
-
-      const avatarImgEl = document.getElementById("avatarPhoto");
-      if (avatarSrc) {
-        avatarImgEl.src = avatarSrc;
-        avatarImgEl.style.display = "block";
-        document.getElementById("avatarFrame").onclick = () => openLightbox(avatarSrc);
-      } else {
-        avatarImgEl.removeAttribute("src");
-        avatarImgEl.style.display = "none";
-        document.getElementById("avatarFrame").onclick = null;
-      }
-
-      document.getElementById("displayNameText").textContent = nameStr;
-      document.title = nameStr;
-      document.getElementById("displayBio").textContent = isFieldEnabled(p, "showBio") ? bioStr : "";
-
-      const sideMarkup = buildDetailsMarkup(p, bioStr, false);
-      const aboutMarkup = buildDetailsMarkup(p, bioStr, true);
-      document.getElementById("sideIntroContent").innerHTML = sideMarkup || `<div class="empty-note">${escapeHtml(t.emptyDetails)}</div>`;
-      document.getElementById("aboutTabContent").innerHTML = aboutMarkup || `<div class="empty-note">${escapeHtml(t.emptyDetails)}</div>`;
-
-      renderSocialButtons(document.getElementById("sideSocialContent"), data.socials);
-      renderSocialButtons(document.getElementById("fullSocialContent"), data.socials);
-
-      const upcoming = data.upcomingDramas || [];
-      const released = data.releasedDramas || [];
-      const isUpcoming = activeDramaMode === "upcoming";
-      const listToShow = isUpcoming ? upcoming : released;
-
-      document.getElementById("activeDramaHeading").textContent = isUpcoming ? t.upcomingTitle : t.releasedTitle;
-      const activeDramaBox = document.getElementById("activeDramaContainer");
-      activeDramaBox.innerHTML = "";
-      if (!listToShow.length) {
-        activeDramaBox.innerHTML = `<div class="empty-note">${escapeHtml(t.emptyDramas)}</div>`;
-      } else {
-        listToShow.forEach((d, i) => activeDramaBox.appendChild(buildDramaCard(d, i, nameStr, avatarSrc, isUpcoming)));
-      }
-
-      const feedBox = document.getElementById("timelineFeed");
-      feedBox.innerHTML = "";
-      const posts = data.posts || [];
-      if (!posts.length && !upcoming.length && !released.length) {
-        feedBox.innerHTML = `<div class="card empty-note">${escapeHtml(t.emptyPosts)}</div>`;
-      } else {
-        posts.forEach((post, i) => feedBox.appendChild(buildPostCard(post, i, nameStr, avatarSrc)));
-        upcoming.forEach((d, i) => feedBox.appendChild(buildDramaCard(d, i, nameStr, avatarSrc, true)));
-        released.forEach((d, i) => feedBox.appendChild(buildDramaCard(d, i, nameStr, avatarSrc, false)));
-      }
-    }
-
-    function setLanguage(lang) {
-      currentLang = lang === "bn" ? "bn" : "en";
-      localStorage.setItem(LANG_KEY, currentLang);
-      renderProfile(profileData);
-    }
-
-    document.getElementById("langEnBtn").addEventListener("click", () => setLanguage("en"));
-    document.getElementById("langBnBtn").addEventListener("click", () => setLanguage("bn"));
-
-    async function fetchLatestFromFirestore(timeoutMs = 2500) {
-      try {
-        const snap = await withTimeout(getDoc(PROFILE_DOC_REF), timeoutMs);
-        if (snap && snap.exists()) {
-          profileData = normalizePayload(snap.data());
-          localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: profileData }));
+      document.querySelectorAll(".drama-mode-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeDramaMode = btn.dataset.dramaMode === "released" ? "released" : "upcoming";
           renderProfile(profileData);
+        });
+      });
+
+      function applyAtomicLoveToggle(itemId) {
+        if (pendingLoveIds.has(itemId)) return;
+        pendingLoveIds.add(itemId);
+        var wasLoved = lovedIds.has(itemId);
+        var delta = wasLoved ? -1 : 1;
+        if (!profileData.reactions) profileData.reactions = {};
+        var currentCount = Math.max(0, Number(profileData.reactions[itemId] || 0));
+        if (wasLoved) {
+          lovedIds.delete(itemId);
+          profileData.reactions[itemId] = Math.max(0, currentCount - 1);
         } else {
-          renderProfile(profileData);
+          lovedIds.add(itemId);
+          profileData.reactions[itemId] = currentCount + 1;
         }
-      } catch (err) {
-        console.error(err);
+        storageSet(LOVED_ITEMS_KEY, JSON.stringify(Array.from(lovedIds)));
+        storageSet(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: profileData }));
         renderProfile(profileData);
+
+        function done() { pendingLoveIds.delete(itemId); }
+        if (PROFILE_DOC_REF && window.firebase && firebase.firestore && firebase.firestore.FieldValue) {
+          var update = {};
+          update["reactions." + itemId] = firebase.firestore.FieldValue.increment(delta);
+          withTimeout(PROFILE_DOC_REF.update(update), 2500)
+            .then(done)
+            .catch(function (err) { console.error(err); done(); });
+        } else { done(); }
       }
-    }
 
-    function loadInitial() {
-      applyThemeUI();
-      applyLanguageUI();
-      document.getElementById("displayNameText").textContent = LABELS[currentLang].defaultName;
+      function dramaItemId(item, index, upcoming) {
+        return item.id || ((upcoming ? "up" : "rel") + "_" + index + "_" + resolveText(item.title, currentLang));
+      }
+      function postItemId(post, index) {
+        return post.id || ("post_" + index + "_" + resolvePostDate(post, currentLang));
+      }
+      function totalLoveCount(data) {
+        var reactions = (data && data.reactions) || {};
+        var seen = {};
+        var total = 0;
+        function add(id) {
+          if (!id || seen[id]) return;
+          seen[id] = true;
+          total += Math.max(0, Number(reactions[id] || 0));
+        }
+        ((data && data.posts) || []).forEach(function (post, i) { add(postItemId(post, i)); });
+        ((data && data.upcomingDramas) || []).forEach(function (d, i) { add(dramaItemId(d, i, true)); });
+        ((data && data.releasedDramas) || []).forEach(function (d, i) { add(dramaItemId(d, i, false)); });
+        return total;
+      }
 
-      try {
-        const cachedRaw = localStorage.getItem(CACHE_KEY);
-        if (cachedRaw) {
-          const cached = JSON.parse(cachedRaw);
-          if (cached.payload) {
-            profileData = normalizePayload(cached.payload);
-            renderProfile(profileData);
+      function formatCount(n) {
+        var num = Math.max(0, Number(n) || 0);
+        return currentLang === "bn" ? num.toLocaleString("bn-BD") : String(num);
+      }
+      function parseTimestampValue(value) {
+        if (value == null || value === "") return null;
+        if (value instanceof Date) {
+          var dt = value.getTime();
+          return isNaN(dt) ? null : dt;
+        }
+        if (typeof value === "number") {
+          if (!isFinite(value) || value <= 0) return null;
+          return value < 100000000000 ? value * 1000 : value;
+        }
+        if (typeof value === "object") {
+          if (typeof value.toDate === "function") {
+            try { return parseTimestampValue(value.toDate()); } catch (e) { return null; }
           }
+          var seconds = value.seconds != null ? value.seconds : value._seconds;
+          if (seconds != null) {
+            var nanos = value.nanoseconds != null ? value.nanoseconds : (value._nanoseconds || 0);
+            return Number(seconds) * 1000 + Math.floor(Number(nanos) / 1000000);
+          }
+          return null;
         }
-      } catch (_) {}
+        var text = String(value).trim().replace(/[০-৯]/g, function (ch) {
+          return String("০১২৩৪৫৬৭৮৯".indexOf(ch));
+        });
+        if (/^\d+(\.\d+)?$/.test(text)) return parseTimestampValue(Number(text));
+        var parsed = Date.parse(text);
+        return isNaN(parsed) ? null : parsed;
+      }
+      function postTimestamp(post) {
+        if (!post || typeof post !== "object") return null;
+        var fields = ["createdAt", "addedAt", "uploadedAt", "dateAdded", "created_at", "timestamp"];
+        for (var i = 0; i < fields.length; i++) {
+          var ts = parseTimestampValue(post[fields[i]]);
+          if (ts != null) return ts;
+        }
+        if (post.date && post.date !== "Today") return parseTimestampValue(post.date);
+        return null;
+      }
+      /* Display order only: original arrays and original indexes are kept,
+         so fallback love-reaction ids (built from the original index) never change. */
+      function newestFirstPostEntries(posts) {
+        return (posts || []).map(function (post, index) {
+          return { item: post, index: index, timestamp: postTimestamp(post) };
+        }).sort(function (a, b) {
+          if (a.timestamp != null && b.timestamp != null && a.timestamp !== b.timestamp) {
+            return b.timestamp - a.timestamp;
+          }
+          if (a.timestamp != null && b.timestamp == null) return -1;
+          if (a.timestamp == null && b.timestamp != null) return 1;
+          return b.index - a.index;
+        });
+      }
+      function newestFirstEntries(list) {
+        /* Dramas: the later-added drama (later in the array) comes first.
+           Launch dates are never used for ordering. */
+        return (list || []).map(function (item, index) {
+          return { item: item, index: index };
+        }).sort(function (a, b) { return b.index - a.index; });
+      }
 
-      fetchLatestFromFirestore(2500);
-    }
+      function createLoveControl(itemId, actionLinkUrl, actionLinkLabel) {
+        var t = LABELS[currentLang];
+        var count = Math.max(0, Number((profileData.reactions && profileData.reactions[itemId]) || 0));
+        var isLoved = lovedIds.has(itemId);
+        var wrap = document.createElement("div");
+        wrap.className = "feed-actions";
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "love-btn" + (isLoved ? " loved" : "");
+        btn.setAttribute("aria-pressed", isLoved ? "true" : "false");
+        btn.innerHTML = (isLoved ? HEART_FILLED : HEART_OUTLINE) +
+          "<span>" + escapeHtml(t.loveLabel) + '</span><span class="love-count">' + count + "</span>";
+        btn.addEventListener("click", function () { applyAtomicLoveToggle(itemId); });
+        wrap.appendChild(btn);
+        var cleanUrl = sanitizeUrl(actionLinkUrl || "");
+        if (cleanUrl) {
+          var linkEl = document.createElement("a");
+          linkEl.href = cleanUrl; linkEl.target = "_blank"; linkEl.rel = "noopener noreferrer";
+          linkEl.className = "link-btn";
+          linkEl.textContent = actionLinkLabel || t.openBtn;
+          wrap.appendChild(linkEl);
+        }
+        return wrap;
+      }
 
-    loadInitial();
+      function renderSocialButtons(container, socials) {
+        var t = LABELS[currentLang];
+        container.innerHTML = "";
+        var items = (socials || []).filter(function (s) { return s && s.enabled !== false && sanitizeUrl(s.url); });
+        if (!items.length) {
+          container.innerHTML = '<div class="empty-note">' + escapeHtml(t.emptySocial) + "</div>";
+          return;
+        }
+        items.forEach(function (s) {
+          var a = document.createElement("a");
+          a.href = sanitizeUrl(s.url); a.target = "_blank"; a.rel = "noopener noreferrer";
+          a.className = "social-btn";
+          var logoKey = detectSocialLogoKey(s);
+          if (s.color && /^#[0-9a-fA-F]{3,8}$/.test(s.color)) a.style.background = s.color;
+          else if (logoKey && SOCIAL_COLORS[logoKey]) a.style.background = SOCIAL_COLORS[logoKey];
+          var labelText = resolveText(s.label, currentLang) || t.linkText;
+          if (logoKey && SOCIAL_LOGOS[logoKey]) {
+            a.innerHTML = SOCIAL_LOGOS[logoKey] + "<span>" + escapeHtml(labelText) + "</span>";
+          } else if (s.icon) {
+            a.innerHTML = "<span>" + escapeHtml(s.icon) + "</span><span>" + escapeHtml(labelText) + "</span>";
+          } else {
+            a.innerHTML = SOCIAL_LOGOS.link + "<span>" + escapeHtml(labelText) + "</span>";
+          }
+          container.appendChild(a);
+        });
+      }
+
+      function feedAvatarHtml(ownerName, avatarUrl) {
+        if (avatarUrl) return '<div class="feed-avatar"><img src="' + escapeHtml(avatarUrl) + '" alt="' + escapeHtml(ownerName) + '" /></div>';
+        return '<div class="feed-avatar" aria-hidden="true">' + escapeHtml(buildInitialsBadge(ownerName)) + "</div>";
+      }
+
+      function buildDramaCard(item, index, ownerName, avatarUrl, upcoming) {
+        var t = LABELS[currentLang];
+        var title = resolveText(item.title, currentLang);
+        var caption = resolveText(item.caption, currentLang) || resolveText(item.details, currentLang);
+        var rawLaunch = resolveLaunchDate(item, currentLang);
+        var launch = shouldShowLaunchDate(item, upcoming, rawLaunch) ? rawLaunch : "";
+        var comingSoonText = resolveComingSoonBadge(item, upcoming, currentLang);
+        var dramaLink = sanitizeUrl(item.url);
+        var safeImg = sanitizeUrl(item.image);
+        var itemId = dramaItemId(item, index, upcoming);
+        var hasBadges = !!(comingSoonText || launch);
+
+        var card = document.createElement("article");
+        card.className = "feed-item";
+        card.innerHTML =
+          '<div class="feed-top"><div class="feed-user">' + feedAvatarHtml(ownerName, avatarUrl) +
+            "<div>" +
+              '<div class="feed-user-name">' + escapeHtml(ownerName) + VERIFIED_BADGE_SVG + "</div>" +
+              (title ? '<div class="feed-sub drama-title">' + escapeHtml(title) + "</div>" : "") +
+              (hasBadges
+                ? '<div class="drama-meta-badges">' +
+                    (comingSoonText ? '<span class="coming-soon-badge">' + escapeHtml(comingSoonText) + "</span>" : "") +
+                    (launch ? '<span class="date-tag">' + escapeHtml(t.launchPrefix) + ": " + escapeHtml(launch) + "</span>" : "") +
+                  "</div>"
+                : "") +
+            "</div></div></div>" +
+          (caption ? '<div class="feed-text">' + escapeHtml(caption) + "</div>" : "") +
+          (safeImg ? '<div class="feed-image-wrap"><img src="' + escapeHtml(safeImg) + '" alt="' + escapeHtml(title) + '" class="feed-image" loading="lazy" /></div>' : "") +
+          '<div class="feed-footer"><span class="drama-label">' + escapeHtml(title) + "</span>" +
+            (dramaLink ? '<a href="' + escapeHtml(dramaLink) + '" target="_blank" rel="noopener noreferrer" class="link-btn">' + escapeHtml(t.watchBtn) + "</a>" : "") +
+          "</div>";
+
+        var imgEl = card.querySelector(".feed-image");
+        if (imgEl && safeImg) imgEl.addEventListener("click", function () { openLightbox(safeImg); });
+        card.insertBefore(createLoveControl(itemId), card.querySelector(".feed-footer"));
+        return card;
+      }
+
+      function buildPostCard(post, index, ownerName, avatarUrl) {
+        var t = LABELS[currentLang];
+        var caption = resolveText(post.caption, currentLang) || resolveText(post.text, currentLang);
+        var dateStr = resolvePostDate(post, currentLang);
+        var postLinkUrl = sanitizeUrl(post.linkUrl || post.url);
+        var postLinkLabel = resolveText(post.linkLabel, currentLang) || resolveText(post.buttonText, currentLang) || t.openBtn;
+        var safeImg = sanitizeUrl(post.image);
+        var itemId = postItemId(post, index);
+
+        var card = document.createElement("article");
+        card.className = "feed-item";
+        card.innerHTML =
+          '<div class="feed-top"><div class="feed-user">' + feedAvatarHtml(ownerName, avatarUrl) +
+            "<div>" +
+              '<div class="feed-user-name">' + escapeHtml(ownerName) + VERIFIED_BADGE_SVG + "</div>" +
+              '<div class="feed-sub">' + escapeHtml(dateStr) + "</div>" +
+            "</div></div></div>" +
+          (caption ? '<div class="feed-text">' + escapeHtml(caption) + "</div>" : "") +
+          (safeImg ? '<div class="feed-image-wrap"><img src="' + escapeHtml(safeImg) + '" alt="Post" class="feed-image" loading="lazy" /></div>' : "");
+
+        var imgEl = card.querySelector(".feed-image");
+        if (imgEl && safeImg) imgEl.addEventListener("click", function () { openLightbox(safeImg); });
+        card.appendChild(createLoveControl(itemId, postLinkUrl, postLinkLabel));
+        return card;
+      }
+
+      function isFieldEnabled(p, flagName) { return p[flagName] !== false; }
+
+      function buildDetailsMarkup(p, bioStr, includeExtended) {
+        var t = LABELS[currentLang];
+        var rows = [
+          ["showBio", t.bioKey, bioStr, true],
+          ["showRole", t.roleKey, resolveText(p.role, currentLang), true],
+          ["showAddress", t.addressKey, resolveText(p.address, currentLang), true],
+          ["showHometown", t.hometownKey, resolveText(p.hometown, currentLang), includeExtended],
+          ["showEducation", t.educationKey, resolveText(p.education, currentLang), includeExtended],
+          ["showRelationship", t.relationshipKey, resolveText(p.relationship, currentLang), includeExtended],
+          ["showBloodGroup", t.bloodGroupKey, resolveText(p.bloodGroup, currentLang), includeExtended],
+          ["showHeight", t.heightKey, resolveText(p.height, currentLang), includeExtended],
+          ["showDob", t.dobKey, p.dob, true],
+          [null, t.phoneKey, p.showPhone ? p.phone : "", true],
+          ["showEmail", t.emailKey, p.email, includeExtended],
+          ["showExtraInfo", t.extraKey, resolveText(p.extraInfo, currentLang), includeExtended]
+        ];
+        var lines = [];
+        rows.forEach(function (r) {
+          var flag = r[0], key = r[1], value = r[2], allowed = r[3];
+          if (!allowed || !value) return;
+          if (flag && !isFieldEnabled(p, flag)) return;
+          lines.push('<div class="detail-line"><span class="detail-key">' + escapeHtml(key) +
+            '</span><span>' + escapeHtml(value) + "</span></div>");
+        });
+        return lines.join("");
+      }
+
+      function buildInitialsBadge(nameStr) {
+        var parts = String(nameStr || "").trim().split(/\s+/).filter(Boolean);
+        if (!parts.length) return "••";
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+      function renderProfile(data) {
+        applyLanguageUI();
+        if (!data) return;
+        var t = LABELS[currentLang];
+        var p = data.profile || {};
+        var nameStr = resolveText(p.name, currentLang) || t.defaultName;
+        var bioStr = resolveText(p.bio, currentLang);
+        var roleStr = resolveText(p.role, currentLang);
+        var avatarSrc = sanitizeUrl(p.avatarUrl);
+        var coverSrc = sanitizeUrl(p.coverUrl);
+
+        $("navLogoBadge").textContent = buildInitialsBadge(nameStr);
+        $("avatarInitials").textContent = buildInitialsBadge(nameStr);
+
+        var coverEl = $("coverPhoto");
+        if (coverSrc) {
+          coverEl.style.backgroundImage =
+            "linear-gradient(180deg,rgba(5,10,35,.05),rgba(5,10,35,.38)),url('" + coverSrc.replace(/'/g, "%27") + "')";
+          coverEl.onclick = function () { openLightbox(coverSrc); };
+        } else {
+          coverEl.style.backgroundImage = "";
+          coverEl.onclick = null;
+        }
+
+        var avatarImgEl = $("avatarPhoto");
+        if (avatarSrc) {
+          avatarImgEl.src = avatarSrc;
+          avatarImgEl.style.display = "block";
+          $("avatarInitials").style.display = "none";
+          $("avatarFrame").onclick = function () { openLightbox(avatarSrc); };
+        } else {
+          avatarImgEl.removeAttribute("src");
+          avatarImgEl.style.display = "none";
+          $("avatarInitials").style.display = "";
+          $("avatarFrame").onclick = null;
+        }
+
+        $("displayNameText").textContent = nameStr;
+        document.title = nameStr;
+        var roleEl = $("displayRole");
+        if (isFieldEnabled(p, "showRole") && roleStr) {
+          roleEl.textContent = roleStr;
+          roleEl.classList.add("show");
+        } else {
+          roleEl.textContent = "";
+          roleEl.classList.remove("show");
+        }
+        $("displayBio").textContent = isFieldEnabled(p, "showBio") ? bioStr : "";
+
+        var upcoming = data.upcomingDramas || [];
+        var released = data.releasedDramas || [];
+        var posts = data.posts || [];
+        var socialCount = (data.socials || []).filter(function (s) {
+          return s && s.enabled !== false && sanitizeUrl(s.url);
+        }).length;
+        var totalPostCount = posts.length + upcoming.length + released.length;
+        var totalDramaCount = upcoming.length + released.length;
+        $("statPosts").textContent = formatCount(totalPostCount);
+        $("statUpcoming").textContent = formatCount(upcoming.length);
+        $("statReleased").textContent = formatCount(released.length);
+        $("statSocials").textContent = formatCount(socialCount);
+        $("statLoves").textContent = formatCount(totalLoveCount(data));
+        $("tabPostsCount").textContent = formatCount(totalPostCount);
+        $("tabDramasCount").textContent = formatCount(totalDramaCount);
+        $("tabSocialCount").textContent = formatCount(socialCount);
+        $("siteFooter").textContent = "© " + new Date().getFullYear() + " " + nameStr;
+
+        var sideMarkup = buildDetailsMarkup(p, bioStr, false);
+        var aboutMarkup = buildDetailsMarkup(p, bioStr, true);
+        $("sideIntroContent").innerHTML = sideMarkup || '<div class="empty-note">' + escapeHtml(t.emptyDetails) + "</div>";
+        $("aboutTabContent").innerHTML = aboutMarkup || '<div class="empty-note">' + escapeHtml(t.emptyDetails) + "</div>";
+
+        renderSocialButtons($("sideSocialContent"), data.socials);
+        renderSocialButtons($("fullSocialContent"), data.socials);
+
+        var isUpcoming = activeDramaMode === "upcoming";
+        var listToShow = isUpcoming ? upcoming : released;
+        $("activeDramaHeading").textContent = isUpcoming ? t.upcomingTitle : t.releasedTitle;
+        var activeDramaBox = $("activeDramaContainer");
+        activeDramaBox.innerHTML = "";
+        if (!listToShow.length) {
+          activeDramaBox.innerHTML = '<div class="empty-note">' + escapeHtml(t.emptyDramas) + "</div>";
+        } else {
+          newestFirstEntries(listToShow).forEach(function (entry) {
+            activeDramaBox.appendChild(buildDramaCard(entry.item, entry.index, nameStr, avatarSrc, isUpcoming));
+          });
+        }
+
+        var feedBox = $("timelineFeed");
+        feedBox.innerHTML = "";
+        if (!posts.length && !upcoming.length && !released.length) {
+          feedBox.innerHTML = '<div class="card empty-note">' + escapeHtml(t.emptyPosts) + "</div>";
+        } else {
+          newestFirstPostEntries(posts).forEach(function (entry) {
+            feedBox.appendChild(buildPostCard(entry.item, entry.index, nameStr, avatarSrc));
+          });
+          newestFirstEntries(upcoming).forEach(function (entry) {
+            feedBox.appendChild(buildDramaCard(entry.item, entry.index, nameStr, avatarSrc, true));
+          });
+          newestFirstEntries(released).forEach(function (entry) {
+            feedBox.appendChild(buildDramaCard(entry.item, entry.index, nameStr, avatarSrc, false));
+          });
+        }
+
+        renderSearchResults();
+      }
+
+
+      /* ---------- Search ---------- */
+      function normalizeSearchText(str) {
+        return String(str == null ? "" : str).toLowerCase()
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .replace(/\s+/g, " ").trim();
+      }
+      function fieldSearchText(field) {
+        if (!field) return "";
+        if (typeof field === "string") return field;
+        return ((field.en || "") + " " + (field.bn || "")).trim();
+      }
+      function formatSearchCount(n) {
+        return formatCount(n);
+      }
+      function searchScore(titleText, bodyText, tokens, normalizedQuery) {
+        var title = normalizeSearchText(titleText);
+        var body = normalizeSearchText(bodyText);
+        var haystack = title + " " + body;
+        for (var i = 0; i < tokens.length; i++) {
+          if (haystack.indexOf(tokens[i]) < 0) return -1;
+        }
+        var score = 10;
+        if (title === normalizedQuery) score += 100;
+        else if (title.indexOf(normalizedQuery) === 0) score += 80;
+        else if (title.indexOf(normalizedQuery) > -1) score += 60;
+        else if (tokens.every(function (tok) { return title.indexOf(tok) > -1; })) score += 45;
+        else if (body.indexOf(normalizedQuery) > -1) score += 20;
+        return score;
+      }
+
+      function collectSearchResults() {
+        var normalizedQuery = normalizeSearchText(searchQuery);
+        var tokens = normalizedQuery.split(" ").filter(Boolean);
+        var order = 0;
+        var dramas = [], posts = [], other = [];
+
+        function consider(list, entry, titleText, bodyText) {
+          var score = searchScore(titleText, bodyText, tokens, normalizedQuery);
+          if (score >= 0) { entry.score = score; entry.order = order; list.push(entry); }
+          order++;
+        }
+        function dramaBody(d) {
+          return [fieldSearchText(d.caption), fieldSearchText(d.details),
+            resolveLaunchDate(d, "en"), resolveLaunchDate(d, "bn")].join(" ");
+        }
+
+        var upcomingList = profileData.upcomingDramas || [];
+        var releasedList = profileData.releasedDramas || [];
+        var otherList = profileData.otherWorks || [];
+        upcomingList.forEach(function (d, i) {
+          consider(dramas, { item: d, index: i, upcoming: true, kind: "upcoming",
+              recencyRank: upcomingList.length - 1 - i, kindPriority: 0 },
+            fieldSearchText(d.title), dramaBody(d));
+        });
+        releasedList.forEach(function (d, i) {
+          consider(dramas, { item: d, index: i, upcoming: false, kind: "released",
+              recencyRank: releasedList.length - 1 - i, kindPriority: 1 },
+            fieldSearchText(d.title), dramaBody(d));
+        });
+        otherList.forEach(function (d, i) {
+          consider(dramas, { item: d, index: i, upcoming: false, kind: "other",
+              recencyRank: otherList.length - 1 - i, kindPriority: 2 },
+            fieldSearchText(d.title), dramaBody(d));
+        });
+        (profileData.posts || []).forEach(function (post, i) {
+          consider(posts, { item: post, index: i, timestamp: postTimestamp(post) },
+            fieldSearchText(post.caption) + " " + fieldSearchText(post.text),
+            [fieldSearchText(post.linkLabel), fieldSearchText(post.buttonText),
+             resolvePostDate(post, "en"), resolvePostDate(post, "bn")].join(" "));
+        });
+
+        var p = profileData.profile || {};
+        var profileParts = [fieldSearchText(p.name)];
+        [["showRole", p.role], ["showBio", p.bio], ["showAddress", p.address],
+         ["showHometown", p.hometown], ["showEducation", p.education],
+         ["showRelationship", p.relationship], ["showBloodGroup", p.bloodGroup],
+         ["showHeight", p.height], ["showExtraInfo", p.extraInfo]].forEach(function (pair) {
+          if (isFieldEnabled(p, pair[0])) profileParts.push(fieldSearchText(pair[1]));
+        });
+        if (isFieldEnabled(p, "showDob") && p.dob) profileParts.push(p.dob);
+        if (isFieldEnabled(p, "showEmail") && p.email) profileParts.push(p.email);
+        if (p.showPhone && p.phone) profileParts.push(p.phone);
+        consider(other, { type: "profile" },
+          fieldSearchText(p.name) + " " + (isFieldEnabled(p, "showRole") ? fieldSearchText(p.role) : ""),
+          profileParts.join(" "));
+
+        (profileData.socials || []).forEach(function (s) {
+          if (!s || s.enabled === false || !sanitizeUrl(s.url)) return;
+          consider(other, { type: "social", item: s },
+            fieldSearchText(s.label), (s.key || "") + " " + fieldSearchText(s.label));
+        });
+
+        /* Newest first in search results too; relevance only breaks ties. */
+        dramas.sort(function (a, b) {
+          return (a.recencyRank - b.recencyRank) ||
+            (a.kindPriority - b.kindPriority) ||
+            (b.score - a.score) || (a.order - b.order);
+        });
+        posts.sort(function (a, b) {
+          if (a.timestamp != null && b.timestamp != null && a.timestamp !== b.timestamp) {
+            return b.timestamp - a.timestamp;
+          }
+          if (a.timestamp != null && b.timestamp == null) return -1;
+          if (a.timestamp == null && b.timestamp != null) return 1;
+          return (b.index - a.index) || (b.score - a.score) || (a.order - b.order);
+        });
+        other.sort(function (a, b) { return (b.score - a.score) || (a.order - b.order); });
+        return { dramas: dramas, posts: posts, other: other, tokens: tokens };
+      }
+
+      function highlightMatches(root, tokens) {
+        if (!tokens.length || !root) return;
+        var pattern = new RegExp("(" + tokens.map(function (tok) {
+          return tok.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        }).sort(function (a, b) { return b.length - a.length; }).join("|") + ")", "gi");
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        var nodes = [], node;
+        while ((node = walker.nextNode())) {
+          if (!node.nodeValue.trim()) continue;
+          var parent = node.parentElement;
+          if (!parent || parent.closest("button, a, .search-kind-chip, mark")) continue;
+          pattern.lastIndex = 0;
+          if (pattern.test(node.nodeValue)) nodes.push(node);
+        }
+        nodes.forEach(function (textNode) {
+          var frag = document.createDocumentFragment();
+          var last = 0, match;
+          pattern.lastIndex = 0;
+          while ((match = pattern.exec(textNode.nodeValue))) {
+            if (match.index > last) frag.appendChild(document.createTextNode(textNode.nodeValue.slice(last, match.index)));
+            var mark = document.createElement("mark");
+            mark.className = "search-mark";
+            mark.textContent = match[0];
+            frag.appendChild(mark);
+            last = match.index + match[0].length;
+            if (!match[0].length) pattern.lastIndex++;
+          }
+          if (last < textNode.nodeValue.length) frag.appendChild(document.createTextNode(textNode.nodeValue.slice(last)));
+          textNode.parentNode.replaceChild(frag, textNode);
+        });
+      }
+
+      function addKindChip(card, label) {
+        var row = document.createElement("div");
+        row.className = "search-kind-row";
+        var chip = document.createElement("span");
+        chip.className = "search-kind-chip";
+        chip.textContent = label;
+        row.appendChild(chip);
+        card.insertBefore(row, card.firstChild);
+      }
+
+      function appendSearchGroup(body, title, count) {
+        var wrap = document.createElement("div");
+        wrap.className = "search-group";
+        var heading = document.createElement("h3");
+        heading.className = "search-group-heading";
+        heading.appendChild(document.createTextNode(title));
+        var chip = document.createElement("span");
+        chip.className = "search-count-chip";
+        chip.textContent = formatSearchCount(count);
+        heading.appendChild(chip);
+        wrap.appendChild(heading);
+        body.appendChild(wrap);
+        return wrap;
+      }
+
+      function renderSearchResults() {
+        var section = $("searchResults");
+        if (!section) return;
+        var query = searchQuery.trim();
+        $("searchClearBtn").classList.toggle("show", !!searchQuery);
+
+        if (!query) {
+          section.hidden = true;
+          document.querySelectorAll(".section-view").forEach(function (v) {
+            v.classList.toggle("active", v.id === "view-" + activeTab);
+          });
+          return;
+        }
+
+        var t = LABELS[currentLang];
+        var results = collectSearchResults();
+        var total = results.dramas.length + results.posts.length + results.other.length;
+
+        document.querySelectorAll(".section-view").forEach(function (v) { v.classList.remove("active"); });
+        section.hidden = false;
+        $("searchResultsHeading").textContent = t.searchResults;
+        $("searchResultsMeta").textContent = t.searchFound
+          .replace("{count}", formatSearchCount(total)).replace("{query}", query);
+
+        var body = $("searchResultsBody");
+        body.innerHTML = "";
+
+        if (!total) {
+          var empty = document.createElement("div");
+          empty.className = "search-empty";
+          empty.innerHTML =
+            '<div class="search-empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/></svg></div>' +
+            "<h3>" + escapeHtml(t.searchNoResults) + "</h3><p></p>";
+          empty.querySelector("p").textContent = t.searchNoResultsHint.replace("{query}", query);
+          body.appendChild(empty);
+          return;
+        }
+
+        var p = profileData.profile || {};
+        var nameStr = resolveText(p.name, currentLang) || t.defaultName;
+        var avatarSrc = sanitizeUrl(p.avatarUrl);
+
+        if (results.dramas.length) {
+          var dramaGroup = appendSearchGroup(body, t.searchGroupDramas, results.dramas.length);
+          results.dramas.forEach(function (entry) {
+            var card = buildDramaCard(entry.item, entry.index, nameStr, avatarSrc, entry.upcoming);
+            addKindChip(card, entry.kind === "upcoming" ? t.searchUpcoming
+              : entry.kind === "released" ? t.searchReleased : t.searchOtherWork);
+            dramaGroup.appendChild(card);
+            highlightMatches(card, results.tokens);
+          });
+        }
+
+        if (results.posts.length) {
+          var postGroup = appendSearchGroup(body, t.searchGroupPosts, results.posts.length);
+          results.posts.forEach(function (entry) {
+            var card = buildPostCard(entry.item, entry.index, nameStr, avatarSrc);
+            addKindChip(card, t.searchPost);
+            postGroup.appendChild(card);
+            highlightMatches(card, results.tokens);
+          });
+        }
+
+        if (results.other.length) {
+          var otherGroup = appendSearchGroup(body, t.searchGroupOther, results.other.length);
+          results.other.forEach(function (entry) {
+            var card = document.createElement("div");
+            card.className = "search-other-card";
+            if (entry.type === "profile") {
+              var roleStr = isFieldEnabled(p, "showRole") ? resolveText(p.role, currentLang) : "";
+              var bioStr = isFieldEnabled(p, "showBio") ? resolveText(p.bio, currentLang) : "";
+              card.innerHTML =
+                '<div class="search-kind-row"><span class="search-kind-chip">' + escapeHtml(t.searchProfile) + "</span></div>" +
+                '<div class="search-profile-row">' + feedAvatarHtml(nameStr, avatarSrc) +
+                  '<div class="search-profile-info">' +
+                    '<div class="search-profile-name">' + escapeHtml(nameStr) + VERIFIED_BADGE_SVG + "</div>" +
+                    ((roleStr || bioStr) ? '<div class="search-profile-sub">' + escapeHtml(roleStr || bioStr) + "</div>" : "") +
+                  "</div>" +
+                  '<button type="button" class="search-view-btn">' + escapeHtml(t.searchViewProfile) + "</button>" +
+                "</div>";
+              card.querySelector(".search-view-btn").addEventListener("click", function () {
+                $("tabAbout").click();
+              });
+            } else {
+              card.innerHTML =
+                '<div class="search-kind-row"><span class="search-kind-chip">' + escapeHtml(t.searchSocial) + "</span></div>" +
+                '<div class="social-wrap"></div>';
+              renderSocialButtons(card.querySelector(".social-wrap"), [entry.item]);
+            }
+            otherGroup.appendChild(card);
+            highlightMatches(card, results.tokens);
+          });
+        }
+      }
+
+      function clearSearch(focusInput) {
+        searchQuery = "";
+        var input = $("searchInput");
+        if (input) input.value = "";
+        renderSearchResults();
+        if (focusInput && input) input.focus();
+      }
+
+      $("searchInput").addEventListener("input", function () {
+        searchQuery = this.value;
+        renderSearchResults();
+      });
+      $("searchInput").addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && searchQuery) {
+          e.preventDefault();
+          clearSearch(true);
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          var first = document.querySelector("#searchResultsBody .feed-item, #searchResultsBody .search-other-card");
+          if (first) first.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+      $("searchClearBtn").addEventListener("click", function () { clearSearch(true); });
+
+      function setLanguage(lang) {
+        currentLang = lang === "bn" ? "bn" : "en";
+        storageSet(LANG_KEY, currentLang);
+        renderProfile(profileData);
+      }
+      $("langEnBtn").addEventListener("click", function () { setLanguage("en"); });
+      $("langBnBtn").addEventListener("click", function () { setLanguage("bn"); });
+
+      function fetchLatestFromFirestore(timeoutMs) {
+        if (!PROFILE_DOC_REF) { renderProfile(profileData); return; }
+        withTimeout(PROFILE_DOC_REF.get(), timeoutMs || 2500)
+          .then(function (snap) {
+            if (snap && snap.exists) {
+              profileData = normalizePayload(snap.data());
+              storageSet(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: profileData }));
+            }
+            renderProfile(profileData);
+          })
+          .catch(function (err) { console.error(err); renderProfile(profileData); });
+      }
+
+      function loadInitial() {
+        applyThemeUI();
+        applyLanguageUI();
+        $("displayNameText").textContent = LABELS[currentLang].loadingText;
+        try {
+          var cachedRaw = storageGet(CACHE_KEY);
+          if (cachedRaw) {
+            var cached = JSON.parse(cachedRaw);
+            if (cached.payload) {
+              profileData = normalizePayload(cached.payload);
+              renderProfile(profileData);
+            }
+          }
+        } catch (e) {}
+        fetchLatestFromFirestore(2500);
+      }
+
+      window.addEventListener("error", function () {
+        var nameEl = $("displayNameText");
+        if (nameEl && (nameEl.textContent === "Loading..." || nameEl.textContent === "লোড হচ্ছে...")) {
+          nameEl.textContent = LABELS[currentLang].defaultName;
+        }
+      });
+
+      loadInitial();
+    })();
   </script>
 </body>
 </html>
